@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: IdletoRun
+  m_Name: HeavyAirAttack_Loop
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -21,13 +21,13 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 2155222689269928267, guid: bc0fe33f6bba223469d190ca619eb266, type: 3}
-    - time: 0.06999993
-      value: {fileID: -5600215946821148329, guid: bc0fe33f6bba223469d190ca619eb266, type: 3}
-    - time: 0.13999987
-      value: {fileID: -8920927810031637172, guid: bc0fe33f6bba223469d190ca619eb266, type: 3}
-    - time: 0.19999985
-      value: {fileID: -8920927810031637172, guid: bc0fe33f6bba223469d190ca619eb266, type: 3}
+      value: {fileID: -8789362691027810718, guid: 083ac3948ea1e5d42bc3b1099e8db00c, type: 3}
+    - time: 0.059999943
+      value: {fileID: 2077472549895455050, guid: 083ac3948ea1e5d42bc3b1099e8db00c, type: 3}
+    - time: 0.119999886
+      value: {fileID: -6249113706326390532, guid: 083ac3948ea1e5d42bc3b1099e8db00c, type: 3}
+    - time: 0.16999988
+      value: {fileID: -6249113706326390532, guid: 083ac3948ea1e5d42bc3b1099e8db00c, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -39,14 +39,27 @@ AnimationClip:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
   m_ClipBindingConstant:
-    genericBindings: []
-    pptrCurveMapping: []
+    genericBindings:
+    - serializedVersion: 2
+      path: 0
+      attribute: 0
+      script: {fileID: 0}
+      typeID: 212
+      customType: 23
+      isPPtrCurve: 1
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+    pptrCurveMapping:
+    - {fileID: -8789362691027810718, guid: 083ac3948ea1e5d42bc3b1099e8db00c, type: 3}
+    - {fileID: 2077472549895455050, guid: 083ac3948ea1e5d42bc3b1099e8db00c, type: 3}
+    - {fileID: -6249113706326390532, guid: 083ac3948ea1e5d42bc3b1099e8db00c, type: 3}
+    - {fileID: -6249113706326390532, guid: 083ac3948ea1e5d42bc3b1099e8db00c, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.20999986
+    m_StopTime: 0.17999989
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
