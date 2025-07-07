@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections;
-
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Animator))]
 [RequireComponent(typeof(PlayerCombat))]
@@ -13,6 +12,7 @@ public class PlayerMovement : MonoBehaviour
     public float jumpForce = 12f;
     public float dashSpeed = 20f;
     public float dashDuration = 0.2f;
+    public float dashCooldown = 1f; 
 
     [Header("Ground Check")]
     public Vector2 groundCheckOffset = new Vector2(0f, -0.5f);
@@ -29,6 +29,7 @@ public class PlayerMovement : MonoBehaviour
     public bool isGrounded; 
     private bool isDashing = false;
     private bool canMove = true; 
+    private float lastDashTime = -1f; 
     
     void Awake()
     {
@@ -40,6 +41,9 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         if (isDashing || !canMove) return;
+
+        // The isRunning flag is now controlled by UI buttons via public methods
+        // instead of keyboard input.
 
         UpdateAnimatorParameters();
     }
@@ -61,6 +65,7 @@ public class PlayerMovement : MonoBehaviour
             combat.ResetAirAttack();
         }
 
+        // The speed will now switch between walkSpeed and runSpeed based on the isRunning flag.
         float currentSpeed = isRunning ? runSpeed : walkSpeed;
         rb.linearVelocity = new Vector2(moveInput * currentSpeed, rb.linearVelocity.y);
     }
@@ -95,11 +100,25 @@ public class PlayerMovement : MonoBehaviour
             anim.SetTrigger("Jump");
         }
     }
+    
+    public void StartRunning()
+    {
+        if (canMove)
+        {
+            isRunning = true;
+        }
+    }
+
+    public void StopRunning()
+    {
+        isRunning = false;
+    }
 
     public void StartDash()
     {
-        if (!isDashing && canMove)
+        if (canMove && !isDashing && Time.time >= lastDashTime + dashCooldown)
         {
+            lastDashTime = Time.time; 
             StartCoroutine(DashCoroutine());
         }
     }
@@ -115,7 +134,6 @@ public class PlayerMovement : MonoBehaviour
         rb.gravityScale = originalGravity;
         isDashing = false;
     }
-
     public void LockMovement(bool lockState)
     {
         canMove = !lockState;
