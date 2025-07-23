@@ -40,8 +40,10 @@ public class SplashScreenController : MonoBehaviour
 
     private void LoadNextScene()
     {
-        PlayerPrefs.SetString("SceneToLoad", mainMenuSceneName);
-        PlayerPrefs.Save();
-        SceneManager.LoadScene(loadingSceneName);
+        SceneFader.Instance.FadeOut(fadeOutDuration, () => {
+            PlayerPrefs.SetString("SceneToLoad", mainMenuSceneName);
+            PlayerPrefs.Save();
+            SceneManager.LoadScene(loadingSceneName);
+        });
     }
 }
