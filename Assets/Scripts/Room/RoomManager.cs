@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class RoomManager : MonoBehaviour
@@ -6,6 +7,8 @@ public class RoomManager : MonoBehaviour
     // Danh sách các quái vật đang còn sống trong phòng.
     private List<GameObject> activeMonsters = new List<GameObject>();
     private bool isRoomActive = false;
+    private RoomData currentRoomData;
+    private int currentWaveIndex = -1;
 
     // Sự kiện được gọi khi phòng được hoàn thành.
     public static event System.Action OnRoomCompleted;
@@ -13,82 +16,104 @@ public class RoomManager : MonoBehaviour
     // Bắt đầu và thiết lập phòng dựa trên RoomData được cung cấp.
     public void StartRoom(RoomData data)
     {
+        currentRoomData = data;
         isRoomActive = true;
+        currentWaveIndex = -1; 
         activeMonsters.Clear();
 
         Debug.Log($"Bắt đầu phòng: {data.roomName}");
 
-        if (data.spawnPoints == null || data.spawnPoints.Count == 0)
+        if (currentRoomData.waves == null || currentRoomData.waves.Count == 0)
         {
-            Debug.LogWarning($"Phòng '{data.roomName}' không có điểm spawn nào. Hoàn thành ngay lập tức.");
+            Debug.LogWarning($"Phòng '{currentRoomData.roomName}' không có điểm spawn nào. Hoàn thành ngay lập tức.");
             CompleteRoom();
             return;
         }
-
-        // Sinh ra quái vật dựa trên dữ liệu của phòng.
-        foreach (var spawnInfo in data.spawnPoints)
-        {
-            if (spawnInfo.monsterToSpawn != null && spawnInfo.monsterToSpawn.monsterPrefab != null)
-            {
-                // Spawn quái tại vị trí đã định, coi vị trí của RoomManager là gốc (0,0,0)
-                GameObject monsterInstance = Instantiate(
-                    spawnInfo.monsterToSpawn.monsterPrefab,
-                    transform.position + spawnInfo.position,
-                    Quaternion.identity,
-                    transform // Đặt quái vật làm con của RoomManager để dễ quản lý
-                );
-                
-                activeMonsters.Add(monsterInstance);
-
-                // Giả sử quái vật có một script tên là 'MonsterHealth' để theo dõi khi nó chết.
-                // MonsterHealth healthScript = monsterInstance.GetComponent<MonsterHealth>();
-                // if (healthScript != null)
-                // {
-                //     healthScript.OnDeath += () => OnMonsterDefeated(monsterInstance);
-                // }
-            }
-        }
+        StartNextWave();
     }
 
     // Hàm này được gọi khi một quái vật bị tiêu diệt.
     public void OnMonsterDefeated(GameObject monster)
     {
+        if (!isRoomActive) return;
+        
         if (activeMonsters.Contains(monster))
         {
             activeMonsters.Remove(monster);
-            CheckRoomCompletion();
+            CheckWaveCompletion();
         }
     }
-
-    // Kiểm tra xem tất cả quái vật đã bị tiêu diệt chưa.
-    private void CheckRoomCompletion()
+    
+    private void CheckWaveCompletion()
     {
-        if (isRoomActive && activeMonsters.Count == 0)
+        // Chỉ kiểm tra khi không còn quái vật nào
+        if (activeMonsters.Count == 0)
+        {
+            Debug.Log($"Đã xong Wave {currentWaveIndex + 1}!");
+            // Bắt đầu coroutine để chuyển sang wave tiếp theo sau một khoảng trễ
+            StartCoroutine(WaveTransitionCoroutine());
+        }
+    }
+    private void StartNextWave()
+    {
+        currentWaveIndex++;
+        
+        if(currentWaveIndex >= currentRoomData.waves.Count)
+        {
+            Debug.Log("Tất cả các đợt tấn công đã hoàn thành. Hoàn thành phòng.");
+            CompleteRoom();
+            return;
+        }
+        WaveData currentWave = currentRoomData.waves[currentWaveIndex];
+        Debug.Log($"Bắt đầu Wave {currentWaveIndex + 1}/{currentRoomData.waves.Count}: {currentWave.waveName}");
+
+        foreach (var spawnInfo in currentWave.spawnPointsInWave)
+        {
+            if (spawnInfo.monsterToSpawn != null && spawnInfo.monsterToSpawn.monsterPrefab != null)
+            {
+                GameObject monsterInstance = Instantiate(
+                    spawnInfo.monsterToSpawn.monsterPrefab,
+                    transform.position + spawnInfo.position,
+                    Quaternion.identity,
+                    transform
+                );
+                activeMonsters.Add(monsterInstance);
+            }
+        }
+    }
+    private IEnumerator WaveTransitionCoroutine()
+    {
+        if (currentWaveIndex >= currentRoomData.waves.Count - 1)
         {
             CompleteRoom();
         }
+        else
+        {
+            Debug.Log("Chuẩn bị wave tiếp theo sau 5 giây...");
+            yield return new WaitForSeconds(5f);
+            StartNextWave();
+        }
     }
-
+    
     // Xử lý khi phòng được hoàn thành.
     private void CompleteRoom()
     {
-        isRoomActive = false;
-        Debug.Log("ĐÃ HOÀN THÀNH PHÒNG! Chuyển sang phòng tiếp theo...");
-        
-        // TODO: Thêm hiệu ứng chuyển cảnh, thưởng cho người chơi, v.v.
+        if (!isRoomActive) return; // Tránh gọi nhiều lần
 
-        // Gọi sự kiện để LevelManager biết và xử lý.
+        isRoomActive = false;
+        Debug.Log($"ĐÃ HOÀN THÀNH PHÒNG '{currentRoomData.roomName}'! Chuyển sang phòng tiếp theo...");
+        
+        // Gọi sự kiện để LevelManager biết và xử lý
         OnRoomCompleted?.Invoke();
     }
 
-    // Dùng để debug, mô phỏng việc tiêu diệt quái.
     void Update()
     {
-        // Nhấn phím 'K' để tiêu diệt một quái vật ngẫu nhiên.
         if (Input.GetKeyDown(KeyCode.K) && activeMonsters.Count > 0)
         {
             GameObject monsterToKill = activeMonsters[0];
-            OnMonsterDefeated(monsterToKill);
+            // Phải gọi OnMonsterDefeated trước khi Destroy
+            OnMonsterDefeated(monsterToKill); 
             Destroy(monsterToKill);
             Debug.Log("Đã tiêu diệt 1 quái vật (debug).");
         }

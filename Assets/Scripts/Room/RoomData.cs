@@ -9,6 +9,6 @@ public class RoomData : ScriptableObject
     [Tooltip("Tên của phòng để dễ nhận biết")]
     public string roomName;
 
-    [Tooltip("Danh sách các điểm spawn và loại quái tương ứng trong phòng")]
-    public List<SpawnPointInfo> spawnPoints;
+    [Tooltip("Danh sách các đợt tấn công trong phòng")]
+    public List<WaveData> waves;
 }
