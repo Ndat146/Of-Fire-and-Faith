@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.EventSystems;
+
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Animator))]
 [RequireComponent(typeof(PlayerCombat))]
@@ -7,12 +9,14 @@ using System.Collections;
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement Settings")]
-    public float walkSpeed = 3f;
     public float runSpeed = 6f; 
     public float jumpForce = 12f;
+
+    [Header("Dash Settings")] // ✨ MỚI: Gom nhóm cài đặt Dash
     public float dashSpeed = 20f;
     public float dashDuration = 0.2f;
-    public float dashCooldown = 1f; 
+    public float dashCooldown = 1f;
+    public LayerMask enemyLayer; // ✨ MỚI: Thêm LayerMask cho Enemy
 
     [Header("Ground Check")]
     public Vector2 groundCheckOffset = new Vector2(0f, -0.5f);
@@ -24,26 +28,31 @@ public class PlayerMovement : MonoBehaviour
     private PlayerCombat combat;
 
     private float moveInput = 0f;
-    private bool isRunning = false; 
     private bool isFacingRight = true;
     public bool isGrounded; 
     private bool isDashing = false;
     private bool canMove = true; 
     private float lastDashTime = -1f; 
+
+    // ✨ MỚI: Biến để lưu chỉ số layer của Player và Enemy
+    private int playerLayer;
+    private int enemyLayerIndex;
     
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         combat = GetComponent<PlayerCombat>();
+
+        // ✨ MỚI: Lấy chỉ số layer khi bắt đầu
+        playerLayer = gameObject.layer;
+        // Chuyển đổi LayerMask thành một chỉ số layer đơn lẻ
+        enemyLayerIndex = (int)Mathf.Log(enemyLayer.value, 2);
     }
 
     void Update()
     {
         if (isDashing || !canMove) return;
-
-        // The isRunning flag is now controlled by UI buttons via public methods
-        // instead of keyboard input.
 
         UpdateAnimatorParameters();
     }
@@ -59,21 +68,14 @@ public class PlayerMovement : MonoBehaviour
         bool wasGrounded = isGrounded;
         Vector2 checkPosition = (Vector2)transform.position + groundCheckOffset;
         isGrounded = Physics2D.OverlapCircle(checkPosition, groundCheckRadius, groundLayer);
-
-        if (!wasGrounded && isGrounded)
-        {
-            combat.ResetAirAttack();
-        }
-
-        // The speed will now switch between walkSpeed and runSpeed based on the isRunning flag.
-        float currentSpeed = isRunning ? runSpeed : walkSpeed;
+        
+        float currentSpeed = runSpeed;
         rb.linearVelocity = new Vector2(moveInput * currentSpeed, rb.linearVelocity.y);
     }
 
     private void UpdateAnimatorParameters()
     {
-        anim.SetFloat("Speed", Mathf.Abs(moveInput));
-        anim.SetBool("IsRunning", isRunning);
+        anim.SetFloat("Speed", Mathf.Abs(moveInput * runSpeed));
         anim.SetBool("IsGrounded", isGrounded);
         anim.SetFloat("VerticalVelocity", rb.linearVelocity.y);
     }
@@ -100,40 +102,38 @@ public class PlayerMovement : MonoBehaviour
             anim.SetTrigger("Jump");
         }
     }
-    
-    public void StartRunning()
-    {
-        if (canMove)
-        {
-            isRunning = true;
-        }
-    }
-
-    public void StopRunning()
-    {
-        isRunning = false;
-    }
 
     public void StartDash()
     {
         if (canMove && !isDashing && Time.time >= lastDashTime + dashCooldown)
         {
-            lastDashTime = Time.time; 
+            lastDashTime = Time.time;
             StartCoroutine(DashCoroutine());
         }
     }
 
+    // 👇 THAY ĐỔI: Cập nhật Coroutine của Dash
     private IEnumerator DashCoroutine()
     {
         isDashing = true;
         anim.SetTrigger("Dash");
         float originalGravity = rb.gravityScale;
         rb.gravityScale = 0f;
+        
+        // Vô hiệu hóa va chạm với layer của Enemy
+        Physics2D.IgnoreLayerCollision(playerLayer, enemyLayerIndex, true);
+
         rb.linearVelocity = new Vector2(transform.localScale.x * dashSpeed, 0f);
+        
         yield return new WaitForSeconds(dashDuration);
+        
         rb.gravityScale = originalGravity;
         isDashing = false;
+
+        // Kích hoạt lại va chạm với layer của Enemy
+        Physics2D.IgnoreLayerCollision(playerLayer, enemyLayerIndex, false);
     }
+
     public void LockMovement(bool lockState)
     {
         canMove = !lockState;

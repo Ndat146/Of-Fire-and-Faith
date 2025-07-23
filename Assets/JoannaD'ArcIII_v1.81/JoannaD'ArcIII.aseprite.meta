@@ -102,7 +102,7 @@ ScriptedImporter:
     generateIndividualEvents: 1
     generateSpriteAtlas: 1
   importFileNodeState: 1
-  platformSettingsDirtyTick: 0
+  platformSettingsDirtyTick: 638887362881636963
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -143,10 +143,36 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 8.5, y: -11.5}
+      - {x: 8.5, y: -3.5}
+      - {x: 5.5, y: -0.5}
+      - {x: 6.5, y: 3.5}
+      - {x: 11.5, y: 3.5}
+      - {x: 11.5, y: 6.5}
+      - {x: 7.5, y: 8.5}
+      - {x: 8.5, y: 16.5}
+      - {x: 3.5, y: 20.5}
+      - {x: -0.5, y: 19.5}
+      - {x: -3.5, y: 14.5}
+      - {x: -1.5, y: 8.5}
+      - {x: -4.5, y: 8.5}
+      - {x: -9.5, y: 6.5}
+      - {x: -10.5, y: 4.5}
+      - {x: -0.5, y: 3.5}
+      - {x: -0.5, y: -0.5}
+      - {x: -4.5, y: -5.5}
+      - {x: -1.5, y: -9.5}
+      - {x: -4.5, y: -15.5}
+      - {x: -4.5, y: -18.5}
+      - {x: -3.5, y: -19.5}
+      - {x: 1.5, y: -19.5}
+      - {x: 5.5, y: -18.5}
+      - {x: 9.5, y: -18.5}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 0.783
     uvTransform: {x: 47, y: 292}
   - name: Frame_80
     originalName: 
@@ -164,10 +190,32 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 9.5, y: -12}
+      - {x: 8.5, y: -8}
+      - {x: 6.5, y: -4}
+      - {x: 7.5, y: 3}
+      - {x: 12.5, y: 3}
+      - {x: 13.5, y: 4}
+      - {x: 12.5, y: 6}
+      - {x: 6.5, y: 7}
+      - {x: 8.5, y: 11}
+      - {x: 7.5, y: 17}
+      - {x: 3.5, y: 20}
+      - {x: -1.5, y: 17}
+      - {x: -3.5, y: 12}
+      - {x: -1.5, y: 8}
+      - {x: -10.5, y: 4}
+      - {x: -10.5, y: 2}
+      - {x: 0.5, y: 2}
+      - {x: 0.5, y: -3}
+      - {x: -2.5, y: -9}
+      - {x: -3.5, y: -18}
+      - {x: 10.5, y: -18}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 0.317
     uvTransform: {x: 4, y: 242}
   - name: Frame_81
     originalName: 
@@ -185,10 +233,28 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 6.5, y: -17}
+      - {x: 4.5, y: -15}
+      - {x: 4.5, y: -7}
+      - {x: 3.5, y: -2}
+      - {x: 9.5, y: -3}
+      - {x: 9.5, y: 0}
+      - {x: 1.5, y: 9}
+      - {x: 4.5, y: 10}
+      - {x: 2.5, y: 20}
+      - {x: -0.5, y: 21}
+      - {x: -3.5, y: 21}
+      - {x: -6.5, y: 14}
+      - {x: -6.5, y: 9}
+      - {x: -9.5, y: 0}
+      - {x: -4.5, y: 0}
+      - {x: -9.5, y: -19}
+      - {x: 6.5, y: -19}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 0.333
     uvTransform: {x: 172, y: 292}
   - name: Frame_82
     originalName: 
@@ -206,10 +272,32 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 7.5, y: -20}
+      - {x: 7.5, y: -18}
+      - {x: 5.5, y: -16}
+      - {x: 6.5, y: -5}
+      - {x: 3.5, y: 0}
+      - {x: 3.5, y: 3}
+      - {x: 6.5, y: 1}
+      - {x: 9.5, y: 1}
+      - {x: 9.5, y: 4}
+      - {x: 0.5, y: 10}
+      - {x: 2.5, y: 12}
+      - {x: 3.5, y: 20}
+      - {x: 0.5, y: 22}
+      - {x: -4.5, y: 22}
+      - {x: -8.5, y: 15}
+      - {x: -4.5, y: 11}
+      - {x: -9.5, y: 4}
+      - {x: -9.5, y: -3}
+      - {x: -4.5, y: -3}
+      - {x: -6.5, y: -7}
+      - {x: -8.5, y: -20}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 0.483
     uvTransform: {x: 42, y: 344}
   - name: Frame_83
     originalName: 
@@ -227,7 +315,27 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 7, y: -20}
+      - {x: 7, y: -18}
+      - {x: 5, y: -16}
+      - {x: 6, y: -5}
+      - {x: 5, y: -2}
+      - {x: 9, y: -2}
+      - {x: 10, y: 1}
+      - {x: 0, y: 10}
+      - {x: 2, y: 12}
+      - {x: 3, y: 20}
+      - {x: 0, y: 22}
+      - {x: -5, y: 22}
+      - {x: -9, y: 15}
+      - {x: -5, y: 11}
+      - {x: -10, y: 4}
+      - {x: -11, y: -3}
+      - {x: -5, y: -3}
+      - {x: -7, y: -5}
+      - {x: -9, y: -20}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -248,10 +356,41 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 1.5, y: -21}
+      - {x: 7.5, y: -21}
+      - {x: 7.5, y: -19}
+      - {x: 5.5, y: -17}
+      - {x: 5.5, y: -6}
+      - {x: 2.5, y: 0}
+      - {x: 8.5, y: -5}
+      - {x: 11.5, y: -2}
+      - {x: 3.5, y: 5}
+      - {x: 2.5, y: 7}
+      - {x: 2.5, y: 9}
+      - {x: 4.5, y: 9}
+      - {x: 4.5, y: 18}
+      - {x: 1.5, y: 21}
+      - {x: -5.5, y: 21}
+      - {x: -10.5, y: 15}
+      - {x: -10.5, y: 12}
+      - {x: -5.5, y: 7}
+      - {x: -9.5, y: 1}
+      - {x: -11.5, y: -4}
+      - {x: -11.5, y: -6}
+      - {x: -8.5, y: -7}
+      - {x: -3.5, y: 1}
+      - {x: -7.5, y: -7}
+      - {x: -7.5, y: -10}
+      - {x: -6.5, y: -12}
+      - {x: -8.5, y: -19}
+      - {x: -8.5, y: -21}
+      - {x: -3.5, y: -21}
+      - {x: 0.5, y: -11}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 1
     uvTransform: {x: 492, y: 242}
   - name: Frame_1
     originalName: 
@@ -269,10 +408,41 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 1, y: -21}
+      - {x: 7, y: -21}
+      - {x: 7, y: -19}
+      - {x: 5, y: -17}
+      - {x: 5, y: -6}
+      - {x: 2.5, y: 0}
+      - {x: 7, y: -6}
+      - {x: 10, y: -3}
+      - {x: 3.5, y: 5}
+      - {x: 2, y: 6}
+      - {x: 2, y: 7}
+      - {x: 4, y: 9}
+      - {x: 4, y: 18}
+      - {x: 1, y: 21}
+      - {x: -6, y: 21}
+      - {x: -11, y: 14}
+      - {x: -11, y: 11}
+      - {x: -6, y: 8}
+      - {x: -9.5, y: 1}
+      - {x: -10, y: -1}
+      - {x: -10, y: -5}
+      - {x: -9, y: -5}
+      - {x: -3.5, y: 1}
+      - {x: -7.5, y: -7}
+      - {x: -7.5, y: -10}
+      - {x: -6.5, y: -12}
+      - {x: -9, y: -19}
+      - {x: -9, y: -21}
+      - {x: -3.5, y: -21}
+      - {x: 0.5, y: -11}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 1
     uvTransform: {x: 529, y: 292}
   - name: Frame_2
     originalName: 
@@ -290,10 +460,40 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 2, y: -21}
+      - {x: 8, y: -21}
+      - {x: 8, y: -19}
+      - {x: 6, y: -17}
+      - {x: 6, y: -7}
+      - {x: 4, y: 0}
+      - {x: 8, y: -4}
+      - {x: 11, y: -1}
+      - {x: 5, y: 5}
+      - {x: 3, y: 7}
+      - {x: 5, y: 8}
+      - {x: 5, y: 18}
+      - {x: 2, y: 21}
+      - {x: -5, y: 21}
+      - {x: -10, y: 13}
+      - {x: -10, y: 10}
+      - {x: -5, y: 8}
+      - {x: -9, y: 3}
+      - {x: -10, y: -1}
+      - {x: -10, y: -4}
+      - {x: -9, y: -4}
+      - {x: -4, y: 1}
+      - {x: -2, y: 0}
+      - {x: -6, y: -8}
+      - {x: -6, y: -14}
+      - {x: -8, y: -19}
+      - {x: -8, y: -21}
+      - {x: -3, y: -21}
+      - {x: 0.5, y: -11}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 1
     uvTransform: {x: 567, y: 292}
   - name: Frame_3
     originalName: 
@@ -311,7 +511,36 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 0.5, y: -21.5}
+      - {x: 6.5, y: -21.5}
+      - {x: 6.5, y: -19.5}
+      - {x: 4.5, y: -17.5}
+      - {x: 5.5, y: -14.5}
+      - {x: 5.5, y: -6.5}
+      - {x: 5.5, y: -1.5}
+      - {x: 8.5, y: -1.5}
+      - {x: 8.5, y: 1.5}
+      - {x: 1.5, y: 8.5}
+      - {x: 3.5, y: 8.5}
+      - {x: 3.5, y: 18.5}
+      - {x: 0.5, y: 21.5}
+      - {x: -6.5, y: 21.5}
+      - {x: -10.5, y: 15.5}
+      - {x: -10.5, y: 10.5}
+      - {x: -7.5, y: 7.5}
+      - {x: -10.5, y: 1.5}
+      - {x: -10.5, y: -4.5}
+      - {x: -9.5, y: -4.5}
+      - {x: -4.5, y: 1.5}
+      - {x: -2.5, y: -0.5}
+      - {x: -7.5, y: -7.5}
+      - {x: -7.5, y: -13.5}
+      - {x: -9.5, y: -19.5}
+      - {x: -9.5, y: -21.5}
+      - {x: -4.5, y: -21.5}
+      - {x: -0.5, y: -11.5}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -332,7 +561,36 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 1, y: -21.5}
+      - {x: 7, y: -21.5}
+      - {x: 7, y: -19.5}
+      - {x: 5, y: -17.5}
+      - {x: 5, y: -11.5}
+      - {x: 5, y: -3.5}
+      - {x: 4, y: -0.5}
+      - {x: 9, y: -0.5}
+      - {x: 9, y: 2.5}
+      - {x: 1.5, y: 8.5}
+      - {x: 3.5, y: 8.5}
+      - {x: 3.5, y: 18.5}
+      - {x: 0.5, y: 21.5}
+      - {x: -6, y: 21.5}
+      - {x: -11, y: 14.5}
+      - {x: -11, y: 11.5}
+      - {x: -6, y: 8.5}
+      - {x: -10, y: 2.5}
+      - {x: -10, y: -3.5}
+      - {x: -9, y: -3.5}
+      - {x: -4.5, y: 1.5}
+      - {x: -2.5, y: -0.5}
+      - {x: -7, y: -7.5}
+      - {x: -7, y: -13.5}
+      - {x: -9, y: -19.5}
+      - {x: -9, y: -21.5}
+      - {x: -4, y: -21.5}
+      - {x: -0.5, y: -11.5}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -353,7 +611,36 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 1, y: -21.5}
+      - {x: 7, y: -21.5}
+      - {x: 7, y: -19.5}
+      - {x: 5, y: -17.5}
+      - {x: 5, y: -11.5}
+      - {x: 5, y: -3.5}
+      - {x: 4, y: -0.5}
+      - {x: 8, y: -4.5}
+      - {x: 11, y: -1.5}
+      - {x: 1.5, y: 8.5}
+      - {x: 4, y: 8.5}
+      - {x: 4, y: 18.5}
+      - {x: 1, y: 21.5}
+      - {x: -6, y: 21.5}
+      - {x: -11, y: 15.5}
+      - {x: -11, y: 12.5}
+      - {x: -6, y: 8.5}
+      - {x: -11, y: -0.5}
+      - {x: -11, y: -4.5}
+      - {x: -10, y: -4.5}
+      - {x: -4.5, y: 1.5}
+      - {x: -2.5, y: -0.5}
+      - {x: -7, y: -7.5}
+      - {x: -7, y: -13.5}
+      - {x: -9, y: -19.5}
+      - {x: -9, y: -21.5}
+      - {x: -4, y: -21.5}
+      - {x: -0.5, y: -11.5}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -374,7 +661,36 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 1.5, y: -21}
+      - {x: 7.5, y: -21}
+      - {x: 7.5, y: -19}
+      - {x: 5.5, y: -17}
+      - {x: 5.5, y: -6}
+      - {x: 2.5, y: 0}
+      - {x: 8.5, y: -5}
+      - {x: 11.5, y: -2}
+      - {x: 4.5, y: 3}
+      - {x: 2.5, y: 7}
+      - {x: 4.5, y: 9}
+      - {x: 4.5, y: 18}
+      - {x: 1, y: 21}
+      - {x: -5.5, y: 21}
+      - {x: -10.5, y: 15}
+      - {x: -10.5, y: 12}
+      - {x: -5.5, y: 8}
+      - {x: -11.5, y: -4}
+      - {x: -11.5, y: -6}
+      - {x: -8.5, y: -7}
+      - {x: -4.5, y: 1.5}
+      - {x: -2.5, y: 1}
+      - {x: -7.5, y: -7}
+      - {x: -6.5, y: -12}
+      - {x: -8.5, y: -19}
+      - {x: -8.5, y: -21}
+      - {x: -3.5, y: -21}
+      - {x: 0.5, y: -11}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -1487,7 +1803,38 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 1.5, y: -21}
+      - {x: 7.5, y: -21}
+      - {x: 7.5, y: -19}
+      - {x: 5.5, y: -17}
+      - {x: 5.5, y: -6}
+      - {x: 2.5, y: 0}
+      - {x: 8.5, y: -5}
+      - {x: 11.5, y: -2}
+      - {x: 3.5, y: 5}
+      - {x: 2.5, y: 7}
+      - {x: 2.5, y: 9}
+      - {x: 4.5, y: 9}
+      - {x: 4.5, y: 18}
+      - {x: 1.5, y: 21}
+      - {x: -5.5, y: 21}
+      - {x: -10.5, y: 15}
+      - {x: -10.5, y: 12}
+      - {x: -5.5, y: 7}
+      - {x: -9.5, y: 1}
+      - {x: -11.5, y: -4}
+      - {x: -11.5, y: -6}
+      - {x: -8.5, y: -7}
+      - {x: -3.5, y: 1}
+      - {x: -7.5, y: -7}
+      - {x: -7.5, y: -10}
+      - {x: -6.5, y: -12}
+      - {x: -8.5, y: -19}
+      - {x: -8.5, y: -21}
+      - {x: -3.5, y: -21}
+      - {x: 0.5, y: -11}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -1508,7 +1855,27 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: -10.5, y: -4.5}
+      - {x: -6.5, y: -3.5}
+      - {x: -6.5, y: -22.5}
+      - {x: -3.5, y: -22.5}
+      - {x: 0.5, y: -16.5}
+      - {x: 3.5, y: -15.5}
+      - {x: 6.5, y: -9.5}
+      - {x: 3.5, y: -2.5}
+      - {x: 5.5, y: 0.5}
+      - {x: 8.5, y: 0.5}
+      - {x: 8.5, y: 4.5}
+      - {x: 1.5, y: 10.5}
+      - {x: 4.5, y: 12.5}
+      - {x: 3.5, y: 20.5}
+      - {x: 1.5, y: 21.5}
+      - {x: -4.5, y: 20.5}
+      - {x: -6.5, y: 11.5}
+      - {x: -4.5, y: 10.5}
+      - {x: -11.5, y: -2.5}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -1529,10 +1896,31 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: -7.5, y: -4.5}
+      - {x: -1.5, y: -0.5}
+      - {x: -3.5, y: -19.5}
+      - {x: -1.5, y: -19.5}
+      - {x: 3.5, y: -13.5}
+      - {x: 8.5, y: -13.5}
+      - {x: 11.5, y: -8.5}
+      - {x: 11.5, y: -4.5}
+      - {x: 7.5, y: -1.5}
+      - {x: 9.5, y: 0.5}
+      - {x: 12.5, y: 0.5}
+      - {x: 12.5, y: 4.5}
+      - {x: 7.5, y: 6.5}
+      - {x: 7.5, y: 9.5}
+      - {x: 8.5, y: 20.5}
+      - {x: 5.5, y: 22.5}
+      - {x: 1.5, y: 22.5}
+      - {x: -3.5, y: 11.5}
+      - {x: 0.5, y: 10.5}
+      - {x: -7.5, y: -2.5}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 0.492
     uvTransform: {x: 339, y: 140}
   - name: Frame_71
     originalName: 
@@ -1550,7 +1938,28 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: -6.5, y: -4.5}
+      - {x: -1.5, y: -0.5}
+      - {x: -2.5, y: -19.5}
+      - {x: -0.5, y: -19.5}
+      - {x: 3.5, y: -13.5}
+      - {x: 9.5, y: -13.5}
+      - {x: 12.5, y: -8.5}
+      - {x: 12.5, y: -4.5}
+      - {x: 8.5, y: -0.5}
+      - {x: 10.5, y: 0.5}
+      - {x: 13.5, y: 0.5}
+      - {x: 13.5, y: 4.5}
+      - {x: 9.5, y: 6.5}
+      - {x: 8.5, y: 10.5}
+      - {x: 10.5, y: 19.5}
+      - {x: 6.5, y: 21.5}
+      - {x: 2.5, y: 21.5}
+      - {x: -1.5, y: 12.5}
+      - {x: 0.5, y: 9.5}
+      - {x: -6.5, y: -2.5}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -1571,7 +1980,27 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: -6, y: -4.5}
+      - {x: -1, y: -1.5}
+      - {x: -2, y: -19.5}
+      - {x: 0, y: -19.5}
+      - {x: 3.5, y: -13.5}
+      - {x: 9.5, y: -13.5}
+      - {x: 13, y: -8.5}
+      - {x: 13, y: -4.5}
+      - {x: 9, y: -0.5}
+      - {x: 13.5, y: 0.5}
+      - {x: 13.5, y: 4.5}
+      - {x: 9.5, y: 6.5}
+      - {x: 8.5, y: 10.5}
+      - {x: 10.5, y: 19.5}
+      - {x: 6.5, y: 21.5}
+      - {x: 2.5, y: 21.5}
+      - {x: -1.5, y: 12.5}
+      - {x: 2, y: 10.5}
+      - {x: -6, y: -2.5}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -1592,7 +2021,30 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: -6.5, y: -2.5}
+      - {x: 1.5, y: 4.5}
+      - {x: 2.5, y: -4.5}
+      - {x: -2.5, y: -16.5}
+      - {x: -2.5, y: -20.5}
+      - {x: -1.5, y: -21.5}
+      - {x: 1.5, y: -21.5}
+      - {x: 6.5, y: -19.5}
+      - {x: 9.5, y: -19.5}
+      - {x: 12.5, y: -10.5}
+      - {x: 13.5, y: -4.5}
+      - {x: 8.5, y: -0.5}
+      - {x: 14.5, y: 1.5}
+      - {x: 14.5, y: 4.5}
+      - {x: 8.5, y: 8.5}
+      - {x: 9.5, y: 18.5}
+      - {x: 6.5, y: 20.5}
+      - {x: 1.5, y: 20.5}
+      - {x: -1.5, y: 12.5}
+      - {x: 2.5, y: 9.5}
+      - {x: -2.5, y: 6.5}
+      - {x: -7.5, y: -0.5}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -1613,7 +2065,29 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 5.5, y: -7}
+      - {x: 3.5, y: -2}
+      - {x: 3.5, y: 3}
+      - {x: 10.5, y: 2}
+      - {x: 10.5, y: 5}
+      - {x: 3.5, y: 8}
+      - {x: 5.5, y: 17}
+      - {x: 3.5, y: 20}
+      - {x: -4.5, y: 17}
+      - {x: -4.5, y: 9}
+      - {x: -10.5, y: 7}
+      - {x: -12.5, y: 3}
+      - {x: -9.5, y: 1}
+      - {x: -7.5, y: 5}
+      - {x: -2.5, y: 4}
+      - {x: -2.5, y: -2}
+      - {x: -4.5, y: -7}
+      - {x: -4.5, y: -13}
+      - {x: -1.5, y: -20}
+      - {x: 2.5, y: -22}
+      - {x: 5.5, y: -22}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -1634,7 +2108,27 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 6.5, y: -11}
+      - {x: 6.5, y: -2}
+      - {x: 5.5, y: 1}
+      - {x: 13.5, y: 3}
+      - {x: 13.5, y: 6}
+      - {x: 9.5, y: 9}
+      - {x: 8.5, y: 17}
+      - {x: 3.5, y: 20}
+      - {x: -2.5, y: 17}
+      - {x: -0.5, y: 9}
+      - {x: -7.5, y: 8}
+      - {x: -9.5, y: 4}
+      - {x: -0.5, y: 4}
+      - {x: -0.5, y: -2}
+      - {x: -3.5, y: -6}
+      - {x: 0.5, y: -11}
+      - {x: 0.5, y: -16}
+      - {x: 3.5, y: -22}
+      - {x: 5.5, y: -22}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -1655,10 +2149,28 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 5.5, y: 4.5}
+      - {x: 12.5, y: 2.5}
+      - {x: 12.5, y: 5.5}
+      - {x: 7.5, y: 8.5}
+      - {x: 9.5, y: 17.5}
+      - {x: 4.5, y: 21.5}
+      - {x: -0.5, y: 22.5}
+      - {x: -5.5, y: 13.5}
+      - {x: -2.5, y: 8.5}
+      - {x: -8.5, y: 7.5}
+      - {x: -10.5, y: 3.5}
+      - {x: -1.5, y: 4.5}
+      - {x: -1.5, y: -2.5}
+      - {x: -4.5, y: -7.5}
+      - {x: -0.5, y: -16.5}
+      - {x: 2.5, y: -22.5}
+      - {x: 5.5, y: -22.5}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 0.367
     uvTransform: {x: 845, y: 140}
   - name: Frame_77
     originalName: 
@@ -1676,7 +2188,25 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 5.5, y: 4.5}
+      - {x: 12.5, y: 2.5}
+      - {x: 12.5, y: 5.5}
+      - {x: 7.5, y: 8.5}
+      - {x: 8.5, y: 18.5}
+      - {x: 5.5, y: 21.5}
+      - {x: -1.5, y: 21.5}
+      - {x: -5.5, y: 15.5}
+      - {x: -2.5, y: 9.5}
+      - {x: -8.5, y: 7.5}
+      - {x: -10.5, y: 3.5}
+      - {x: -1.5, y: 4.5}
+      - {x: -1.5, y: -2.5}
+      - {x: -4.5, y: -7.5}
+      - {x: -0.5, y: -16.5}
+      - {x: 2.5, y: -22.5}
+      - {x: 5.5, y: -22.5}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -1697,7 +2227,25 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 5.5, y: 5}
+      - {x: 12.5, y: 2.5}
+      - {x: 12.5, y: 5.5}
+      - {x: 7.5, y: 8.5}
+      - {x: 8.5, y: 18.5}
+      - {x: 6.5, y: 21}
+      - {x: -1.5, y: 21}
+      - {x: -6.5, y: 15}
+      - {x: -2.5, y: 9.5}
+      - {x: -8.5, y: 7.5}
+      - {x: -10.5, y: 4}
+      - {x: -1.5, y: 4.5}
+      - {x: -1.5, y: -2.5}
+      - {x: -2.5, y: -7}
+      - {x: -0.5, y: -16}
+      - {x: 2.5, y: -22}
+      - {x: 5.5, y: -22}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -2054,10 +2602,54 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 20.5, y: -11.5}
+      - {x: 19.5, y: -7.5}
+      - {x: 17.5, y: -5.5}
+      - {x: 17.5, y: -4.5}
+      - {x: 19.5, y: -2.5}
+      - {x: 19.5, y: 1.5}
+      - {x: 16.5, y: 3.5}
+      - {x: 16.5, y: 6.5}
+      - {x: 14.5, y: 8.5}
+      - {x: 11.5, y: 8.5}
+      - {x: 9.5, y: 7.5}
+      - {x: 6.5, y: 9.5}
+      - {x: 5.5, y: 11.5}
+      - {x: 1.5, y: 11.5}
+      - {x: -1.5, y: 14.5}
+      - {x: -24.5, y: 14.5}
+      - {x: -25.5, y: 13.5}
+      - {x: -25.5, y: 8.5}
+      - {x: -16.5, y: 8.5}
+      - {x: -15.5, y: 7.5}
+      - {x: -8.5, y: 7.5}
+      - {x: -7.5, y: 6.5}
+      - {x: -3.5, y: 6.5}
+      - {x: -8.5, y: 5.5}
+      - {x: -12.5, y: 1.5}
+      - {x: -11.5, y: -1.5}
+      - {x: -8.5, y: -1.5}
+      - {x: -6.5, y: -2.5}
+      - {x: -7.5, y: -4.5}
+      - {x: -4.5, y: -7.5}
+      - {x: -6.5, y: -9.5}
+      - {x: -6.5, y: -11.5}
+      - {x: -4.5, y: -13.5}
+      - {x: -1.5, y: -13.5}
+      - {x: 0.5, y: -12.5}
+      - {x: 1.5, y: -13.5}
+      - {x: 3.5, y: -13.5}
+      - {x: 5.5, y: -11.5}
+      - {x: 7.5, y: -11.5}
+      - {x: 9.5, y: -14.5}
+      - {x: 11.5, y: -13.5}
+      - {x: 11.5, y: -14.5}
+      - {x: 17.5, y: -14.5}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 1
     uvTransform: {x: 910, y: 47}
   - name: Frame_101
     originalName: 
@@ -2075,10 +2667,46 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 14, y: -14.5}
+      - {x: 14, y: -12.5}
+      - {x: 16, y: -9.5}
+      - {x: 16, y: -4.5}
+      - {x: 15, y: -3.5}
+      - {x: 15, y: -0.5}
+      - {x: 13, y: 1.5}
+      - {x: 10, y: 1.5}
+      - {x: 8, y: -0.5}
+      - {x: 9, y: 3.5}
+      - {x: 7, y: 5.5}
+      - {x: 5, y: 5.5}
+      - {x: 3, y: 7.5}
+      - {x: 2, y: 7.5}
+      - {x: -3, y: 12.5}
+      - {x: -4, y: 12.5}
+      - {x: -5, y: 11.5}
+      - {x: -14, y: 16.5}
+      - {x: -22, y: 16.5}
+      - {x: -22, y: 13.5}
+      - {x: -20, y: 10.5}
+      - {x: -10, y: 6.5}
+      - {x: -11, y: 5.5}
+      - {x: -11, y: 0.5}
+      - {x: -12, y: -1.5}
+      - {x: -11, y: -2.5}
+      - {x: -18, y: -9.5}
+      - {x: -18, y: -11.5}
+      - {x: -16, y: -13.5}
+      - {x: -12, y: -12.5}
+      - {x: -11, y: -14.5}
+      - {x: -8, y: -15.5}
+      - {x: -5, y: -15.5}
+      - {x: -4, y: -16.5}
+      - {x: 12, y: -16.5}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 1
     uvTransform: {x: 496, y: 93}
   - name: Frame_102
     originalName: 
@@ -2096,10 +2724,42 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 2, y: -10}
+      - {x: 3, y: -8}
+      - {x: 7, y: -8}
+      - {x: 7, y: -4}
+      - {x: 8, y: -3}
+      - {x: 8, y: -1}
+      - {x: 6, y: 1}
+      - {x: 7, y: 2}
+      - {x: 7, y: 4}
+      - {x: 6, y: 6}
+      - {x: 4, y: 7}
+      - {x: 4, y: 9}
+      - {x: 1, y: 15}
+      - {x: -5, y: 15}
+      - {x: -4, y: 13}
+      - {x: -4, y: 10}
+      - {x: -3, y: 9}
+      - {x: -3, y: 6}
+      - {x: -4, y: 10}
+      - {x: -7, y: 11}
+      - {x: -10, y: 11}
+      - {x: -12, y: 9}
+      - {x: -12, y: 7}
+      - {x: -10, y: 5}
+      - {x: -11, y: 4}
+      - {x: -15, y: 7}
+      - {x: -17, y: 7}
+      - {x: -19, y: 5}
+      - {x: -19, y: -12}
+      - {x: -17, y: -14}
+      - {x: -9, y: -15}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 1
     uvTransform: {x: 706, y: 344}
   - name: Frame_103
     originalName: 
@@ -2117,10 +2777,34 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 4, y: -11.5}
+      - {x: 6, y: -11.5}
+      - {x: 10, y: -8.5}
+      - {x: 12, y: -3.5}
+      - {x: 11, y: -2.5}
+      - {x: 13, y: -0.5}
+      - {x: 13, y: 3.5}
+      - {x: 14, y: 5.5}
+      - {x: 11, y: 7.5}
+      - {x: 8, y: 5.5}
+      - {x: 5, y: 7.5}
+      - {x: 5, y: 10.5}
+      - {x: 3, y: 13.5}
+      - {x: -4, y: 13.5}
+      - {x: -5, y: 11.5}
+      - {x: -8, y: 10.5}
+      - {x: -12, y: 7.5}
+      - {x: -13, y: 4.5}
+      - {x: -16, y: 0.5}
+      - {x: -16, y: -11.5}
+      - {x: -10, y: -11.5}
+      - {x: -7, y: -9.5}
+      - {x: -5, y: -11.5}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 1
     uvTransform: {x: 936, y: 193}
   - name: Frame_104
     originalName: 
@@ -2138,10 +2822,35 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 9.5, y: -10.5}
+      - {x: 12.5, y: -7.5}
+      - {x: 12.5, y: -6.5}
+      - {x: 9.5, y: -3.5}
+      - {x: 13.5, y: -3.5}
+      - {x: 16.5, y: -0.5}
+      - {x: 16.5, y: 2.5}
+      - {x: 14.5, y: 4.5}
+      - {x: 11.5, y: 4.5}
+      - {x: 9.5, y: 5.5}
+      - {x: 9.5, y: 6.5}
+      - {x: 4.5, y: 11.5}
+      - {x: 0.5, y: 12.5}
+      - {x: -1.5, y: 10.5}
+      - {x: -4.5, y: 13.5}
+      - {x: -12.5, y: 13.5}
+      - {x: -17.5, y: 8.5}
+      - {x: -17.5, y: 2.5}
+      - {x: -16.5, y: 0.5}
+      - {x: -17.5, y: -0.5}
+      - {x: -17.5, y: -8.5}
+      - {x: -16.5, y: -9.5}
+      - {x: -14.5, y: -8.5}
+      - {x: -4.5, y: -13.5}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 1
     uvTransform: {x: 666, y: 193}
   - name: Frame_105
     originalName: 
@@ -2159,10 +2868,43 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: -6.5, y: -15.5}
+      - {x: -7.1666718, y: -10.833328}
+      - {x: -4.5, y: -13.5}
+      - {x: -1.5, y: -13.5}
+      - {x: 0.5, y: -11.5}
+      - {x: 0.5, y: -9.5}
+      - {x: 1.5, y: -8.5}
+      - {x: 2.5, y: -8.5}
+      - {x: 4.5, y: -6.5}
+      - {x: 6.5, y: -9.5}
+      - {x: 7.5, y: -11.5}
+      - {x: 13.5, y: -11.5}
+      - {x: 13.5, y: -6.5}
+      - {x: 12.5, y: -5.5}
+      - {x: 12.5, y: -3.5}
+      - {x: 13.5, y: -2.5}
+      - {x: 13.5, y: 13.5}
+      - {x: 9.5, y: 16.5}
+      - {x: -0.5, y: 16.5}
+      - {x: -2.5, y: 14.5}
+      - {x: -2.5, y: 13.5}
+      - {x: -4.5, y: 10.5}
+      - {x: -7.5, y: 11.5}
+      - {x: -10.5, y: 8.5}
+      - {x: -10.5, y: 6.5}
+      - {x: -13.5, y: 3.5}
+      - {x: -13.5, y: 2.5}
+      - {x: -12.5, y: 0.5}
+      - {x: -13.5, y: -0.5}
+      - {x: -13.5, y: -15.5}
+      - {x: -12.5, y: -16.5}
+      - {x: -7.5, y: -16.5}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 1
     uvTransform: {x: 864, y: 193}
   - name: Frame_106
     originalName: 
@@ -2180,10 +2922,45 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: -8.5, y: -17.5}
+      - {x: -8.5, y: -15.5}
+      - {x: -7.5, y: -12.5}
+      - {x: -4.5, y: -16.5}
+      - {x: -0.5, y: -16.5}
+      - {x: 1.5, y: -14.5}
+      - {x: 1.5, y: -11.5}
+      - {x: 2.5, y: -9.5}
+      - {x: 3.5, y: -13.5}
+      - {x: 7.5, y: -16.5}
+      - {x: 10.5, y: -16.5}
+      - {x: 12.5, y: -14.5}
+      - {x: 12.5, y: -12.5}
+      - {x: 10.5, y: -8.5}
+      - {x: 13.5, y: -6.5}
+      - {x: 13.5, y: 4.5}
+      - {x: 10.5, y: 7.5}
+      - {x: 11.5, y: 10.5}
+      - {x: 11.5, y: 15.5}
+      - {x: 8.5, y: 19.5}
+      - {x: -1.5, y: 19.5}
+      - {x: -4.5, y: 17.5}
+      - {x: -6.5, y: 12.5}
+      - {x: -6.5, y: 10.5}
+      - {x: -5.5, y: 9.5}
+      - {x: -9.5, y: 8.5}
+      - {x: -9.5, y: 4.5}
+      - {x: -11.5, y: 3.5}
+      - {x: -12.5, y: -0.5}
+      - {x: -11.5, y: -2.5}
+      - {x: -12.5, y: -3.5}
+      - {x: -13.5, y: -11.5}
+      - {x: -13.5, y: -19.5}
+      - {x: -10.5, y: -19.5}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 1
     uvTransform: {x: 157, y: 193}
   - name: Frame_107
     originalName: 
@@ -2201,10 +2978,52 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: -4, y: -19}
+      - {x: -3, y: -20}
+      - {x: 4, y: -20}
+      - {x: 7, y: -18}
+      - {x: 6, y: -15}
+      - {x: 8, y: -13}
+      - {x: 8, y: -9}
+      - {x: 9, y: -7}
+      - {x: 10, y: -8}
+      - {x: 12, y: -8}
+      - {x: 14, y: -6}
+      - {x: 14, y: 8}
+      - {x: 13, y: 9}
+      - {x: 9, y: 9}
+      - {x: 8, y: 12}
+      - {x: 9, y: 13}
+      - {x: 9, y: 16}
+      - {x: 6, y: 20}
+      - {x: -5, y: 20}
+      - {x: -7, y: 18}
+      - {x: -7, y: 17}
+      - {x: -9, y: 15}
+      - {x: -10, y: 10}
+      - {x: -9, y: 9}
+      - {x: -9, y: 8}
+      - {x: -13, y: 9}
+      - {x: -14, y: 8}
+      - {x: -14, y: 4}
+      - {x: -13, y: 3}
+      - {x: -13, y: 1}
+      - {x: -14, y: 0}
+      - {x: -14, y: -3}
+      - {x: -12, y: -4}
+      - {x: -14, y: -5}
+      - {x: -14, y: -11}
+      - {x: -13, y: -11}
+      - {x: -10, y: -13}
+      - {x: -12, y: -16}
+      - {x: -12, y: -18}
+      - {x: -10, y: -20}
+      - {x: -5, y: -20}
     indices: 
     edges: []
-    tessellationDetail: 0
+    tessellationDetail: 1
     uvTransform: {x: 789, y: 344}
   - name: Frame_108
     originalName: 
@@ -2222,7 +3041,38 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 1, y: -21.5}
+      - {x: 7, y: -21.5}
+      - {x: 7.5, y: -19}
+      - {x: 5.5, y: -17}
+      - {x: 5.5, y: -6}
+      - {x: 2.5, y: 0}
+      - {x: 8.5, y: -5}
+      - {x: 11.5, y: -2}
+      - {x: 3.5, y: 5}
+      - {x: 2.5, y: 7}
+      - {x: 2.5, y: 9}
+      - {x: 4.5, y: 9}
+      - {x: 4.5, y: 18}
+      - {x: 1.5, y: 21}
+      - {x: -5.5, y: 21}
+      - {x: -10.5, y: 15}
+      - {x: -10.5, y: 12}
+      - {x: -5.5, y: 7}
+      - {x: -9.5, y: 1}
+      - {x: -11.5, y: -4}
+      - {x: -11.5, y: -6}
+      - {x: -8.5, y: -7}
+      - {x: -3.5, y: 1}
+      - {x: -7.5, y: -7}
+      - {x: -7.5, y: -10}
+      - {x: -6.5, y: -12}
+      - {x: -9, y: -19.5}
+      - {x: -9, y: -21.5}
+      - {x: -4, y: -21.5}
+      - {x: 0.5, y: -11}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -5187,8 +6037,32 @@ ScriptedImporter:
     tileSetIndex: 0
     parentIndex: -1
   tileSets: []
-  platformSettings: []
-  generatePhysicsShape: 0
+  platformSettings:
+  - name: DefaultTexturePlatform
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Standalone
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  generatePhysicsShape: 1
   secondarySpriteTextures: []
   spritePackingTag: 
   canvasSize: {x: 128, y: 144}

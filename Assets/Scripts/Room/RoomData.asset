@@ -12,7 +12,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 566d726dd44885c4ebc3deb5c5a04bea, type: 3}
   m_Name: RoomData
   m_EditorClassIdentifier: 
-  roomName: 1
-  spawnPoints:
-  - position: {x: 0, y: 0, z: 0}
-    monsterToSpawn: {fileID: 11400000, guid: 5abccaaa1707e1840a4dc2f02e517a16, type: 2}
+  roomName: Test Room
+  waves:
+  - waveName: Your mom
+    spawnPointsInWave:
+    - position: {x: 0, y: 0, z: 0}
+      monsterToSpawn: {fileID: 11400000, guid: 5abccaaa1707e1840a4dc2f02e517a16, type: 2}
+  - waveName: Your sis
+    spawnPointsInWave:
+    - position: {x: 0, y: 0, z: 0}
+      monsterToSpawn: {fileID: 11400000, guid: 5abccaaa1707e1840a4dc2f02e517a16, type: 2}
+  - waveName: "Tr\xE0 B\xF4ng"
+    spawnPointsInWave:
+    - position: {x: 0, y: 0, z: 0}
+      monsterToSpawn: {fileID: 11400000, guid: 5abccaaa1707e1840a4dc2f02e517a16, type: 2}
+  - waveName: You
+    spawnPointsInWave:
+    - position: {x: 0, y: 0, z: 0}
+      monsterToSpawn: {fileID: 11400000, guid: 5abccaaa1707e1840a4dc2f02e517a16, type: 2}
+  - waveName: "\u0110\u1ED9 ngu cao b\u1EB1ng"
+    spawnPointsInWave:
+    - position: {x: 0, y: 0, z: 0}
+      monsterToSpawn: {fileID: 11400000, guid: 5abccaaa1707e1840a4dc2f02e517a16, type: 2}

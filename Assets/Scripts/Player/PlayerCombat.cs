@@ -1,194 +1,152 @@
-using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 
-public class PlayerCombat : MonoBehaviour, IDamageable
+public class PlayerCombat : MonoBehaviour
 {
-    [Header("Health System")]
-    public int maxHealth = 100;
-    public int currentHealth;
-    [Tooltip("Thanh Slider chính hiển thị máu hiện tại.")]
-    public Slider healthSlider; 
-    [Tooltip("Thanh Slider nền, hiển thị lượng máu vừa mất.")]
-    public Slider delayedHealthSlider; 
-    [Tooltip("Tốc độ thanh máu trễ đuổi kịp thanh máu chính.")]
-    public float healthChangeSpeed = 0.5f;
+    [Header("Components")]
+    private Animator anim;
+    private PlayerMovement movement;
+    private HealthSystem healthSystem;
 
-    [Header("Damage Effect")]
-    public float invincibilityTime = 1f;
-    [Tooltip("Màu nhân vật nháy sang khi trúng đòn.")]
-    public Color flashColor = Color.white;
-    private bool isInvincible = false;
-    private SpriteRenderer spriteRenderer;
-    private Color originalColor;
-    private Coroutine delayedHealthCoroutine;
+    [Header("Attack Settings")]
+    [SerializeField] private int lightAttackDamage = 10;
+    [SerializeField] private int heavyAttackDamage = 20;
+    [SerializeField] private float holdThreshold = 0.3f; // Ngưỡng giữ để tính heavy attack
 
-    [Header("Combat Settings")]
-    public GameObject hitbox; 
-    public int lightAttackDamage = 10;
-    public int heavyAttackDamage = 25;
-    private int currentDamage;
+    [Header("Hitboxes")]
+    [SerializeField] private GameObject[] attackHitboxes;
 
-    [Header("Tap vs Hold Attack")]
-    public float holdThreshold = 0.3f;
+    // Combo System
+    private int comboCounter = 0;
+    private bool heavyAttackTriggered = false; // Cờ để kiểm tra xem heavy attack đã được kích hoạt chưa
+
+    // Input States
     private float holdTimer = 0f;
     private bool isHoldingAttack = false;
-    private bool heavyAttackTriggered = false;
-    
-    private Animator anim;
-    private PlayerMovement movement; 
-    private bool canAirAttack = true; 
-    
+
     void Awake()
     {
         anim = GetComponent<Animator>();
         movement = GetComponent<PlayerMovement>();
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        originalColor = spriteRenderer.color;
+        healthSystem = GetComponent<HealthSystem>();
 
-        currentHealth = maxHealth;
-        // Cài đặt các thanh máu
-        if(healthSlider) 
-        {
-            healthSlider.maxValue = maxHealth;
-            healthSlider.value = maxHealth;
-        }
-        if(delayedHealthSlider)
-        {
-            delayedHealthSlider.maxValue = maxHealth;
-            delayedHealthSlider.value = maxHealth;
-        }
-        
-        hitbox.SetActive(false);
+        DisableAllHitboxes();
+    }
+
+    private void OnEnable()
+    {
+        if (healthSystem != null) healthSystem.OnDeath += HandleDeath;
+    }
+
+    private void OnDisable()
+    {
+        if (healthSystem != null) healthSystem.OnDeath -= HandleDeath;
     }
 
     void Update()
     {
+        // === LOGIC MỚI CHO HEAVY ATTACK ===
+        // Nếu người chơi đang giữ nút tấn công
         if (isHoldingAttack)
         {
+            // Tăng bộ đếm thời gian
             holdTimer += Time.deltaTime;
+
+            // Nếu thời gian giữ đã vượt ngưỡng VÀ heavy attack chưa được kích hoạt trong lần nhấn này
             if (holdTimer >= holdThreshold && !heavyAttackTriggered)
             {
+                // Đánh dấu là đã kích hoạt heavy attack
                 heavyAttackTriggered = true;
+                // Thực hiện đòn đánh ngay lập tức!
                 PerformHeavyAttack();
             }
         }
+
+        anim.SetBool("IsGrounded", movement.isGrounded);
     }
 
-    // ===== HỆ THỐNG NHẬN SÁT THƯƠNG =====
-    public void TakeDamage(int damage)
-    {
-        if (isInvincible) return;
-
-        currentHealth = Mathf.Max(0, currentHealth - damage);
-        
-        // Cập nhật thanh máu chính ngay lập tức
-        if (healthSlider) healthSlider.value = currentHealth;
-
-        // Bắt đầu hiệu ứng nháy trắng và bất tử
-        StartCoroutine(InvincibilityFlashCoroutine());
-        
-        // Bắt đầu hiệu ứng thanh máu trễ
-        if (delayedHealthCoroutine != null) StopCoroutine(delayedHealthCoroutine);
-        delayedHealthCoroutine = StartCoroutine(DelayedHealthBarUpdateCoroutine());
-
-        if (currentHealth <= 0)
-        {
-            Die();
-        }
-    }
-
-    private IEnumerator InvincibilityFlashCoroutine()
-    {
-        isInvincible = true;
-        float flashDuration = invincibilityTime / 6; // Chia nhỏ thời gian để nháy 3 lần
-        for (int i = 0; i < 3; i++)
-        {
-            spriteRenderer.color = flashColor;
-            yield return new WaitForSeconds(flashDuration);
-            spriteRenderer.color = originalColor;
-            yield return new WaitForSeconds(flashDuration);
-        }
-        isInvincible = false;
-    }
-    
-    private IEnumerator DelayedHealthBarUpdateCoroutine()
-    {
-        // Chờ một chút trước khi thanh máu trễ bắt đầu chạy
-        yield return new WaitForSeconds(0.5f);
-
-        float elapsedTime = 0f;
-        float startValue = delayedHealthSlider.value;
-        
-        while(elapsedTime < healthChangeSpeed)
-        {
-            elapsedTime += Time.deltaTime;
-            delayedHealthSlider.value = Mathf.Lerp(startValue, currentHealth, elapsedTime / healthChangeSpeed);
-            yield return null;
-        }
-        // Đảm bảo giá trị cuối cùng chính xác
-        delayedHealthSlider.value = currentHealth;
-    }
-
-    private void Die()
-    {
-        anim.SetTrigger("Death");
-        movement.LockMovement(true);
-        this.enabled = false;
-        Debug.Log("Player Died!");
-    }
-
-    // ===== HỆ THỐNG GÂY SÁT THƯƠNG & INPUT (Giữ nguyên) =====
+    // ===== INPUT HANDLING =====
     public void OnAttackButtonDown()
     {
         isHoldingAttack = true;
         holdTimer = 0f;
-        heavyAttackTriggered = false;
+        heavyAttackTriggered = false; // Reset cờ mỗi khi nhấn nút
     }
 
     public void OnAttackButtonUp()
     {
         isHoldingAttack = false;
-        if (holdTimer < holdThreshold)
+
+        // Nếu người chơi nhả nút VÀ một đòn heavy attack chưa từng được kích hoạt
+        // thì đó mới là một đòn light attack.
+        if (!heavyAttackTriggered)
         {
             PerformLightAttack();
         }
     }
-    
+
+    // ===== ATTACK LOGIC =====
     private void PerformLightAttack()
     {
-        if (movement.isGrounded || canAirAttack)
+        if (!movement.isGrounded)
         {
-            currentDamage = lightAttackDamage;
+            anim.SetInteger("AttackID", 3); // ID 3: Air Light Attack
             anim.SetTrigger("LightAttack");
-            if (!movement.isGrounded) canAirAttack = false;
+            return;
+        }
+
+        if (comboCounter < 2)
+        {
+            comboCounter++;
+            anim.SetInteger("AttackID", comboCounter); // ID 1, 2
+            anim.SetTrigger("LightAttack");
         }
     }
 
     private void PerformHeavyAttack()
     {
-        if (movement.isGrounded || canAirAttack)
-        {
-            currentDamage = heavyAttackDamage;
-            anim.SetTrigger("HeavyAttack");
-            if (!movement.isGrounded) canAirAttack = false;
-        }
-    }
-    
-    public void ResetAirAttack()
-    {
-        canAirAttack = true;
-    }
-    
-    public void EnableHitbox()
-    {
-        hitbox.SetActive(true);
-        HitboxController controller = hitbox.GetComponent<HitboxController>();
-        if (controller != null) controller.damage = currentDamage;
+        // Hủy combo nhẹ nếu đang thực hiện để ưu tiên đòn nặng
+        comboCounter = 0; 
+        
+        int attackId = movement.isGrounded ? 4 : 5; // ID 4: Ground Heavy, ID 5: Air Heavy
+        anim.SetInteger("AttackID", attackId);
+        anim.SetTrigger("HeavyAttack");
     }
 
-    public void DisableHitbox()
+    // ===== METHODS CALLED BY ANIMATION EVENTS =====
+    public void ResetCombo()
     {
-        hitbox.SetActive(false);
+        comboCounter = 0;
+        anim.SetInteger("AttackID", 0);
+    }
+
+    public void EnableHitbox(int hitboxIndex)
+    {
+        if (hitboxIndex < 0 || hitboxIndex >= attackHitboxes.Length) return;
+        attackHitboxes[hitboxIndex].SetActive(true);
+        
+        HitboxController controller = attackHitboxes[hitboxIndex].GetComponent<HitboxController>();
+        if (controller != null)
+        {
+            int currentAttackId = anim.GetInteger("AttackID");
+            controller.damage = (currentAttackId == 4 || currentAttackId == 5) ? heavyAttackDamage : lightAttackDamage;
+        }
+    }
+
+    public void DisableAllHitboxes()
+    {
+        foreach (var hitbox in attackHitboxes)
+        {
+            if(hitbox != null) hitbox.SetActive(false);
+        }
+    }
+
+    // ===== DEATH HANDLING =====
+    private void HandleDeath()
+    {
+        anim.SetTrigger("Death");
+        movement.enabled = false;
+        this.enabled = false;
+        GetComponent<Collider2D>().enabled = false;
+        GetComponent<Rigidbody2D>().simulated = false;
     }
 }
