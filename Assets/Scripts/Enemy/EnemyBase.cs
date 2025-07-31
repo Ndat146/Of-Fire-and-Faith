@@ -110,7 +110,7 @@ public class EnemyBase : MonoBehaviour
     {
         animator.SetTrigger("AttackTrigger");
         animator.SetBool("IsAttacking", true);
-        player.GetComponent<PlayerCombat>().TakeDamage(10);
+        //player.GetComponent<PlayerCombat>().TakeDamage(10);
     }
 
     public virtual void StopAttack()
