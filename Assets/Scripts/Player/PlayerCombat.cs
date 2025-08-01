@@ -14,6 +14,8 @@ public class PlayerCombat : MonoBehaviour
 
     [Header("Hitboxes")]
     [SerializeField] private GameObject[] attackHitboxes;
+    public bool isDead { get; private set; } = false;
+
 
     // Combo System
     private int comboCounter = 0;
@@ -44,6 +46,7 @@ public class PlayerCombat : MonoBehaviour
 
     void Update()
     {
+        if (isDead) return;
         // === LOGIC MỚI CHO HEAVY ATTACK ===
         // Nếu người chơi đang giữ nút tấn công
         if (isHoldingAttack)
@@ -74,6 +77,7 @@ public class PlayerCombat : MonoBehaviour
 
     public void OnAttackButtonUp()
     {
+        if (isDead) return;
         isHoldingAttack = false;
 
         // Nếu người chơi nhả nút VÀ một đòn heavy attack chưa từng được kích hoạt
@@ -143,10 +147,12 @@ public class PlayerCombat : MonoBehaviour
     // ===== DEATH HANDLING =====
     private void HandleDeath()
     {
+        if (isDead) return; // Tránh gọi nhiều lần
+        isDead = true;
         anim.SetTrigger("Death");
         movement.enabled = false;
         this.enabled = false;
-        GetComponent<Collider2D>().enabled = false;
-        GetComponent<Rigidbody2D>().simulated = false;
+        GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+        GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
     }
 }

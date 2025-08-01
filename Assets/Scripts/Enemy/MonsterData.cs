@@ -1,8 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-// Scriptable Object để lưu trữ dữ liệu cho mỗi loại quái vật.
-// Tạo các asset này từ menu: Assets -> Create -> GameData -> Monster Data
 [CreateAssetMenu(fileName = "NewMonsterData", menuName = "GameData/Monster Data")]
 public class MonsterData : ScriptableObject
 {
