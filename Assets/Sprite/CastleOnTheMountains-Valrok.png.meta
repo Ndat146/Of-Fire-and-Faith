@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      CastleOnTheMountains-Valrok_0: -7003182944595444491
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
