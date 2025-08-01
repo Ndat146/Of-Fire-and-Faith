@@ -191,3 +191,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveUpSpeed: 1
   disappearTime: 1
+  initialScale: {x: 0.1, y: 0.1, z: 1}
+  minFontSize: 5
+  maxFontSize: 15
