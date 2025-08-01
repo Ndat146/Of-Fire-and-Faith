@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 91e89ff61ac95224792a015f410714c5, type: 3}
-  m_Name: NewMonsterData
+  m_Name: Knight
   m_EditorClassIdentifier: 
-  monsterName: Test
-  monsterPrefab: {fileID: 597169232667143892, guid: 03f99fab99fb1714fb0b007acdeaacfd, type: 3}
+  monsterName: Knight
+  monsterPrefab: {fileID: 8370974634431925655, guid: 7287394cdc022ae4f8c07d0755a72dfe, type: 3}
   health: 100
-  speed: 2
+  speed: 5

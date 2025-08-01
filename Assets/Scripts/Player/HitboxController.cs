@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// ===== SCRIPT CHO HITBOX ĐỂ GÂY SÁT THƯƠNG =====
 public class HitboxController : MonoBehaviour
 {
     public int damage;
