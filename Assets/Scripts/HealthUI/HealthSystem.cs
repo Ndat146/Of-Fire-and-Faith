@@ -32,6 +32,7 @@ public class HealthSystem : MonoBehaviour, IDamageable
 
     public void TakeDamage(int damage)
     {
+        Debug.Log($"<color=green>[HEALTH SYSTEM]</color> Đối tượng {gameObject.name} đã nhận {damage} sát thương!");
         if (isDead) return;
 
         // ✨ DEBUG: Ghi nhận việc hàm TakeDamage được gọi
