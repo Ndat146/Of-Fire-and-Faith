@@ -33,8 +33,14 @@ public class HealthSystem : MonoBehaviour, IDamageable
     public void TakeDamage(int damage)
     {
         if (isDead) return;
+
+        // ✨ DEBUG: Ghi nhận việc hàm TakeDamage được gọi
+        Debug.Log($"<color=red>[HealthSystem] Đối tượng '{gameObject.name}' nhận {damage} sát thương. Máu trước đó: {currentHealth}</color>");
+
         currentHealth = Mathf.Max(0, currentHealth - damage);
         
+        // ✨ DEBUG: Ghi nhận việc chuẩn bị phát tín hiệu
+        Debug.Log($"[HealthSystem] Máu sau khi nhận sát thương: {currentHealth}. Chuẩn bị phát sự kiện OnHealthChanged.");
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
         if (currentHealth <= 0)

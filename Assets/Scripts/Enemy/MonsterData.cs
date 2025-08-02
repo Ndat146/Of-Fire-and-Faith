@@ -15,4 +15,10 @@ public class MonsterData : ScriptableObject
 
     [Tooltip("Tốc độ di chuyển")]
     public float speed;
+    
+    [Header("Combat Settings")]
+    public int baseAttackDamage = 10;
+    
+    [Tooltip("Dữ liệu cho đòn tấn công của quái vật")]
+    public AttackData attackData;
 }

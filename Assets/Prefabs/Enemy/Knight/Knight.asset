@@ -16,3 +16,5 @@ MonoBehaviour:
   monsterPrefab: {fileID: 8370974634431925655, guid: 7287394cdc022ae4f8c07d0755a72dfe, type: 3}
   health: 100
   speed: 5
+  baseAttackDamage: 10
+  attackData: {fileID: 11400000, guid: dc66cf604cb69884db2dd2a215797fd2, type: 2}
