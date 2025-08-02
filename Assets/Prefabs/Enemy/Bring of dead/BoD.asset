@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: BoD
   m_EditorClassIdentifier: 
   monsterName: BoD
-  monsterPrefab: {fileID: 9200176135730283305, guid: 560975d208bc01b4fab6139a750da5f4, type: 3}
+  monsterPrefab: {fileID: 2291366332449737939, guid: 918a07366f5370e43a0b9aa573001400, type: 3}
   health: 150
   speed: 6
+  baseAttackDamage: 10
+  attackData: {fileID: 11400000, guid: 0b64d5e6866c2ba4c8c091ab3a114778, type: 2}

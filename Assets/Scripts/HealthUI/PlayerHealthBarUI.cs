@@ -9,34 +9,34 @@ public class PlayerHealthBarUI : MonoBehaviour
     // (Tùy chọn) Kéo Text để hiển thị số máu dạng "100/100"
     [SerializeField] private TextMeshProUGUI healthText;
 
+    // File: PlayerHealthBarUI.cs
     void Start()
     {
-        // Bước 1: Tìm GameObject của Player trong Scene bằng Tag "Player"
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-
         if (playerObj == null)
         {
-            Debug.LogError("PlayerHealthBarUI: Không tìm thấy đối tượng có tag 'Player' trong Scene!");
-            // Vô hiệu hóa thanh máu nếu không tìm thấy người chơi
-            if(healthSlider != null) healthSlider.gameObject.SetActive(false);
+            Debug.LogError("PlayerHealthBarUI: Không tìm thấy đối tượng có tag 'Player'!");
             return;
         }
 
-        // Bước 2: Lấy component HealthSystem từ Player
+        // --- BẮT ĐẦU ĐOẠN CODE DEBUG MỚI ---
+        Debug.Log($"--- Bắt đầu kiểm tra tất cả component trên đối tượng '{playerObj.name}' ---", playerObj);
+        foreach (Component comp in playerObj.GetComponents<Component>())
+        {
+            Debug.Log("Tìm thấy component: " + comp.GetType().Name, playerObj);
+        }
+        Debug.Log("--- Kết thúc kiểm tra ---", playerObj);
+        // --- KẾT THÚC ĐOẠN CODE DEBUG MỚI ---
+    
         HealthSystem playerHealthSystem = playerObj.GetComponent<HealthSystem>();
         if (playerHealthSystem == null)
         {
-            Debug.LogError("PlayerHealthBarUI: Đối tượng Player không có component HealthSystem!");
-            if(healthSlider != null) healthSlider.gameObject.SetActive(false);
+            Debug.LogError("PlayerHealthBarUI: Vẫn không thể GetComponent<HealthSystem>!", playerObj);
             return;
         }
 
-        // Bước 3: Đăng ký lắng nghe sự kiện OnHealthChanged
         playerHealthSystem.OnHealthChanged += UpdateHealthUI;
-
-        // Bước 4: Thiết lập giá trị ban đầu cho thanh máu
-        int initialMaxHealth = playerHealthSystem.GetMaxHealth();
-        UpdateHealthUI(playerHealthSystem.currentHealth, initialMaxHealth);
+        UpdateHealthUI(playerHealthSystem.currentHealth, playerHealthSystem.GetMaxHealth());
     }
 
     // Hàm này sẽ được gọi tự động mỗi khi máu của Player thay đổi
