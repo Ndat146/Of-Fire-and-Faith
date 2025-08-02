@@ -52,14 +52,13 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        if (isDashing || !canMove) return;
-
+        if (isDashing || !canMove || combat.isDead) return;
         UpdateAnimatorParameters();
     }
 
     void FixedUpdate()
     {
-        if (isDashing || !canMove) 
+        if (isDashing || !canMove || combat.isDead) 
         {
             if(!isDashing) rb.linearVelocity = new Vector2(0, rb.linearVelocity.y); 
             return;
@@ -89,6 +88,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnMoveInput(int direction)
     {
+        if (combat.isDead) return;
         moveInput = direction;
         if (direction > 0 && !isFacingRight) Flip();
         else if (direction < 0 && isFacingRight) Flip();
@@ -96,6 +96,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void StartJump()
     {
+        if (combat.isDead) return;
         if (isGrounded && canMove)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
@@ -105,6 +106,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void StartDash()
     {
+        if (combat.isDead) return;
         if (canMove && !isDashing && Time.time >= lastDashTime + dashCooldown)
         {
             lastDashTime = Time.time;

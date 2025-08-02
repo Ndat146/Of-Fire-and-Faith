@@ -2,51 +2,18 @@
 
 public class BringOfDeadEnemy : EnemyBase
 {
-    protected override void Start()
+    // Tương tự Knight, chúng ta xóa các hàm không cần thiết.
+
+    // THAY ĐỔI 1: Xóa hoàn toàn hàm Update() và TakeDamageEnemy() cũ.
+
+    // THAY ĐỔI 2: Ghi đè hàm HandleDeath() thay vì Die().
+    protected override void HandleDeath()
     {
-        base.Start();
-    }
+        // QUAN TRỌNG: Luôn gọi hàm của lớp cha trước.
+        base.HandleDeath();
 
-    protected override void Update()
-    {
-        base.Update();
-
-        if (Input.GetKeyDown(KeyCode.M))
-        {
-            TakeDamageEnemy(currentHealth);  // Test quái chết
-        }
-    }
-
-    public override void MoveTowardsPlayer()
-    {
-        base.MoveTowardsPlayer();
-    }
-
-    public override void AttackPlayer()
-    {
-        base.AttackPlayer();
-    }
-
-    public override void StopAttack()
-    {
-        base.StopAttack();
-    }
-
-    public override void TakeDamageEnemy(float damage)
-    {
-        base.TakeDamageEnemy(damage);
-
-        Debug.Log("BringOfDeadEnemy took " + damage + " damage.");
-
-        if (currentHealth <= 0)
-        {
-            Die();
-        }
-    }
-
-    protected override void Die()
-    {
-        base.Die();
-        Debug.Log("BringOfDeadEnemy died!");
+        // Thêm logic chết riêng của BringOfDeadEnemy ở đây.
+        // Ví dụ: Tạo ra một vụ nổ hoặc triệu hồi một con quái nhỏ hơn.
+        Debug.Log("BringOfDeadEnemy has fallen and will rise again!");
     }
 }

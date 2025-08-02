@@ -5,7 +5,6 @@ using DG.Tweening;
 
 public class GameUIManager : MonoBehaviour
 {
-    // Singleton để dễ dàng gọi từ nơi khác (ví dụ: từ EnemyManager sau này)
     public static GameUIManager Instance { get; private set; }
 
     [Header("UI Elements")]

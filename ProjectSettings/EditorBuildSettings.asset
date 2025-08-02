@@ -8,6 +8,24 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/Login.unity
+    guid: 7e66aaa3fff39c14ba00e38ccd34b3fd
+  - enabled: 1
+    path: Assets/Scenes/Player.unity
+    guid: e814613572fc17140a020f58e5fdb8e1
+  - enabled: 1
+    path: Assets/Scenes/Dummy.unity
+    guid: 9e3bac18fe7b0524692942272f427d5b
+  - enabled: 1
+    path: Assets/Scenes/LevelSkill.unity
+    guid: ddaeaec36711d8a42ad06dbca4fa07f7
+  - enabled: 1
+    path: Assets/Scenes/RoomTest.unity
+    guid: 65f962699e293a442b10dc4465c50a00
+  - enabled: 1
+    path: Assets/Scenes/PlayScenes.unity
+    guid: cfe6d4c8ba0352b438c2837e3833843e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

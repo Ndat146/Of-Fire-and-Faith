@@ -1,234 +1,204 @@
-﻿using UnityEditor;
-using UnityEngine;
-using UnityEngine.UI;
+﻿using UnityEngine;
 
-public class EnemyBase : MonoBehaviour
+public class EnemyBase : MonoBehaviour,IAttackResponder
 {
-    [Header("Detection and Movement")]
-    public float detectionRange = 10f;
-    public float attackRange = 2f;
-    public float moveSpeed = 3f;
-    public Animator animator;
+    #region Components and Variables
+    [Header("Data")]
+    public MonsterData monsterData;
 
-    [Header("Health and UI")]
-    public float maxHealth = 100f;
-    protected float currentHealth;
-    public Slider healthSlider;
+    [Header("Components")]
+    private Animator animator;
+    private Rigidbody2D rb;
+    private HealthSystem healthSystem;
+    private CharacterStats characterStats;
+    private Transform player;
+    private RoomManager roomManager;
+    
+    [Header("Debug")]
+    [SerializeField] private bool debugMode = true;
 
-    [Header("Enemy State and References")]
-    public Transform player;  
-    public Camera mainCamera;
+    [Header("AI Settings")]
+    [SerializeField] private float detectionRange = 10f;
+    [SerializeField] private float attackRange = 2f;
+    
+    [Header("Combat")]
+    [SerializeField] private AttackHitbox[] attackHitboxes;
 
-    [Header("Die and Damage")]
-    protected bool isDead = false;
 
-    private IEnemyState currentState;
+    // State Variables
+    private bool isDead = false;
+    private float moveSpeed;
+    private AttackData attackData;
+    #endregion
+
+    #region Unity Lifecycle Methods
+    protected virtual void Awake()
+    {
+        if (debugMode)
+        {
+            Debug.Log($"Hitboxes count: {attackHitboxes?.Length ?? 0}");
+            for (int i = 0; i < (attackHitboxes?.Length ?? 0); i++)
+            {
+                Debug.Log($"Hitbox {i}: {(attackHitboxes[i] != null ? attackHitboxes[i].name : "NULL")}");
+            }
+        }
+        animator = GetComponent<Animator>();
+        rb = GetComponent<Rigidbody2D>();
+        healthSystem = GetComponent<HealthSystem>();
+        characterStats = GetComponent<CharacterStats>();
+
+        player = GameObject.FindGameObjectWithTag("Player")?.transform;
+        
+        healthSystem.OnDeath += HandleDeath;
+        DisableAllHitboxes();
+    }
+
+    protected virtual void OnDestroy()
+    {
+        if (healthSystem != null)
+        {
+            healthSystem.OnDeath -= HandleDeath;
+        }
+    }
 
     protected virtual void Start()
     {
-        player = GameObject.FindGameObjectWithTag("Player").transform;
-        currentHealth = maxHealth;
-
-        if (healthSlider != null)
+        if (monsterData != null)
         {
-            healthSlider.maxValue = maxHealth;
-            healthSlider.value = currentHealth;
+            InitializeFromData();
         }
-
-        if (mainCamera == null)
-            mainCamera = Camera.main;
-
-        SetState(new IdleState(this));
+        if (player == null)
+        {
+            Debug.LogError("AI của Enemy không tìm thấy Player trong Scene!", this);
+            this.enabled = false;
+        }
     }
 
+    // UPDATE GIỜ LÀ BỘ NÃO CỦA AI
+    
     protected virtual void Update()
     {
-        if (currentState != null)
-        {
-            currentState.UpdateState();
-        }
+        if (isDead || player == null) return;
 
-        if (healthSlider != null)
-        {
-            Vector3 screenPosition = mainCamera.WorldToScreenPoint(transform.position + new Vector3(0, 0.5f, 0));
-            healthSlider.transform.position = screenPosition;
-        }
+        // 1. Tính khoảng cách đến người chơi
+        float distance = Vector2.Distance(transform.position, player.position);
+
+        // 2. Tự so sánh và lấy kết quả True/False
+        bool inAttackRange = distance <= this.attackRange;
+        bool inDetectionRange = distance <= this.detectionRange;
+
+        // 3. "Bơm" các kết quả True/False này vào Animator
+        animator.SetBool("isPlayerInAttackRange", inAttackRange);
+        animator.SetBool("isPlayerInDetectionRange", inDetectionRange);
     }
-
-    public void SetState(IEnemyState newState)
+    
+    
+    protected virtual void OnDrawGizmosSelected()
     {
-        currentState?.ExitState();
-        currentState = newState;
-        currentState.EnterState();
-    }
-
-    public Transform GetPlayer()
-    {
-        return player; 
-    }
-
-    public virtual void TakeDamageEnemy(float damage)
-    {
-        if (isDead) return;
-
-        currentHealth -= damage;
-        if (healthSlider != null)
-        {
-            healthSlider.value = currentHealth;
-        }
-
-        if (currentHealth <= 0)
-        {
-            Die();
-        }
-    }
-
-    protected virtual void Die()
-    {
-        if (isDead) return;
-
-        isDead = true;
-        if (animator != null)
-        {
-            animator.SetTrigger("Die");
-        }
-        Destroy(gameObject, 1f);
-    }
-
-    public virtual void MoveTowardsPlayer()
-    {
-        Vector2 direction = (player.position - transform.position).normalized;
-        transform.position = Vector2.MoveTowards(transform.position, player.position, moveSpeed * Time.deltaTime);
-
-        float sign = Mathf.Sign(direction.x); 
-        transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x) * sign, transform.localScale.y, transform.localScale.z);
-
-        animator.SetBool("IsWalking", true);
-    }
-
-    public virtual void AttackPlayer()
-    {
-        animator.SetTrigger("AttackTrigger");
-        animator.SetBool("IsAttacking", true);
-        //player.GetComponent<PlayerCombat>().TakeDamage(10);
-    }
-
-    public virtual void StopAttack()
-    {
-        animator.SetBool("IsAttacking", false);
-        animator.SetBool("IsWalking", false);
-    }
-
-    protected virtual void OnDrawGizmos()
-    {
-        Gizmos.color = Color.green;
+        Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, detectionRange);
-
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, attackRange);
     }
-}
+    #endregion
 
-public interface IEnemyState
-{
-    void EnterState();
-    void UpdateState();
-    void ExitState();
-}
-
-public class ChaseState : IEnemyState
-{
-    private EnemyBase enemy;
-
-    public ChaseState(EnemyBase enemy)
+    #region Setup
+    public virtual void InitializeFromData()
     {
-        this.enemy = enemy;
+        this.moveSpeed = monsterData.speed;
+        this.attackData = monsterData.attackData;
+        characterStats.baseAttackDamage = monsterData.baseAttackDamage;
+        healthSystem.Initialize((int)monsterData.health);
     }
 
-    public void EnterState()
+    public void SetRoomManager(RoomManager manager)
     {
-        enemy.animator.SetBool("IsWalking", true);
+        roomManager = manager;
     }
+    #endregion
 
-    public void UpdateState()
+    #region Action Methods (Called by Behaviours or Events)
+    public void MoveTowardsPlayer()
     {
-        if (Vector2.Distance(enemy.transform.position, enemy.player.position) <= enemy.attackRange)
+        if (isDead || player == null)
         {
-            enemy.SetState(new AttackState(enemy));  // Chuyển sang trạng thái Attack khi vào tầm tấn công
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+            return;
         }
-        else if (Vector2.Distance(enemy.transform.position, enemy.player.position) > enemy.detectionRange)
+
+        Vector2 direction = (player.position - transform.position).normalized;
+        rb.linearVelocity = new Vector2(direction.x * moveSpeed, rb.linearVelocity.y);
+
+        // Lật mặt
+        if (direction.x > 0 && transform.localScale.x < 0)
         {
-            enemy.SetState(new IdleState(enemy));  // Chuyển sang trạng thái Idle khi player ra khỏi tầm phát hiện
+            transform.localScale = new Vector3(-transform.localScale.x, transform.localScale.y, transform.localScale.z);
         }
-        else
+        else if (direction.x < 0 && transform.localScale.x > 0)
         {
-            enemy.MoveTowardsPlayer();  // Quái tiếp tục đuổi theo player
-        }
-    }
-
-    public void ExitState()
-    {
-        enemy.animator.SetBool("IsWalking", false);
-    }
-}
-
-public class AttackState : IEnemyState
-{
-    private EnemyBase enemy;
-
-    public AttackState(EnemyBase enemy)
-    {
-        this.enemy = enemy;
-    }
-
-    public void EnterState()
-    {
-        enemy.animator.SetBool("IsAttacking", true);
-    }
-
-    public void UpdateState()
-    {
-
-        // Không di chuyển trong trạng thái tấn công, chỉ thực hiện animation tấn công
-        if (Vector2.Distance(enemy.transform.position, enemy.player.position) > enemy.attackRange)
-        {
-            enemy.SetState(new ChaseState(enemy));  // Quay lại trạng thái Chase nếu ra ngoài phạm vi tấn công
-        }
-        else
-        {
-            Debug.Log("Calling AttackPlayer!");
-            enemy.AttackPlayer();  // Quái tiếp tục tấn công player khi trong tầm
+            transform.localScale = new Vector3(-transform.localScale.x, transform.localScale.y, transform.localScale.z);
         }
     }
-
-    public void ExitState()
+    
+    public void OnHitboxCollision(Hurtbox hurtbox)
     {
-        enemy.StopAttack();
-    }
-}
+        if (isDead) return;
 
-public class IdleState : IEnemyState
-{
-    private EnemyBase enemy;
-
-    public IdleState(EnemyBase enemy)
-    {
-        this.enemy = enemy;
-    }
-
-    public void EnterState()
-    {
-        enemy.animator.SetBool("IsWalking", false);
-    }
-
-    public void UpdateState()
-    {
-        // Nếu có người chơi trong phạm vi detection range thì chuyển sang trạng thái Chase
-        if (Vector2.Distance(enemy.transform.position, enemy.player.position) <= enemy.detectionRange)
+        // ✨ THAY ĐỔI: Kiểm tra tag của GameObject chứa HealthSystem, tức là đối tượng gốc.
+        if (hurtbox.healthSystem.gameObject.CompareTag("Player"))
         {
-            enemy.SetState(new ChaseState(enemy));
+            if (attackData == null) return;
+
+            float calculatedDamage = characterStats.baseAttackDamage * attackData.damageMultiplier;
+            int finalDamage = Mathf.RoundToInt(calculatedDamage);
+        
+            hurtbox.healthSystem.TakeDamage(finalDamage);
+            DisableAllHitboxes();
         }
     }
+    // Animation Event sẽ bật/tắt Hitbox
+    public void EnableHitbox(int hitboxIndex)
+    {
+        if (isDead || attackHitboxes == null || hitboxIndex < 0 || hitboxIndex >= attackHitboxes.Length)
+        {
+            Debug.LogWarning($"[EnableHitbox] Lỗi: Index không hợp lệ hoặc mảng hitbox null. Index: {hitboxIndex}", this);
+            return;
+        }
 
-    public void ExitState() { }
+        if (attackHitboxes[hitboxIndex] == null)
+        {
+            Debug.LogWarning($"[EnableHitbox] Hitbox tại index {hitboxIndex} là null!", this);
+            return;
+        }
+        attackHitboxes[hitboxIndex].SetActive(true);
+    }
+
+    public void DisableAllHitboxes()
+    {
+        if (attackHitboxes == null) return;
+        foreach (var hitbox in attackHitboxes)
+        {
+            if (hitbox != null) hitbox.SetActive(false);
+        }
+    }
+    #endregion
+
+    #region Death Handling
+    protected virtual void HandleDeath()
+    {
+        if (isDead) return;
+        isDead = true;
+
+        animator.SetBool("isDead", true); 
+        GetComponent<Collider2D>().enabled = false;
+        rb.simulated = false;
+
+        if (roomManager != null)
+        {
+            roomManager.OnMonsterDefeated(this.gameObject);
+        }
+        
+        Destroy(gameObject, 2f);
+    }
+    #endregion
 }

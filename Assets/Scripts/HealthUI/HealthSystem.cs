@@ -1,0 +1,67 @@
+using UnityEngine;
+using System;
+
+public class HealthSystem : MonoBehaviour, IDamageable
+{
+    [SerializeField] private int maxHealth = 100;
+    public int currentHealth { get; private set; }
+    private bool isDead = false;
+
+    public event Action<int, int> OnHealthChanged;
+    public event Action OnDeath;
+
+    public int GetMaxHealth()
+    {
+        return maxHealth;
+    }
+    public void Initialize(int initialMaxHealth)
+    {
+        maxHealth = initialMaxHealth;
+        currentHealth = maxHealth;
+        // Phát tín hiệu lần đầu để UI cập nhật giá trị ban đầu
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+    }
+
+    private void Awake()
+    {
+        if (currentHealth == 0)
+        {
+            currentHealth = maxHealth;
+        }
+    }
+
+    public void TakeDamage(int damage)
+    {
+        Debug.Log($"<color=green>[HEALTH SYSTEM]</color> Đối tượng {gameObject.name} đã nhận {damage} sát thương!");
+        if (isDead) return;
+
+        // ✨ DEBUG: Ghi nhận việc hàm TakeDamage được gọi
+        Debug.Log($"<color=red>[HealthSystem] Đối tượng '{gameObject.name}' nhận {damage} sát thương. Máu trước đó: {currentHealth}</color>");
+
+        currentHealth = Mathf.Max(0, currentHealth - damage);
+        
+        // ✨ DEBUG: Ghi nhận việc chuẩn bị phát tín hiệu
+        Debug.Log($"[HealthSystem] Máu sau khi nhận sát thương: {currentHealth}. Chuẩn bị phát sự kiện OnHealthChanged.");
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
+    }
+
+    private void Die()
+    {
+        if (isDead) return;
+        isDead = true;
+        OnDeath?.Invoke();
+    }
+
+    public void Heal(int amount)
+    {
+        if (isDead) return;
+        currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
+        
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+    }
+}
