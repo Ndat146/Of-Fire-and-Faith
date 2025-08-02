@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Rider
   m_EditorClassIdentifier: 
   monsterName: Rider
-  monsterPrefab: {fileID: 5576531885273132642, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
-  health: 0
+  monsterPrefab: {fileID: 7653122449346907831, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
+  health: 10
   speed: 5
   baseAttackDamage: 10
   attackData: {fileID: 11400000, guid: 152ad7f591b2b5841b15c981c88c525f, type: 2}

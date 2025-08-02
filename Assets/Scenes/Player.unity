@@ -4413,63 +4413,6 @@ PolygonCollider2D:
       - {x: 0.14978367, y: 0.5591439}
       - {x: 0.1853954, y: 0.5591284}
   m_UseDelaunayMesh: 0
---- !u!1001 &3617468000346129806
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1754300560748410016, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 8.76
-      objectReference: {fileID: 0}
-    - target: {fileID: 1754300560748410016, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.16
-      objectReference: {fileID: 0}
-    - target: {fileID: 1754300560748410016, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1754300560748410016, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1754300560748410016, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1754300560748410016, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1754300560748410016, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1754300560748410016, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1754300560748410016, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1754300560748410016, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5576531885273132642, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
-      propertyPath: m_Name
-      value: Rider
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
 --- !u!60 &5186592265989268848
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -4694,6 +4637,63 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!1001 &8376395753792113974
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6098447131762989509, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 8.76
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653122449346907831, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
+      propertyPath: m_Name
+      value: Rider
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
 --- !u!4 &8384157815486785515
 Transform:
   m_ObjectHideFlags: 0
@@ -4730,7 +4730,7 @@ SceneRoots:
   - {fileID: 785704952}
   - {fileID: 1029816106}
   - {fileID: 1431682261}
-  - {fileID: 970009554}
-  - {fileID: 455948167}
-  - {fileID: 2008499044}
   - {fileID: 1015408467}
+  - {fileID: 8376395753792113974}
+  - {fileID: 901711331}
+  - {fileID: 1822011007}

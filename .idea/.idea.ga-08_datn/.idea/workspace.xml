@@ -5,13 +5,26 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="Refactor gameplay mechanics and add attack data structure">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/LightAtk.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/LightAtk.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/UpLightAtk.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/UpLightAtk.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Player.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Player.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/AttackData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/AttackData.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/64x64_Atlas_HorseRider_II_Complete.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/64x64_Atlas_HorseRider_II_Complete.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_Base.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_Base.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_Idle.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_Idle.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_MountOff.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_MountOff.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_MountOn.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_MountOn.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_Raise.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_Raise.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_Run.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_Run.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_Stop.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_Stop.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_Base.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_Base.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountIdle.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountIdle.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountOff.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountOff.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountOn.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountOn.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountRaise.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountRaise.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountRun.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountRun.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountStop.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountStop.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Horizontal 1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Horizontal 1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Horizontal 3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Horizontal 3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Vertical 01.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Vertical 01.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Vertical 02.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Vertical 02.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Vertical 03.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Vertical 03.png.meta" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -21,7 +34,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="Dev" />
+        <entry key="$PROJECT_DIR$" value="cuonglt-fixbuggameplay" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -43,11 +56,11 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Animation/Joanna/AirAtkCombo.anim" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Animation/Joanna/Joanna.controller" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Animation/Joanna/Joanna.controller" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Enemy Asset/Knight/Attack/_Attack.png.meta" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Animation/Bring of dead/Attack.anim" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Enemy Asset/Boss/PixelHorse_V1.0/PixelHorse_V1 1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_Base.png.meta" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/IAttackResponder.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemy/ChaseBehaviour.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Scripts/Enemy/EnemyBase.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Player/AttackData.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Player/CharacterStats.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
@@ -63,20 +76,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;cuonglt-finalgameplay&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "dart.analysis.tool.window.visible": "false",
+    "git-widget-placeholder": "Dev",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.1.3f1\Editor\Unity.exe" />
@@ -193,5 +206,9 @@
         </breakpoint>
       </breakpoints>
     </breakpoint-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

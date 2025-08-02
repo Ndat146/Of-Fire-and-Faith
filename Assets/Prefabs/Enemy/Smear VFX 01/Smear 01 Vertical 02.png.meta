@@ -172,7 +172,9 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Smear 01 Vertical 02_0: 4768729545416510474
+      Smear 01 Vertical 02_1: -4419609359786851668
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
