@@ -14,7 +14,9 @@ public class AttackHitbox : MonoBehaviour
         if (attackResponder != null)
         {
             MonoBehaviour mb = attackResponder as MonoBehaviour;
-            Debug.LogWarning($"Đã tìm thấy IAttackResponder trên: {mb.gameObject.name}");
+            //Debug.LogWarning($"Đã tìm thấy IAttackResponder trên: {mb.gameObject.name}");
+            Debug.LogWarning($"[AttackHitbox] Đã tìm thấy IAttackResponder: {attackResponder} trên object: {((MonoBehaviour)attackResponder).gameObject.name}");
+
         }
         else
         {
@@ -27,7 +29,13 @@ public class AttackHitbox : MonoBehaviour
     {
         Debug.Log($"AttackHitbox detected collision with {other.name}");
         // Nếu không có chủ nhân thì không làm gì cả
-        if (attackResponder == null) return;
+        if (attackResponder == null)
+        {
+            Debug.LogWarning("[AttackHitbox] Không có attackResponder!");
+            return;
+        }
+
+        Debug.LogWarning($"[AttackHitbox] attackResponder là: {attackResponder} trên object: {((MonoBehaviour)attackResponder).gameObject.name}");
 
         Hurtbox hurtbox = other.GetComponent<Hurtbox>();
         if (hurtbox != null)

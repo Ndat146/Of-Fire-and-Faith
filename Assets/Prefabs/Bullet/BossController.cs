@@ -7,19 +7,15 @@ public class BossController : CombatController
     public GameObject bulletPrefab;
     public Transform shootPoint;
 
-    [Header("Ngựa và Hiệp sĩ")]
-    public GameObject horseObject;
-    public Animator knightAnimator;
-
     [Header("Kỹ năng Boss")]
     public MonsterData monsterData;
+    [SerializeField] private SkillData[] skills;
 
     [Header("Cooldown kỹ năng")]
     public float attackInterval = 5f;
     private float attackTimer = 0f;
     private int attackIndex = 0; // 0 = Charge, 1 = Stomp
 
-    private bool hasDismounted = false;
 
     private Transform player;
 
@@ -28,26 +24,28 @@ public class BossController : CombatController
     {
         base.Awake();
 
-        player = GameObject.FindGameObjectWithTag("Player")?.transform;
-
-        if (!player)
-        {
-            Debug.LogError("❌ Không tìm thấy Player trong scene!", this);
-            this.enabled = false;
-        }
+        
     }
 
     protected override void Start()
     {
         base.Start();
 
-        if (monsterData != null)
+        if (skills != null)
         {
-            //InitializeFromData();
+            InitializeFromData();
         }
         else
         {
             Debug.LogError("❌ Chưa gán MonsterData!", this);
+        }
+
+        player = GameObject.FindGameObjectWithTag("Player")?.transform;
+
+        if (!player)
+        {
+            Debug.LogError("❌ Không tìm thấy Player trong scene!", this);
+            this.enabled = false;
         }
 
         attackTimer = attackInterval;
@@ -57,25 +55,25 @@ public class BossController : CombatController
     {
         if (IsDead || player == null) return;
 
-        FacePlayer();
+        FacePlayer(); // Giữ logic quay mặt theo Player
 
         attackTimer += Time.deltaTime;
 
         if (attackTimer >= attackInterval)
         {
             if (attackIndex == 0)
+            {
+                currentSkill = skills[0]; // Charge
                 anim.SetTrigger("DoCharge");
+            }
             else
+            {
+                currentSkill = skills[1]; // Stomp
                 anim.SetTrigger("DoStomp");
+            }
 
             attackIndex = (attackIndex + 1) % 2;
             attackTimer = 0f;
-        }
-
-        // TEST: Nhấn M để xuống ngựa
-        if (!hasDismounted && Input.GetKeyDown(KeyCode.M))
-        {
-            DismountHorse();
         }
     }
 
@@ -102,22 +100,15 @@ public class BossController : CombatController
             base.OnHitboxCollision(hurtbox); // Gọi logic tính sát thương của lớp cha
         }
     }
-
-    private void DismountHorse()
+    public void InitializeFromData()
     {
-        Debug.Log("🏇 Boss xuống ngựa!");
-        hasDismounted = true;
+        this.stats = monsterData.characterData; // ✨ Lấy core data từ monster data
+        this.skills = monsterData.skills; // ✨ Lấy skills từ monster data
 
-        if (horseObject != null)
-            horseObject.SetActive(false);
-
-        anim.SetTrigger("Dismount");
-
-        if (knightAnimator != null)
-            knightAnimator.SetTrigger("Dismount");
-
-        // Có thể thêm logic đổi hành vi sau khi xuống ngựa ở đây
+        healthSystem.Initialize(stats.maxHealth);
     }
+
+     
 
    
 }

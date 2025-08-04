@@ -15,4 +15,4 @@ MonoBehaviour:
   skillName: 
   animationTrigger: StompDone
   damageMultiplier: 2
-  hitboxIndex: 0
+  hitboxIndex: 1

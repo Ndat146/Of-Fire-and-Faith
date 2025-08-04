@@ -77,7 +77,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pools:
   - tag: Bullet
-    prefab: {fileID: 7382223894537952686, guid: 86009d9dabf54734e9a109c31a04fcf9, type: 3}
+    prefab: {fileID: 1895039654995322317, guid: 573205ae9a6fc6a46a9989d078680c89, type: 3}
     size: 20
 --- !u!1 &4414953374457609532
 GameObject:
