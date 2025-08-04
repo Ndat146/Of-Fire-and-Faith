@@ -19,6 +19,7 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     // State
     private int comboCounter = 0;
     private bool isAttacking = false;
+    
 
     protected override void Awake()
     {
@@ -34,10 +35,21 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
         anim.SetBool("IsGrounded", movement.isGrounded);
     }
     
+    private void OnEnable()
+    {
+        PlayerInputManager.OnLightAttackPressed += OnLightAttack; // Sửa tên hàm nếu cần
+        PlayerInputManager.OnHeavyAttackPressed += OnHeavyAttack;
+    }
+
+    private void OnDisable()
+    {
+        PlayerInputManager.OnLightAttackPressed -= OnLightAttack;
+        PlayerInputManager.OnHeavyAttackPressed -= OnHeavyAttack;
+    }
+    
     // ♻️ Sửa đổi OnHitboxCollision để chỉ gây sát thương lên "Enemy"
     public override void OnHitboxCollision(Hurtbox hurtbox)
     {
-        // Chỉ gây sát thương lên đối tượng có tag "Enemy"
         if (hurtbox.healthSystem.gameObject.CompareTag("Enemy"))
         {
             base.OnHitboxCollision(hurtbox); // Gọi logic tính sát thương của lớp cha
@@ -137,6 +149,23 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     {
         base.HandleDeath();
         movement.enabled = false;
+        // Phương pháp 1: Đổi Tag
+        this.gameObject.tag = "Untagged"; 
+
+        // Phương pháp 2: Đổi Layer
+        this.gameObject.layer = LayerMask.NameToLayer("Dead");
+
+        // Logic game
+        anim.SetTrigger("Death");
+        movement.enabled = false;
+        GetComponent<Collider2D>().enabled = false; // Tắt va chạm chính
+    
+        // Tắt tất cả các Hurtbox
+        foreach(Hurtbox hurtbox in GetComponentsInChildren<Hurtbox>())
+        {
+            hurtbox.GetComponent<Collider2D>().enabled = false;
+        }
+
     }
     #endregion
 }

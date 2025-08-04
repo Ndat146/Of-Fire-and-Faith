@@ -33,10 +33,14 @@ public class PlayerMovement : MonoBehaviour
     private bool isDashing = false;
     private bool canMove = true; 
     private float lastDashTime = -1f; 
+    private bool isSpawning = false;
 
     // ✨ MỚI: Biến để lưu chỉ số layer của Player và Enemy
     private int playerLayer;
     private int enemyLayerIndex;
+    
+    private UIMovementButton leftButton;
+    private UIMovementButton rightButton;
     
     void Awake()
     {
@@ -49,16 +53,52 @@ public class PlayerMovement : MonoBehaviour
         // Chuyển đổi LayerMask thành một chỉ số layer đơn lẻ
         enemyLayerIndex = (int)Mathf.Log(enemyLayer.value, 2);
     }
+    
+    private void Start()
+    {
+        // ✨ KHI PLAYER ĐƯỢC SINH RA, NÓ SẼ TỰ ĐI TÌM CẦU NỐI UI
+        UIInputBridge inputBridge = FindObjectOfType<UIInputBridge>();
+        if (inputBridge != null)
+        {
+            leftButton = inputBridge.leftButton;
+            rightButton = inputBridge.rightButton;
+        }
+        else
+        {
+            Debug.LogError("Không tìm thấy UIInputBridge trong Scene! Các nút di chuyển sẽ không hoạt động.");
+        }
+    }
 
     void Update()
     {
-        if (isDashing || !canMove || combat.IsDead) return;
+        if (isDashing || !canMove || combat.IsDead)
+        {
+            moveInput = 0; // Đảm bảo dừng di chuyển khi không thể
+        }
+        else
+        {
+            // ✨ LOGIC "POLLING" MỚI CHO VIỆC DI CHUYỂN
+            if (rightButton != null && rightButton.IsPressed)
+            {
+                moveInput = 1;
+                if (!isFacingRight) Flip();
+            }
+            else if (leftButton != null && leftButton.IsPressed)
+            {
+                moveInput = -1;
+                if (isFacingRight) Flip();
+            }
+            else
+            {
+                moveInput = 0;
+            }
+        }
         UpdateAnimatorParameters();
     }
 
     void FixedUpdate()
     {
-        if (isDashing || !canMove || combat.IsDead) 
+        if (isDashing || combat.IsDead) // Không cần check canMove ở đây nữa
         {
             if(!isDashing) rb.linearVelocity = new Vector2(0, rb.linearVelocity.y); 
             return;
@@ -67,9 +107,61 @@ public class PlayerMovement : MonoBehaviour
         bool wasGrounded = isGrounded;
         Vector2 checkPosition = (Vector2)transform.position + groundCheckOffset;
         isGrounded = Physics2D.OverlapCircle(checkPosition, groundCheckRadius, groundLayer);
-        
-        float currentSpeed = runSpeed;
-        rb.linearVelocity = new Vector2(moveInput * currentSpeed, rb.linearVelocity.y);
+
+        // ✨ LOGIC QUAN TRỌNG NHẤT NẰM Ở ĐÂY
+        // Nếu trước đó đang ở trên không, và bây giờ vừa chạm đất
+        if (!wasGrounded && isGrounded)
+        {
+            // Kiểm tra xem có phải là lần đáp đất ĐẶC BIỆT không
+            if (isSpawning)
+            {
+                // Kích hoạt animation đáp đất đặc biệt
+                anim.SetTrigger("SpawnLand");
+            
+                // Mở khóa di chuyển sau khi đáp đất
+                LockMovement(false);
+
+                // Reset cờ để lần sau sẽ là đáp đất bình thường
+                isSpawning = false;
+            }
+            else
+            {
+                // Đây là những lần đáp đất bình thường sau này (từ cú nhảy)
+                // Bạn có thể đặt Trigger cho animation đáp đất bình thường ở đây nếu muốn
+                // Ví dụ: anim.SetTrigger("NormalLand");
+            }
+        }
+    
+        // Logic di chuyển ngang chỉ hoạt động khi canMove là true
+        if (canMove)
+        {
+            float currentSpeed = runSpeed;
+            rb.linearVelocity = new Vector2(moveInput * currentSpeed, rb.linearVelocity.y);
+        }
+        else
+        {
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+        }
+    }
+    
+    private void OnEnable()
+    {
+        // Khi Player được bật lên (hoặc được tạo ra), nó bắt đầu lắng nghe
+        PlayerInputManager.OnJumpPressed += StartJump;
+        PlayerInputManager.OnDashPressed += StartDash;
+    }
+
+    private void OnDisable()
+    {
+        // Khi Player bị tắt (hoặc bị hủy), nó ngừng lắng nghe để tránh lỗi
+        PlayerInputManager.OnJumpPressed -= StartJump;
+        PlayerInputManager.OnDashPressed -= StartDash;
+    }
+    public void InitiateSpawnSequence()
+    {
+        isSpawning = true;
+        // Tạm thời khóa di chuyển khi đang rơi để tránh người chơi lướt ngang trên không
+        LockMovement(true); 
     }
 
     private void UpdateAnimatorParameters()
@@ -84,16 +176,7 @@ public class PlayerMovement : MonoBehaviour
         isFacingRight = !isFacingRight;
         transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);
     }
-
-
-    public void OnMoveInput(int direction)
-    {
-        if (combat.IsDead) return;
-        moveInput = direction;
-        if (direction > 0 && !isFacingRight) Flip();
-        else if (direction < 0 && isFacingRight) Flip();
-    }
-
+    
     public void StartJump()
     {
         if (combat.IsDead) return;

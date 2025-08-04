@@ -359,6 +359,7 @@ GameObject:
   - component: {fileID: 6872653702551764537}
   - component: {fileID: 2632495698791871148}
   - component: {fileID: 1696400181866441845}
+  - component: {fileID: 3211567844901112685}
   - component: {fileID: 2637030606598378377}
   m_Layer: 7
   m_Name: Knight
@@ -523,7 +524,7 @@ Animator:
   m_GameObject: {fileID: 8370974634431925655}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 4f1546975b93e69409b07eead3cf9d9c, type: 2}
+  m_Controller: {fileID: 9100000, guid: 48781eb6cef14ca4cae2f6a39f890f64, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -535,6 +536,31 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3211567844901112685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8370974634431925655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 047ab18941572634d90424578ca61d2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stats: {fileID: 11400000, guid: 41dc88744f5ca354fb85bfe400c758c0, type: 2}
+  attackHitboxes:
+  - {fileID: 2184665456212956545}
+  visionRange: 2
+  visionAngle: 360
+  attackRange: 1
+  visionObstacleLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  skills:
+  - {fileID: 11400000, guid: dc66cf604cb69884db2dd2a215797fd2, type: 2}
+  attackCooldown: 4
+  monsterData: {fileID: 11400000, guid: 9a5d729a7c096d7438ccbb1f69e2796d, type: 2}
 --- !u!114 &2637030606598378377
 MonoBehaviour:
   m_ObjectHideFlags: 0
