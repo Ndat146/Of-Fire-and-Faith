@@ -121,10 +121,10 @@ TextureImporter:
         serializedVersion: 2
         x: 84
         y: 0
-        width: 46
+        width: 51
         height: 62
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -137,33 +137,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Bringer-of-Death_Death_6_1
-      rect:
-        serializedVersion: 2
-        x: 129
-        y: 28
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 81f58509e501f3ee0800000000000000
-      internalID: -1279285770815250664
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: aecb208e60ca0c94683eb32afeeabc9a
     internalID: 0
     vertices: []
     indices: 

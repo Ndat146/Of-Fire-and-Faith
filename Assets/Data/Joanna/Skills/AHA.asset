@@ -15,4 +15,4 @@ MonoBehaviour:
   skillName: AHA
   animationTrigger: AHA
   damageMultiplier: 2
-  hitboxIndex: 4
+  hitboxIndex: 3
