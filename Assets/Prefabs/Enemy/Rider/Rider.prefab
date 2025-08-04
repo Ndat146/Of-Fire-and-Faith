@@ -31,6 +31,54 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6098447131762989509}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3867148038621735332
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3165622550202351781}
+  - component: {fileID: 1079646018042174631}
+  m_Layer: 0
+  m_Name: ObjectPoolManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3165622550202351781
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3867148038621735332}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.10374, y: 1.634825, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6098447131762989509}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1079646018042174631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3867148038621735332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9f64be8510ee0347ae2164350ac3465, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pools:
+  - tag: Bullet
+    prefab: {fileID: 7382223894537952686, guid: 86009d9dabf54734e9a109c31a04fcf9, type: 3}
+    size: 20
 --- !u!1 &4414953374457609532
 GameObject:
   m_ObjectHideFlags: 0
@@ -136,9 +184,8 @@ GameObject:
   - component: {fileID: 3994547081405282801}
   - component: {fileID: 5685517985870624367}
   - component: {fileID: 7715015538410451683}
-  - component: {fileID: 7899525990933616668}
-  - component: {fileID: 7317665613831496098}
   - component: {fileID: 164202243440158206}
+  - component: {fileID: 5857578292291015284}
   m_Layer: 7
   m_Name: Rider
   m_TagString: Enemy
@@ -161,6 +208,7 @@ Transform:
   m_Children:
   - {fileID: 8958355720273497649}
   - {fileID: 2798743508171791567}
+  - {fileID: 3165622550202351781}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4187418574505333891
@@ -313,35 +361,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.47990942, y: 0.53}
   m_EdgeRadius: 0
---- !u!114 &7899525990933616668
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7653122449346907831}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e9fdbaa7e1f22949948544c4275e4e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bulletPrefab: {fileID: 5136101304098457917, guid: 573205ae9a6fc6a46a9989d078680c89, type: 3}
-  shootPoint: {fileID: 8958355720273497649}
-  attackInterval: 5
-  monsterData: {fileID: 11400000, guid: 311bbf6b7727164478f4eaee388dd43c, type: 2}
---- !u!114 &7317665613831496098
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7653122449346907831}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9faef1560e38d34db3fbcdb07f65797, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  baseAttackDamage: 10
 --- !u!114 &164202243440158206
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355,3 +374,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
+--- !u!114 &5857578292291015284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7653122449346907831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e9fdbaa7e1f22949948544c4275e4e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stats: {fileID: 11400000, guid: 5f7b9e9aa3b03814dab6c301113eb72a, type: 2}
+  attackHitboxes:
+  - {fileID: -6256167233123457535, guid: 86009d9dabf54734e9a109c31a04fcf9, type: 3}
+  bulletPrefab: {fileID: 7382223894537952686, guid: 86009d9dabf54734e9a109c31a04fcf9, type: 3}
+  shootPoint: {fileID: 8958355720273497649}
+  horseObject: {fileID: 0}
+  knightAnimator: {fileID: 0}
+  monsterData: {fileID: 11400000, guid: 311bbf6b7727164478f4eaee388dd43c, type: 2}
+  attackInterval: 5

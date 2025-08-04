@@ -11,14 +11,21 @@ public class AttackHitbox : MonoBehaviour
     {
         // Tự động tìm "chủ nhân" của nó ở cấp cha
         attackResponder = GetComponentInParent<IAttackResponder>();
-        if (attackResponder == null)
+        if (attackResponder != null)
+        {
+            MonoBehaviour mb = attackResponder as MonoBehaviour;
+            Debug.LogWarning($"Đã tìm thấy IAttackResponder trên: {mb.gameObject.name}");
+        }
+        else
         {
             Debug.LogError("Hitbox không tìm thấy component IAttackResponder (PlayerCombat/EnemyBase) ở đối tượng cha!", this.gameObject);
         }
     }
 
+
     private void OnTriggerEnter2D(Collider2D other)
     {
+        Debug.Log($"AttackHitbox detected collision with {other.name}");
         // Nếu không có chủ nhân thì không làm gì cả
         if (attackResponder == null) return;
 
@@ -27,6 +34,7 @@ public class AttackHitbox : MonoBehaviour
         {
             // Báo cáo lại cho chủ nhân rằng đã đánh trúng một hurtbox
             attackResponder.OnHitboxCollision(hurtbox);
+            Debug.LogWarning($"Đã đánh trúng hurt box của: {hurtbox.healthSystem.gameObject.name}");
         }
     }
 
