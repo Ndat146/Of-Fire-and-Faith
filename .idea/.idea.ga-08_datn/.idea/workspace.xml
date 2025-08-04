@@ -5,50 +5,32 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="Refactor combat system: Introduce CharacterStats and SkillData, update PlayerCombat and CombatController for improved attack handling">
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerSpawner.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerSpawner.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UIInputBridge.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UIInputBridge.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UIMovementButton.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UIMovementButton.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Attack.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Attack.anim" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Bringer-of-Death_Idle_1_0.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Bringer-of-Death_Idle_1_0.controller" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/HeavyAirAttack_Land.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/HeavyAirAttack_Land.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/Joanna.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/Joanna.controller" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Knight/Attack.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Knight/Attack.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Knight/Die.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Knight/Die.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/AHA.asset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/AHA.asset.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/ALA.asset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/ALA.asset.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/HA 1.asset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/HA 1.asset.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/HA.asset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/HA.asset.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/LA1.asset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/LA1.asset.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/LA2.asset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/LA2.asset.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Death/Bringer-of-Death_Death_6.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Death/Bringer-of-Death_Death_6.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Death/Bringer-of-Death_Death_8.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Death/Bringer-of-Death_Death_8.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Death/Bringer-of-Death_Death_9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Death/Bringer-of-Death_Death_9.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Die.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Die.anim.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Knight/Knight1.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Knight/Knight1.controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_4.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_4.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_5.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_5.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_7.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_7.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_10.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_10.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_11.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_11.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_14.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_14.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_15.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_15.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_16.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_16.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_4.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_4.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_5.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_5.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_6.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_6.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_7.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_7.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_8.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_8.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_9.png.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Bring of dead/BoD.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Bring of dead/BoD.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Knight/Knight.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Knight/Knight.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Knight/Knight.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Knight/Knight.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Rider/Rider.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Rider/Rider.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Joanna.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Joanna/Joanna Physics Material 2D.physicsMaterial2D" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Joanna/Joanna Physics Material 2D.physicsMaterial2D.meta" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Player.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Player.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HealthUI/HealthSystem.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HealthUI/HealthSystem.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerMovement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerMovement.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/Physics2DSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/Physics2DSettings.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -58,7 +40,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="Dev" />
+        <entry key="$PROJECT_DIR$" value="cuonglt-refactor-enemy&amp;player" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -81,6 +63,7 @@
 }</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Animation/Joanna/AirAtkCombo.anim" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/CombatController.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/IAttackResponder.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemy/AttackBehaviour.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemy/ChaseBehaviour.cs" root0="FORCE_HIGHLIGHTING" />
@@ -104,7 +87,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "!28 on cuonglt-refactor-enemy&&player",
+    "git-widget-placeholder": "Dev",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",

@@ -551,7 +551,7 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: 41dc88744f5ca354fb85bfe400c758c0, type: 2}
   attackHitboxes:
   - {fileID: 2184665456212956545}
-  visionRange: 10
+  visionRange: 2
   visionAngle: 360
   attackRange: 1
   visionObstacleLayer:
@@ -559,7 +559,7 @@ MonoBehaviour:
     m_Bits: 0
   skills:
   - {fileID: 11400000, guid: dc66cf604cb69884db2dd2a215797fd2, type: 2}
-  attackCooldown: 2
+  attackCooldown: 4
   monsterData: {fileID: 11400000, guid: 9a5d729a7c096d7438ccbb1f69e2796d, type: 2}
 --- !u!114 &2637030606598378377
 MonoBehaviour:

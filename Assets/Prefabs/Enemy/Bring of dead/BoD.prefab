@@ -240,8 +240,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   stats: {fileID: 11400000, guid: 87979c04aa9be6548953866ea4621f11, type: 2}
   attackHitboxes:
-  - {fileID: 6625599372359484730}
-  visionRange: 1.91
+  - {fileID: 501722018345248117}
+  visionRange: 2
   visionAngle: 360
   attackRange: 1
   visionObstacleLayer:
@@ -249,7 +249,7 @@ MonoBehaviour:
     m_Bits: 0
   skills:
   - {fileID: 11400000, guid: 0b64d5e6866c2ba4c8c091ab3a114778, type: 2}
-  attackCooldown: 2
+  attackCooldown: 4
   monsterData: {fileID: 11400000, guid: b0ca86a4e9af44540a1d681849fc3f6f, type: 2}
 --- !u!114 &8768927493447125017
 MonoBehaviour:
@@ -473,7 +473,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4298762495961141292}
   - component: {fileID: 7886256442070692473}
-  - component: {fileID: 6625599372359484730}
+  - component: {fileID: 501722018345248117}
   m_Layer: 0
   m_Name: Hitbox
   m_TagString: Untagged
@@ -557,7 +557,7 @@ PolygonCollider2D:
       - {x: 0.69961953, y: -0.20795582}
       - {x: 0.6753899, y: -0.16554826}
   m_UseDelaunayMesh: 0
---- !u!114 &6625599372359484730
+--- !u!114 &501722018345248117
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
