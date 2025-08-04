@@ -11,6 +11,9 @@ AnimatorStateTransition:
   - m_ConditionMode: 1
     m_ConditionEvent: isPlayerInAttackRange
     m_EventTreshold: 0.9
+  - m_ConditionMode: 1
+    m_ConditionEvent: Attack
+    m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -7066057967402874201}
   m_Solo: 0
@@ -77,7 +80,7 @@ AnimatorStateTransition:
     m_ConditionEvent: isPlayerInAttackRange
     m_EventTreshold: 0.8
   - m_ConditionMode: 1
-    m_ConditionEvent: isPlayerInDetectionRange
+    m_ConditionEvent: isPlayerInVision
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 2909455007430067903}
@@ -128,7 +131,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 2
-    m_ConditionEvent: isPlayerInDetectionRange
+    m_ConditionEvent: isPlayerInVision
     m_EventTreshold: 0.8
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 2739906889524394831}
@@ -153,7 +156,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
-    m_ConditionEvent: isPlayerInDetectionRange
+    m_ConditionEvent: isPlayerInVision
     m_EventTreshold: 2
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 2909455007430067903}
@@ -209,7 +212,7 @@ AnimatorController:
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
-  - m_Name: isPlayerInDetectionRange
+  - m_Name: isPlayerInVision
     m_Type: 4
     m_DefaultFloat: 0
     m_DefaultInt: 0
@@ -217,6 +220,12 @@ AnimatorController:
     m_Controller: {fileID: 9100000}
   - m_Name: isPlayerInAttackRange
     m_Type: 4
+    m_DefaultFloat: 0
+    m_DefaultInt: 0
+    m_DefaultBool: 0
+    m_Controller: {fileID: 9100000}
+  - m_Name: Attack
+    m_Type: 9
     m_DefaultFloat: 0
     m_DefaultInt: 0
     m_DefaultBool: 0
@@ -243,7 +252,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 2
-    m_ConditionEvent: isPlayerInDetectionRange
+    m_ConditionEvent: isPlayerInVision
     m_EventTreshold: 2
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 2739906889524394831}
@@ -270,6 +279,9 @@ AnimatorStateTransition:
   - m_ConditionMode: 1
     m_ConditionEvent: isPlayerInAttackRange
     m_EventTreshold: 0.9
+  - m_ConditionMode: 1
+    m_ConditionEvent: Attack
+    m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -7066057967402874201}
   m_Solo: 0

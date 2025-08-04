@@ -1,207 +1,142 @@
-﻿using UnityEngine;
-using System.Collections.Generic;
+﻿// File: PlayerCombat.cs
 
-public class PlayerCombat : MonoBehaviour, IAttackResponder
+using System.Collections;
+using UnityEngine;
+
+public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatController
 {
-    #region Components and Variables
-    [Header("Components")]
-    private Animator anim;
+    [Header("Player Skills")]
+    [SerializeField] private SkillData groundLightAttack1;
+    [SerializeField] private SkillData groundLightAttack2;
+    [SerializeField] private SkillData groundComboFinisher; // Đòn đánh thứ 3
+    [SerializeField] private SkillData airLightAttack;
+    [SerializeField] private SkillData groundHeavyAttack;
+    [SerializeField] private SkillData airHeavyAttack;
+
+    // Components
     private PlayerMovement movement;
-    private HealthSystem healthSystem;
-    private CharacterStats characterStats;
 
-    [Header("Attack Data (Gán trong Inspector)")]
-    [SerializeField] private AttackData groundLightAttack1Data;
-    [SerializeField] private AttackData groundLightAttack2Data;
-    [SerializeField] private AttackData airLightAttackData;
-    [SerializeField] private AttackData groundHeavyAttackData;
-    [SerializeField] private AttackData airHeavyAttackData;
-
-    [Header("Attack Settings")]
-    [SerializeField] private float holdThreshold = 0.3f;
-
-    [Header("Hitboxes")]
-    [Tooltip("Kéo các GameObject chứa script HitboxController vào đây")]
-    [SerializeField] private AttackHitbox[] attackHitboxes; 
-    [Header("Debug")]
-    [SerializeField] private bool debugMode = true;
-
-    // State Variables
-    public bool isDead { get; private set; } = false;
+    // State
     private int comboCounter = 0;
-    private bool heavyAttackTriggered = false;
-    private float holdTimer = 0f;
-    private bool isHoldingAttack = false;
-    #endregion
+    private bool isAttacking = false;
 
-    #region Unity Lifecycle Methods
-    void Awake()
+    protected override void Awake()
     {
-        if (debugMode)
-        {
-            Debug.Log($"Hitboxes count: {attackHitboxes?.Length ?? 0}");
-            for (int i = 0; i < (attackHitboxes?.Length ?? 0); i++)
-            {
-                Debug.Log($"Hitbox {i}: {(attackHitboxes[i] != null ? attackHitboxes[i].name : "NULL")}");
-            }
-        }
-        anim = GetComponent<Animator>();
+        base.Awake(); // ✨ Gọi hàm Awake của lớp cha
         movement = GetComponent<PlayerMovement>();
-        healthSystem = GetComponent<HealthSystem>();
-        characterStats = GetComponent<CharacterStats>();
-
-        DisableAllHitboxes();
-    }
-    
-    public void OnHitboxCollision(Hurtbox hurtbox)
-    {
-        if (isDead) return;
-
-        // ✨ THAY ĐỔI: Kiểm tra tag của GameObject chứa HealthSystem, tức là đối tượng gốc.
-        if (hurtbox.healthSystem.gameObject.CompareTag("Enemy"))
-        {
-            AttackData currentAttackData = GetCurrentAttackData();
-            if (currentAttackData == null) return;
-
-            float calculatedDamage = characterStats.baseAttackDamage * currentAttackData.damageMultiplier;
-            int finalDamage = Mathf.RoundToInt(calculatedDamage);
-        
-            hurtbox.healthSystem.TakeDamage(finalDamage);
-            DisableAllHitboxes();
-        }
-    }
-
-    private void OnEnable()
-    {
-        if (healthSystem != null) healthSystem.OnDeath += HandleDeath;
-    }
-
-    private void OnDisable()
-    {
-        if (healthSystem != null) healthSystem.OnDeath -= HandleDeath;
     }
 
     void Update()
     {
-        if (isDead || !this.enabled) return;
+        if (IsDead) return;
 
-        // Xử lý giữ nút cho đòn đánh nặng
-        if (isHoldingAttack)
-        {
-            holdTimer += Time.deltaTime;
-            if (holdTimer >= holdThreshold && !heavyAttackTriggered)
-            {
-                heavyAttackTriggered = true;
-                PerformHeavyAttack();
-            }
-        }
         // Cập nhật trạng thái trên không cho Animator
         anim.SetBool("IsGrounded", movement.isGrounded);
     }
-    #endregion
-
-    #region Input Handling
-    public void OnAttackButtonDown()
+    
+    // ♻️ Sửa đổi OnHitboxCollision để chỉ gây sát thương lên "Enemy"
+    public override void OnHitboxCollision(Hurtbox hurtbox)
     {
-        if (isDead) return;
-        isHoldingAttack = true;
-        holdTimer = 0f;
-        heavyAttackTriggered = false;
+        // Chỉ gây sát thương lên đối tượng có tag "Enemy"
+        if (hurtbox.healthSystem.gameObject.CompareTag("Enemy"))
+        {
+            base.OnHitboxCollision(hurtbox); // Gọi logic tính sát thương của lớp cha
+        }
+    }
+    
+    #region Input Handling
+    // Gọi hàm này từ Input System khi bấm nút Đánh Thường
+    public void OnLightAttack()
+    {
+        if (IsDead) return;
+        
+        if (isAttacking) return;
+        
+        if (movement.isGrounded)
+        {
+            PerformGroundLightCombo();
+        }
+        else
+        {
+            ExecuteSkill(airLightAttack);
+        }
     }
 
-    public void OnAttackButtonUp()
+    // Gọi hàm này từ Input System khi bấm nút Đánh Nặng
+    public void OnHeavyAttack()
     {
-        if (isDead) return;
-        isHoldingAttack = false;
-        if (!heavyAttackTriggered)
+        if (IsDead || isAttacking) return;
+        
+        if (movement.isGrounded)
         {
-            PerformLightAttack();
+            ExecuteSkill(groundHeavyAttack);
+        }
+        else
+        {
+            ExecuteSkill(airHeavyAttack);
         }
     }
     #endregion
 
     #region Attack Logic
-    private void PerformLightAttack()
+    protected override void ExecuteSkill(SkillData skill)
     {
-        if (!movement.isGrounded)
-        {
-            anim.SetInteger("AttackID", 3);
-            anim.SetTrigger("LightAttack");
-            return;
-        }
-
-        comboCounter++;
-        if (comboCounter > 2) comboCounter = 1; 
+        if (IsDead || skill == null) return;
         
-        anim.SetInteger("AttackID", comboCounter); 
-        anim.SetTrigger("LightAttack");
+        // Khóa input ngay khi bắt đầu tấn công
+        isAttacking = true; 
+        
+        currentSkill = skill;
+        anim.SetTrigger(skill.animationTrigger);
     }
-
-    private void PerformHeavyAttack()
+    private void PerformGroundLightCombo()
     {
-        ResetCombo();
-        int attackId = movement.isGrounded ? 4 : 5;
-        anim.SetInteger("AttackID", attackId);
-        anim.SetTrigger("HeavyAttack");
-    }
-
-    private AttackData GetCurrentAttackData()
-    {
-        int currentId = anim.GetInteger("AttackID");
-        switch (currentId)
+        comboCounter++;
+        SkillData skillToUse = null;
+        switch (comboCounter)
         {
-            case 1: return groundLightAttack1Data;
-            case 2: return groundLightAttack2Data;
-            case 3: return airLightAttackData;
-            case 4: return groundHeavyAttackData;
-            case 5: return airHeavyAttackData;
+            case 1: skillToUse = groundLightAttack1; break;
+            case 2: skillToUse = groundLightAttack2; break;
+            case 3: skillToUse = groundComboFinisher; break;
             default:
-                Debug.LogWarning("GetCurrentAttackData: Không tìm thấy AttackData cho AttackID " + currentId);
-                return null;
+                comboCounter = 1;
+                skillToUse = groundLightAttack1;
+                break;
         }
-    }
-    public void EnableHitbox(int hitboxIndex)
-    {
-        if (isDead || attackHitboxes == null || hitboxIndex < 0 || hitboxIndex >= attackHitboxes.Length)
+        
+        if (skillToUse != null)
         {
-            Debug.LogWarning($"[EnableHitbox] Lỗi: Index không hợp lệ hoặc mảng hitbox null. Index: {hitboxIndex}", this);
-            return;
+            ExecuteSkill(skillToUse);
         }
-
-        if (attackHitboxes[hitboxIndex] == null)
-        {
-            Debug.LogWarning($"[EnableHitbox] Hitbox tại index {hitboxIndex} là null!", this);
-            return;
-        }        attackHitboxes[hitboxIndex].SetActive(true);
-    }
-
-    public void DisableAllHitboxes()
-    {
-        foreach (var hitbox in attackHitboxes)
-        {
-            if (hitbox != null) hitbox.SetActive(false);
-        }
-    }
-    
-    public void ResetCombo()
-    {
-        comboCounter = 0;
-        anim.SetInteger("AttackID", 0);
     }
     #endregion
-
-    #region Death Handling
-    private void HandleDeath()
+    
+    #region Animation Events
+    
+    // ✨ EVENT MỚI: Được gọi giữa animation để cho phép combo tiếp theo
+    // Tên cũ là AnimationEvent_AttackFinished
+    public void AnimationEvent_OpenComboWindow()
     {
-        if (isDead) return;
-        isDead = true;
+        // Mở khóa, cho phép nhận input cho đòn tiếp theo
+        isAttacking = false;
+    }
 
-        anim.SetTrigger("Death");
+    // ✨ EVENT MỚI: Được gọi ở cuối animation để reset combo nếu người chơi không bấm tiếp
+    // Tên cũ là AnimationEvent_ResetCombo
+    public void AnimationEvent_ResetState()
+    {
+        // Đảm bảo rằng nhân vật được reset về trạng thái sẵn sàng
+        isAttacking = false; 
+        comboCounter = 0;
+    }
+
+    #endregion
+    
+    #region Death Handling
+    protected override void HandleDeath()
+    {
+        base.HandleDeath();
         movement.enabled = false;
-        GetComponent<Collider2D>().enabled = false;
-        GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
-        GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-        this.enabled = false;
     }
     #endregion
 }

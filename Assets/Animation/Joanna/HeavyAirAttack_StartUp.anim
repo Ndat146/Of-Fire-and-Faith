@@ -104,14 +104,7 @@ AnimationClip:
   m_HasMotionFloatCurves: 0
   m_Events:
   - time: 0.62
-    functionName: EnableHitbox
-    data: 
-    objectReferenceParameter: {fileID: 0}
-    floatParameter: 0
-    intParameter: 5
-    messageOptions: 0
-  - time: 0.62
-    functionName: EnableHitbox
+    functionName: AnimationEvent_EnableHitbox
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
