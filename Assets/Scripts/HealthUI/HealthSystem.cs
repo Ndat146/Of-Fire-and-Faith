@@ -5,8 +5,7 @@ public class HealthSystem : MonoBehaviour, IDamageable
 {
     [SerializeField] private int maxHealth = 100;
     public int currentHealth { get; private set; }
-    private bool isDead = false;
-
+    public bool isDead { get; private set; } = false;
     public event Action<int, int> OnHealthChanged;
     public event Action OnDeath;
 

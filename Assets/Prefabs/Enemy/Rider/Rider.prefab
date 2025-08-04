@@ -136,8 +136,6 @@ GameObject:
   - component: {fileID: 3994547081405282801}
   - component: {fileID: 5685517985870624367}
   - component: {fileID: 7715015538410451683}
-  - component: {fileID: 7899525990933616668}
-  - component: {fileID: 7317665613831496098}
   - component: {fileID: 164202243440158206}
   m_Layer: 7
   m_Name: Rider
@@ -313,35 +311,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.47990942, y: 0.53}
   m_EdgeRadius: 0
---- !u!114 &7899525990933616668
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7653122449346907831}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e9fdbaa7e1f22949948544c4275e4e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bulletPrefab: {fileID: 5136101304098457917, guid: 573205ae9a6fc6a46a9989d078680c89, type: 3}
-  shootPoint: {fileID: 8958355720273497649}
-  attackInterval: 5
-  monsterData: {fileID: 11400000, guid: 311bbf6b7727164478f4eaee388dd43c, type: 2}
---- !u!114 &7317665613831496098
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7653122449346907831}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9faef1560e38d34db3fbcdb07f65797, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  baseAttackDamage: 10
 --- !u!114 &164202243440158206
 MonoBehaviour:
   m_ObjectHideFlags: 0

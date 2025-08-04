@@ -361,7 +361,6 @@ GameObject:
   - component: {fileID: 1696400181866441845}
   - component: {fileID: 3211567844901112685}
   - component: {fileID: 2637030606598378377}
-  - component: {fileID: 6708653572740338773}
   m_Layer: 7
   m_Name: Knight
   m_TagString: Enemy
@@ -525,7 +524,7 @@ Animator:
   m_GameObject: {fileID: 8370974634431925655}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 4f1546975b93e69409b07eead3cf9d9c, type: 2}
+  m_Controller: {fileID: 9100000, guid: 48781eb6cef14ca4cae2f6a39f890f64, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -549,12 +548,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 047ab18941572634d90424578ca61d2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monsterData: {fileID: 11400000, guid: 9a5d729a7c096d7438ccbb1f69e2796d, type: 2}
-  debugMode: 1
-  detectionRange: 2
-  attackRange: 1
+  stats: {fileID: 11400000, guid: 41dc88744f5ca354fb85bfe400c758c0, type: 2}
   attackHitboxes:
   - {fileID: 2184665456212956545}
+  visionRange: 10
+  visionAngle: 360
+  attackRange: 1
+  visionObstacleLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  skills:
+  - {fileID: 11400000, guid: dc66cf604cb69884db2dd2a215797fd2, type: 2}
+  attackCooldown: 2
+  monsterData: {fileID: 11400000, guid: 9a5d729a7c096d7438ccbb1f69e2796d, type: 2}
 --- !u!114 &2637030606598378377
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -568,19 +574,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
---- !u!114 &6708653572740338773
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8370974634431925655}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9faef1560e38d34db3fbcdb07f65797, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  baseAttackDamage: 10
 --- !u!1 &8494260952323049512
 GameObject:
   m_ObjectHideFlags: 0

@@ -17,9 +17,9 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
     [Tooltip("Danh sách các kỹ năng Enemy có thể sử dụng")]
     [SerializeField] private SkillData[] skills;
     [SerializeField] private float attackCooldown = 2f;
-
     // Components
     private Transform player;
+    private HealthSystem playerHealthSystem;
     private Rigidbody2D rb;
 
     // State
@@ -37,7 +37,14 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
     {
         base.Awake();
         rb = GetComponent<Rigidbody2D>();
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        if (playerObj != null)
+        {
+            player = playerObj.transform;
+            playerHealthSystem = playerObj.GetComponent<HealthSystem>();
+        }
         player = GameObject.FindGameObjectWithTag("Player")?.transform;
+        
     }
 
     protected override void Start()
@@ -85,6 +92,14 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
     // UPDATE GIỜ LÀ BỘ NÃO CỦA AI
     protected virtual void Update()
     {
+        if (playerHealthSystem != null && playerHealthSystem.isDead)
+        {
+            // Đặt các bool trong animator về false để nó quay về Idle
+            anim.SetBool("isPlayerInVision", false);
+            anim.SetBool("isPlayerInAttackRange", false);
+            rb.linearVelocity = Vector2.zero; // Dừng di chuyển
+            return; // Dừng hàm Update tại đây
+        }
         if (IsDead || player == null) return;
 
         // 1. Kiểm tra tầm nhìn và khoảng cách
@@ -95,11 +110,22 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
         // 2. "Bơm" kết quả vào Animator
         anim.SetBool("isPlayerInVision", isPlayerInVision);
         anim.SetBool("isPlayerInAttackRange", inAttackRange);
-        
-        // 3. Logic hành động
-        if (inAttackRange && isPlayerInVision && canAttack)
+    }
+    
+    public void AttemptToAttack()
+    {
+        // Chỉ tấn công nếu không trong cooldown
+        if (canAttack)
         {
-            PerformAttack();
+            // Đứng yên để tấn công
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+            // Quay mặt về phía người chơi
+            if (player != null)
+            {
+                FaceDirection(player.position.x - transform.position.x);
+            }
+
+            PerformRandomAttack();
         }
     }
 
@@ -142,39 +168,44 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
     }
 
     // Gọi hàm này từ StateMachineBehaviour (ChaseBehaviour)
-    public void MoveTowardsPlayer()
-    {
-        if (IsDead || player == null)
-        {
-            rb.linearVelocity = Vector2.zero;
-            return;
-        }
-
-        Vector2 direction = (player.position - transform.position).normalized;
-        rb.linearVelocity = new Vector2(direction.x * stats.moveSpeed, rb.linearVelocity.y);
-
-        // Lật mặt
-        if (direction.x > 0 && transform.localScale.x < 0)
-        {
-            transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
-        }
-        else if (direction.x < 0 && transform.localScale.x > 0)
-        {
-            transform.localScale = new Vector3(-transform.localScale.x, transform.localScale.y, transform.localScale.z);
-        }
-    }
     
-    private void PerformAttack()
-    {
-        if (skills == null || skills.Length == 0) return;
 
-        // Chọn một skill ngẫu nhiên để thực hiện
-        int skillIndex = Random.Range(0, skills.Length);
-        ExecuteSkill(skills[skillIndex]);
-        
-        // Bắt đầu cooldown
-        StartCoroutine(AttackCooldownRoutine());
+// ✨ TÁCH LOGIC LẬT MẶT RA HÀM RIÊNG ĐỂ TÁI SỬ DỤNG
+public void FaceDirection(float directionX)
+{
+    if (directionX > 0 && transform.localScale.x < 0)
+    {
+        transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
     }
+    else if (directionX < 0 && transform.localScale.x > 0)
+    {
+        transform.localScale = new Vector3(-transform.localScale.x, transform.localScale.y, transform.localScale.z);
+    }
+}
+
+// Sửa lại hàm MoveTowardsPlayer để dùng hàm FaceDirection
+public void MoveTowardsPlayer()
+{
+    if (IsDead || player == null)
+    {
+        rb.linearVelocity = Vector2.zero;
+        return;
+    }
+
+    Vector2 direction = (player.position - transform.position).normalized;
+    rb.linearVelocity = new Vector2(direction.x * stats.moveSpeed, rb.linearVelocity.y);
+    FaceDirection(direction.x); // Dùng hàm mới
+}
+    
+private void PerformRandomAttack()
+{
+    if (skills == null || skills.Length == 0) return;
+
+    int skillIndex = Random.Range(0, skills.Length);
+    ExecuteSkill(skills[skillIndex]);
+    
+    StartCoroutine(AttackCooldownRoutine());
+}
     
     private IEnumerator AttackCooldownRoutine()
     {
@@ -185,9 +216,17 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
 
     protected override void HandleDeath()
     {
-        base.HandleDeath();
-        // Thêm logic riêng của Enemy khi chết
-        // Ví dụ: thông báo cho RoomManager
+        // Bước A: Gọi hàm của lớp cha để chạy animation và vô hiệu hóa
+        base.HandleDeath(); 
+
+        // Thông báo cho RoomManager
+        if (roomManager != null)
+        {
+            roomManager.OnMonsterDefeated(this.gameObject);
+        }
+    
+        // Bước B: HẸN GIỜ HỦY ĐỐI TƯỢNG SAU 2 GIÂY
+        Destroy(gameObject, 1.2f);
     }
 
     protected virtual void OnDrawGizmosSelected()

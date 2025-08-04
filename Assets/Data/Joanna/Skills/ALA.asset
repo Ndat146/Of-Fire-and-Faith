@@ -15,4 +15,4 @@ MonoBehaviour:
   skillName: ALA
   animationTrigger: ALA
   damageMultiplier: 1.2
-  hitboxIndex: 3
+  hitboxIndex: 4
