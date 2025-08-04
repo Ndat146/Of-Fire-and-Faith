@@ -107,14 +107,21 @@ AnimationClip:
   m_HasMotionFloatCurves: 0
   m_Events:
   - time: 0.3
-    functionName: EnableHitbox
+    functionName: AnimationEvent_EnableHitbox
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 1
     messageOptions: 0
   - time: 0.48
-    functionName: DisableAllHitboxes
+    functionName: AnimationEvent_OpenComboWindow
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0.48
+    functionName: AnimationEvent_DisableAllHitboxes
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

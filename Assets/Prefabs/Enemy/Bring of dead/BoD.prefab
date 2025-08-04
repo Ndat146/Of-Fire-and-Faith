@@ -51,7 +51,6 @@ GameObject:
   - component: {fileID: 7618713421664050419}
   - component: {fileID: 6367613747126658970}
   - component: {fileID: 8768927493447125017}
-  - component: {fileID: 786945652422564133}
   m_Layer: 7
   m_Name: BoD
   m_TagString: Enemy
@@ -239,12 +238,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2994367fe0c4ec04ea3503e7a7673584, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monsterData: {fileID: 11400000, guid: b0ca86a4e9af44540a1d681849fc3f6f, type: 2}
-  debugMode: 1
-  detectionRange: 2
-  attackRange: 1
+  stats: {fileID: 11400000, guid: 87979c04aa9be6548953866ea4621f11, type: 2}
   attackHitboxes:
   - {fileID: 6625599372359484730}
+  visionRange: 1.53
+  visionAngle: 37
+  attackRange: 0.74
+  visionObstacleLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  skills:
+  - {fileID: 11400000, guid: 0b64d5e6866c2ba4c8c091ab3a114778, type: 2}
+  attackCooldown: 2
+  monsterData: {fileID: 11400000, guid: b0ca86a4e9af44540a1d681849fc3f6f, type: 2}
 --- !u!114 &8768927493447125017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -258,19 +264,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
---- !u!114 &786945652422564133
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2291366332449737939}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9faef1560e38d34db3fbcdb07f65797, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  baseAttackDamage: 10
 --- !u!1 &2316910490630671319
 GameObject:
   m_ObjectHideFlags: 0
@@ -396,8 +389,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2872584203608719291}
-  - component: {fileID: 6108374654076042386}
   - component: {fileID: 5195851780271363673}
+  - component: {fileID: 746526613650132288}
   m_Layer: 7
   m_Name: Hurtbox
   m_TagString: Untagged
@@ -420,8 +413,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6975865183158680119}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &6108374654076042386
-BoxCollider2D:
+--- !u!114 &5195851780271363673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2933118950897349561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd248183e71e484ab2bcdd9e098422be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthSystem: {fileID: 8768927493447125017}
+--- !u!70 &746526613650132288
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -454,31 +460,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.56, y: 0.42}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
-  m_EdgeRadius: 0
---- !u!114 &5195851780271363673
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2933118950897349561}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd248183e71e484ab2bcdd9e098422be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  healthSystem: {fileID: 8768927493447125017}
+  m_Offset: {x: 0.008573562, y: -0.00029677153}
+  m_Size: {x: 0.37996972, y: 0.5413338}
+  m_Direction: 0
 --- !u!1 &4465276440121887930
 GameObject:
   m_ObjectHideFlags: 0

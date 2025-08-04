@@ -108,14 +108,14 @@ AnimationClip:
     intParameter: 0
     messageOptions: 0
   - time: 0.34
-    functionName: DisableAllHitboxes
+    functionName: AnimationEvent_DisableAllHitboxes
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.34
-    functionName: ResetCombo
+  - time: 0.41
+    functionName: AnimationEvent_ResetState
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

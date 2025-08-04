@@ -1,3 +1,4 @@
+// File: MonsterData.cs
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -10,15 +11,10 @@ public class MonsterData : ScriptableObject
     [Tooltip("Prefab của quái vật sẽ được sinh ra")]
     public GameObject monsterPrefab;
 
-    [Tooltip("Lượng máu cơ bản")]
-    public float health;
-
-    [Tooltip("Tốc độ di chuyển")]
-    public float speed;
+    [Tooltip("Dữ liệu chỉ số cốt lõi (máu, tốc độ, sát thương...) của quái vật này")]
+    public CharacterStats characterData;
     
     [Header("Combat Settings")]
-    public int baseAttackDamage = 10;
-    
-    [Tooltip("Dữ liệu cho đòn tấn công của quái vật")]
-    public AttackData attackData;
+    [Tooltip("Danh sách các đòn đánh/kỹ năng mà quái vật này có thể sử dụng")]
+    public SkillData[] skills;
 }
