@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdfb2e3979c839544873142cdac24f23, type: 3}
   m_Name: Stomp
   m_EditorClassIdentifier: 
-  damageMultiplier: 1
+  skillName: 
+  animationTrigger: StompDone
+  damageMultiplier: 2
+  hitboxIndex: 1
