@@ -1496,7 +1496,7 @@ Transform:
   m_GameObject: {fileID: 637084967}
   serializedVersion: 2
   m_LocalRotation: {x: -2.9103829e-11, y: 1.7927134e-13, z: 5.2174822e-24, w: 1}
-  m_LocalPosition: {x: -9.554734, y: 0.99938, z: -10}
+  m_LocalPosition: {x: -9.554719, y: 0.99938, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2143,7 +2143,7 @@ PolygonCollider2D:
     - - {x: 2.560162, y: 13.990312}
       - {x: -15.111792, y: 14.139611}
       - {x: -15.175795, y: 0.538787}
-      - {x: 14.279658, y: 0.5207064}
+      - {x: 14.871284, y: -0.56335866}
       - {x: 14.372169, y: 14.087416}
   m_UseDelaunayMesh: 0
 --- !u!1 &901711330
