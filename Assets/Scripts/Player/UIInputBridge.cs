@@ -29,4 +29,23 @@ public class UIInputBridge : MonoBehaviour
     {
         PlayerInputManager.TriggerHeavyAttack();
     }
+    // ✨ THÊM CÁC HÀM HANDLE MỚI CHO SKILL
+    public void HandleSkill1Button()
+    {
+        PlayerInputManager.TriggerSkill1();
+    }
+
+    public void HandleSkill2Button()
+    {
+        PlayerInputManager.TriggerSkill2();
+    }
+
+    public void HandleSkill3Button()
+    {
+        PlayerInputManager.TriggerSkill3();
+    }
+    public void HandleSkill4Button()
+    {
+        PlayerInputManager.TriggerSkill4();
+    }
 }

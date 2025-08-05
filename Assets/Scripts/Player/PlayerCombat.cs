@@ -13,6 +13,19 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     [SerializeField] private SkillData airLightAttack;
     [SerializeField] private SkillData groundHeavyAttack;
     [SerializeField] private SkillData airHeavyAttack;
+    [Header("Special Skills")]
+    [Tooltip("Gán asset SkillData cho LightCut khí vào đây")]
+    public SkillData projectileSkill;
+    
+    [Tooltip("Gán asset SkillData cho HolySlash khí vào đây")]
+    public SkillData holySlashSkill; // ✨ Thêm biến cho Holy Slash nếu cần
+
+    [Tooltip("Gán asset SkillData cho chiêu hồi máu vào đây")]
+    public SkillData healSkill;
+
+    [Tooltip("Gán asset SkillData cho chiêu buff vào đây")]
+    public SkillData buffSkill;
+
     private Dictionary<SkillData, float> skillCooldowns = new Dictionary<SkillData, float>();
     [Header("Skill Specifics")]
     [SerializeField] private Transform projectileSpawnPoint;
@@ -44,12 +57,20 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     {
         PlayerInputManager.OnLightAttackPressed += OnLightAttack; // Sửa tên hàm nếu cần
         PlayerInputManager.OnHeavyAttackPressed += OnHeavyAttack;
+        PlayerInputManager.OnSkill1Pressed += UseProjectileSkill;
+        PlayerInputManager.OnSkill2Pressed += UseHealSkill;
+        PlayerInputManager.OnSkill3Pressed += UseBuffSkill;
+        PlayerInputManager.OnSkill4Pressed += UseHolySlashSkill; // ✨ Thêm sự kiện cho Holy Slash
     }
 
     private void OnDisable()
     {
         PlayerInputManager.OnLightAttackPressed -= OnLightAttack;
         PlayerInputManager.OnHeavyAttackPressed -= OnHeavyAttack;
+        PlayerInputManager.OnSkill1Pressed -= UseProjectileSkill;
+        PlayerInputManager.OnSkill2Pressed -= UseHealSkill;
+        PlayerInputManager.OnSkill3Pressed -= UseBuffSkill;
+        PlayerInputManager.OnSkill4Pressed -= UseHolySlashSkill; // ✨ Thêm sự kiện cho Holy Slash
     }
     
     // ♻️ Sửa đổi OnHitboxCollision để chỉ gây sát thương lên "Enemy"
@@ -78,6 +99,28 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
         Debug.Log("Buff kết thúc, sát thương trở lại bình thường.");
         // TODO: Tắt hiệu ứng hình ảnh của buff ở đây
     }
+    public void UseProjectileSkill()
+    {
+        // ExecuteSkill sẽ tự động kiểm tra cooldown và các điều kiện khác
+        ExecuteSkill(projectileSkill);
+    }
+    
+    public void UseHolySlashSkill()
+    {
+        // ExecuteSkill sẽ tự động kiểm tra cooldown và các điều kiện khác
+        ExecuteSkill(holySlashSkill);
+    }
+    
+    public void UseHealSkill()
+    {
+        ExecuteSkill(healSkill);
+    }
+
+    public void UseBuffSkill()
+    {
+        ExecuteSkill(buffSkill);
+    }
+    
     public void AnimationEvent_SpawnProjectile()
     {
         if (currentSkill == null || currentSkill.projectilePrefab == null || projectileSpawnPoint == null) return;
@@ -146,7 +189,7 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
         
         // Khóa input ngay khi bắt đầu tấn công
         isAttacking = true; 
-        
+        anim.SetLayerWeight(1, 1f);
         currentSkill = skill;
         anim.SetTrigger(skill.animationTrigger);
         HandleSpecialSkillEffects(skill);
