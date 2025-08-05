@@ -168,4 +168,12 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
 
     }
     #endregion
+    // Thêm hàm này vào bất kỳ đâu bên trong lớp PlayerCombat
+    public void PlaySound(string soundName)
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.Play(soundName);
+        }
+    }
 }

@@ -1,108 +1,349 @@
-﻿// UIManager.cs
-using UnityEngine;
-using DG.Tweening; // <<< DOTWEEN: Thêm thư viện DoTween
+﻿using UnityEngine;
+
+using DG.Tweening;
+
+using System;
+
+using UnityEngine.SceneManagement;
+
+
 
 public class UIManager : MonoBehaviour
+
 {
+
     [Header("Main Panels")]
+
     public GameObject panelMainMenu;
-    public GameObject panelSettings; // Panel chứa 3 nút Graphics, Audio, Controls
+
+    public GameObject panelSettings;
+
     public GameObject panelAchievements;
 
+
+
     [Header("Settings Sub-Panels")]
+
     public GameObject panelGraphics;
+
     public GameObject panelAudio;
+
     public GameObject panelControls;
 
+
+
+    [Header("Confirmation Dialog")]
+
+    public GameObject panelConfirmation;
+
+
+
+    [Header("Settings Scripts")]
+
+    public GraphicsSettings graphicsSettings;
+
+    public AudioSettings audioSettings;
+
+
+
+    private Action onConfirmAction;
+
+    private GameObject activeSettingsPanel;
+
+    public NotificationController notificationController;
+
     [Header("Animation Settings")]
-    public float transitionDuration = 0.35f; // Thời gian chuyển cảnh
-    public Ease transitionEase = Ease.OutExpo; // Kiểu chuyển động cho panel hiện ra
 
-    // <<< DOTWEEN: Hàm mới để xử lý hiệu ứng cho các panel
+    public float transitionDuration = 0.35f;
+
+    public Ease transitionEase = Ease.OutExpo;
+
+
+
     private void AnimatePanel(GameObject panel, bool show)
-    {
-        // Yêu cầu phải có CanvasGroup trên panel
-        CanvasGroup cg = panel.GetComponent<CanvasGroup>();
-        if (cg == null)
-        {
-            Debug.LogError("Panel " + panel.name + " is missing a CanvasGroup component!", panel);
-            panel.SetActive(show); // Dự phòng nếu không có CanvasGroup
-            return;
-        }
 
-        // Dừng mọi animation cũ trên panel này để tránh xung đột
+    {
+
+        if (panel == null) return;
+
+        CanvasGroup cg = panel.GetComponent<CanvasGroup>();
+
+        if (cg == null) { panel.SetActive(show); return; }
+
+
+
         cg.DOKill();
+
         panel.transform.DOKill();
 
+
+
         if (show)
+
         {
-            // Thiết lập trạng thái ban đầu trước khi hiện ra
+
             panel.SetActive(true);
+
             cg.alpha = 0;
+
             panel.transform.localScale = Vector3.one * 0.95f;
 
-            // Chạy animation
             cg.DOFade(1, transitionDuration).SetEase(Ease.Linear);
+
             panel.transform.DOScale(1, transitionDuration).SetEase(transitionEase);
+
+        }
+
+        else
+
+        {
+
+            cg.DOFade(0, transitionDuration).SetEase(Ease.Linear);
+
+            panel.transform.DOScale(0.95f, transitionDuration)
+
+              .SetEase(Ease.InExpo)
+
+              .OnComplete(() => panel.SetActive(false));
+
+        }
+
+    }
+
+
+
+    // ----- Các hàm cho Menu chính -----
+
+    public void OpenSettings()
+
+    {
+
+        AnimatePanel(panelMainMenu, false);
+
+        AnimatePanel(panelSettings, true);
+
+    }
+
+
+
+    public void OpenAchievements()
+
+    {
+
+        AnimatePanel(panelMainMenu, false);
+
+        AnimatePanel(panelAchievements, true);
+
+    }
+
+
+
+    // ----- Các hàm cho Menu Cài đặt -----
+
+    public void ShowGraphicsSettings()
+
+    {
+
+        AnimatePanel(panelSettings, false);
+
+        AnimatePanel(panelGraphics, true);
+
+        activeSettingsPanel = panelGraphics;
+
+    }
+
+
+
+    public void ShowAudioSettings()
+
+    {
+
+        AnimatePanel(panelSettings, false);
+
+        AnimatePanel(panelAudio, true);
+
+        activeSettingsPanel = panelAudio;
+
+    }
+
+
+
+    public void ShowControlsSettings()
+
+    {
+
+        AnimatePanel(panelSettings, false);
+
+        AnimatePanel(panelControls, true);
+
+        activeSettingsPanel = panelControls;
+
+    }
+
+
+
+    // ----- Các hàm xử lý nút Back -----
+
+    public void BackToMainMenu()
+
+    {
+
+        AnimatePanel(panelSettings, false);
+
+        AnimatePanel(panelAchievements, false);
+
+        AnimatePanel(panelMainMenu, true);
+
+    }
+
+
+
+    public void BackToSettingsSelection()
+    {
+        bool needsConfirmation = false;
+
+        // BƯỚC 1: KIỂM TRA CÓ THAY ĐỔI CHƯA LƯU HAY KHÔNG
+        // Kiểm tra xem panel Graphics có đang mở và có thay đổi chưa lưu không
+        if (activeSettingsPanel == panelGraphics && graphicsSettings != null && graphicsSettings.IsDirty())
+        {
+            // Nếu CÓ, chúng ta chuẩn bị hành động cho nút "Lưu"
+            // Hành động này sẽ là: "Lưu cài đặt đồ họa, sau đó quay lại màn hình chọn Cài đặt"
+            onConfirmAction = () => { graphicsSettings.ApplyAndSaveSettings(); GoBackToSettings(); };
+            needsConfirmation = true; // Đánh dấu là cần phải hỏi người chơi
+        }
+        // Tương tự, kiểm tra với panel Audio
+        else if (activeSettingsPanel == panelAudio && audioSettings != null && audioSettings.IsDirty())
+        {
+            // Nếu CÓ, hành động cho nút "Lưu" sẽ là: "Lưu cài đặt âm thanh, sau đó quay lại"
+            onConfirmAction = () => { audioSettings.SaveSettings(); GoBackToSettings(); };
+            needsConfirmation = true; // Đánh dấu là cần phải hỏi
+        }
+
+        // BƯỚC 2: QUYẾT ĐỊNH HIỂN THỊ PANEL HAY KHÔNG
+        // Nếu biến needsConfirmation đã được bật lên ở trên
+        if (needsConfirmation)
+        {
+            // Hiển thị bảng hỏi "Bạn có muốn lưu không?"
+            AnimatePanel(panelConfirmation, true);
         }
         else
         {
-            // Chạy animation ẩn đi và tắt GameObject khi xong
-            cg.DOFade(0, transitionDuration).SetEase(Ease.Linear);
-            panel.transform.DOScale(0.95f, transitionDuration)
-                .SetEase(Ease.InExpo)
-                .OnComplete(() => panel.SetActive(false));
+            // Nếu không có gì thay đổi, cứ quay lại như bình thường
+            GoBackToSettings();
         }
     }
 
-    // ----- Các hàm cho Menu chính -----
 
-    public void OpenSettings()
+
+    private void GoBackToSettings()
+
     {
-        AnimatePanel(panelMainMenu, false);
+
+        AnimatePanel(activeSettingsPanel, false);
+
         AnimatePanel(panelSettings, true);
+
     }
 
-    public void OpenAchievements()
+
+
+    // ----- Các hàm cho Panel xác nhận -----
+
+    public void OnConfirmClicked()
     {
-        AnimatePanel(panelMainMenu, false);
-        AnimatePanel(panelAchievements, true);
+        // Thực thi hành động đã được lưu trong biến onConfirmAction ở hàm BackToSettingsSelection()
+        onConfirmAction?.Invoke();
+        // Sau khi thực thi xong, đóng panel hỏi lại
+        AnimatePanel(panelConfirmation, false);
     }
 
-    // ----- Các hàm cho Menu Cài đặt -----
 
-    public void ShowGraphicsSettings()
+
+    // <<< THAY ĐỔI: Hàm OnCancelClicked giờ sẽ hủy thay đổi và quay lại
+
+    public void OnCancelClicked()
+
     {
-        AnimatePanel(panelSettings, false);
-        AnimatePanel(panelGraphics, true);
+
+        // 1. Hủy các thay đổi chưa lưu bằng cách gọi hàm đã viết
+
+        if (activeSettingsPanel == panelGraphics && graphicsSettings != null)
+
+        {
+
+            graphicsSettings.RevertChanges(); // Gọi hàm mới
+
+        }
+
+        else if (activeSettingsPanel == panelAudio && audioSettings != null)
+
+        {
+
+            // Giả sử bạn cũng sẽ nâng cấp AudioSettings theo cách tương tự
+
+            audioSettings.LoadCurrentSettings(); // Tạm thời giữ nguyên
+
+        }
+
+
+
+        // 2. Quay lại màn hình chọn cài đặt
+
+        GoBackToSettings();
+
+
+
+        // 3. Đóng cửa sổ hỏi lại
+
+        AnimatePanel(panelConfirmation, false);
+
     }
 
-    public void ShowAudioSettings()
+    public void PlayClickSound()
+
     {
-        AnimatePanel(panelSettings, false);
-        AnimatePanel(panelAudio, true);
+
+        AudioManager.Instance.Play_UIClick();
+
     }
 
-    public void ShowControlsSettings()
+    public void StartNewGame()
+
     {
-        AnimatePanel(panelSettings, false);
-        AnimatePanel(panelControls, true);
+
+
+
+        PlayerPrefs.SetString("SceneToLoad", "Player");
+
+        PlayerPrefs.SetInt("LoadSceneWaitForInput", 0);
+
+
+
+        // Giả sử scene màn hình tải của bạn tên là "LoadingScene"
+
+        SceneManager.LoadScene("LoadScene");
+
     }
-
-    // ----- Các hàm xử lý nút Back -----
-
-    public void BackToMainMenu() // Dùng cho nút Back từ Settings hoặc Achievements
+    public void OnApplySettingsClicked()
     {
-        AnimatePanel(panelSettings, false);
-        AnimatePanel(panelAchievements, false);
-        AnimatePanel(panelMainMenu, true);
+        // Kiểm tra xem panel nào đang hoạt động để gọi hàm lưu tương ứng
+        if (activeSettingsPanel == panelGraphics && graphicsSettings != null)
+        {
+            graphicsSettings.ApplyAndSaveSettings();
+        }
+        else if (activeSettingsPanel == panelAudio && audioSettings != null)
+        {
+            audioSettings.SaveSettings();
+        }
+
+        // Sau khi lưu, hiển thị thông báo
+        if (notificationController != null)
+        {
+            notificationController.ShowNotification("Save successfully");
+        }
     }
-
-    public void BackToSettingsSelection() // Dùng cho nút Back từ các panel con của Settings
+    public void QuitGame()
     {
-        AnimatePanel(panelGraphics, false);
-        AnimatePanel(panelAudio, false);
-        AnimatePanel(panelControls, false);
-        AnimatePanel(panelSettings, true);
+        Application.Quit();
     }
 }
