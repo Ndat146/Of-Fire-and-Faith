@@ -391,7 +391,8 @@ MonoBehaviour:
   - {fileID: -6256167233123457535, guid: 86009d9dabf54734e9a109c31a04fcf9, type: 3}
   bulletPrefab: {fileID: 7382223894537952686, guid: 86009d9dabf54734e9a109c31a04fcf9, type: 3}
   shootPoint: {fileID: 8958355720273497649}
-  horseObject: {fileID: 0}
-  knightAnimator: {fileID: 0}
   monsterData: {fileID: 11400000, guid: 311bbf6b7727164478f4eaee388dd43c, type: 2}
+  skills:
+  - {fileID: 11400000, guid: 152ad7f591b2b5841b15c981c88c525f, type: 2}
+  - {fileID: 11400000, guid: 5a1e0d6f6b97ab348b32ba4eb849b775, type: 2}
   attackInterval: 5
