@@ -14,5 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skillName: ALA
   animationTrigger: ALA
+  cooldown: 3
   damageMultiplier: 1.2
   hitboxIndex: 4
+  knockbackForce: 0
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 10
+  healAmount: 0
+  attackBuffMultiplier: 0
+  buffDuration: 0

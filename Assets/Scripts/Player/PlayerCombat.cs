@@ -1,6 +1,7 @@
 ﻿// File: PlayerCombat.cs
 
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatController
@@ -12,13 +13,17 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     [SerializeField] private SkillData airLightAttack;
     [SerializeField] private SkillData groundHeavyAttack;
     [SerializeField] private SkillData airHeavyAttack;
-
+    private Dictionary<SkillData, float> skillCooldowns = new Dictionary<SkillData, float>();
+    [Header("Skill Specifics")]
+    [SerializeField] private Transform projectileSpawnPoint;
+    
     // Components
     private PlayerMovement movement;
 
     // State
     private int comboCounter = 0;
     private bool isAttacking = false;
+    private int originalAttackDamage; // Biến để lưu lại sát thương gốc
     
 
     protected override void Awake()
@@ -55,7 +60,40 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
             base.OnHitboxCollision(hurtbox); // Gọi logic tính sát thương của lớp cha
         }
     }
-    
+    private IEnumerator ApplyAttackBuffCoroutine(SkillData buffSkill)
+    {
+        Debug.Log("Buff tăng tấn công được kích hoạt!");
+        // Lưu lại sát thương gốc
+        originalAttackDamage = stats.baseAttackDamage;
+        // Tăng sát thương
+        stats.baseAttackDamage = Mathf.RoundToInt(originalAttackDamage * buffSkill.attackBuffMultiplier);
+
+        // TODO: Bật hiệu ứng hình ảnh cho buff ở đây
+
+        // Chờ hết thời gian buff
+        yield return new WaitForSeconds(buffSkill.buffDuration);
+
+        // Trả lại sát thương về như cũ
+        stats.baseAttackDamage = originalAttackDamage;
+        Debug.Log("Buff kết thúc, sát thương trở lại bình thường.");
+        // TODO: Tắt hiệu ứng hình ảnh của buff ở đây
+    }
+    public void AnimationEvent_SpawnProjectile()
+    {
+        if (currentSkill == null || currentSkill.projectilePrefab == null || projectileSpawnPoint == null) return;
+
+        // Tạo kiếm khí từ prefab
+        GameObject projGO = Instantiate(currentSkill.projectilePrefab, projectileSpawnPoint.position, projectileSpawnPoint.rotation);
+
+        // Truyền thông số từ SkillData vào cho kiếm khí
+        Projectile projectile = projGO.GetComponent<Projectile>();
+        if (projectile != null)
+        {
+            projectile.speed = currentSkill.projectileSpeed;
+            projectile.damage = Mathf.RoundToInt(stats.baseAttackDamage * currentSkill.damageMultiplier);
+            projectile.knockbackForce = currentSkill.knockbackForce;
+        }
+    }
     #region Input Handling
     // Gọi hàm này từ Input System khi bấm nút Đánh Thường
     public void OnLightAttack()
@@ -93,13 +131,39 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     #region Attack Logic
     protected override void ExecuteSkill(SkillData skill)
     {
-        if (IsDead || skill == null) return;
+        if (IsDead || skill == null || isAttacking) return;
+        if (skillCooldowns.ContainsKey(skill))
+        {
+            if (Time.time < skillCooldowns[skill])
+            {
+                Debug.Log($"Skill '{skill.skillName}' đang trong thời gian hồi chiêu!");
+                return; // Skill đang cooldown, không thực hiện
+            }
+        }
+
+        // Cập nhật thời gian hồi chiêu mới
+        skillCooldowns[skill] = Time.time + skill.cooldown;
         
         // Khóa input ngay khi bắt đầu tấn công
         isAttacking = true; 
         
         currentSkill = skill;
         anim.SetTrigger(skill.animationTrigger);
+        HandleSpecialSkillEffects(skill);
+    }
+    
+    private void HandleSpecialSkillEffects(SkillData skill)
+    {
+        // Skill hồi máu
+        if (skill.healAmount > 0)
+        {
+            healthSystem.Heal(skill.healAmount);
+        }
+        // Skill buff
+        if (skill.attackBuffMultiplier > 0 && skill.buffDuration > 0)
+        {
+            StartCoroutine(ApplyAttackBuffCoroutine(skill));
+        }
     }
     private void PerformGroundLightCombo()
     {

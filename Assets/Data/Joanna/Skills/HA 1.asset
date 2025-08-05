@@ -14,5 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skillName: HA
   animationTrigger: HA1
+  cooldown: 3
   damageMultiplier: 2
   hitboxIndex: 2
+  knockbackForce: 0
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 10
+  healAmount: 0
+  attackBuffMultiplier: 0
+  buffDuration: 0

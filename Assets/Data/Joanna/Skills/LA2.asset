@@ -14,5 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skillName: LA2
   animationTrigger: LA2
+  cooldown: 0
   damageMultiplier: 1.2
   hitboxIndex: 1
+  knockbackForce: 0
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 10
+  healAmount: 0
+  attackBuffMultiplier: 0
+  buffDuration: 0
