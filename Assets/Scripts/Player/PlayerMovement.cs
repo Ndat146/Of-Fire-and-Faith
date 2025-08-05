@@ -22,7 +22,7 @@ public class PlayerMovement : MonoBehaviour
     public Vector2 groundCheckOffset = new Vector2(0f, -0.5f);
     public float groundCheckRadius = 0.2f;
     public LayerMask groundLayer;
-    
+   
     private Rigidbody2D rb;
     private Animator anim;
     private PlayerCombat combat;
@@ -41,7 +41,9 @@ public class PlayerMovement : MonoBehaviour
     
     private UIMovementButton leftButton;
     private UIMovementButton rightButton;
-    
+    //audio
+    public AudioSource footstepSource;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -93,9 +95,30 @@ public class PlayerMovement : MonoBehaviour
                 moveInput = 0;
             }
         }
+        HandleFootstepSounds();
         UpdateAnimatorParameters();
     }
-
+    private void HandleFootstepSounds()
+    {
+        // Nếu người chơi đang di chuyển trên mặt đất
+        if (moveInput != 0 && isGrounded)
+        {
+            // và nếu âm thanh chưa được phát, thì hãy phát nó
+            if (footstepSource != null && !footstepSource.isPlaying)
+            {
+                footstepSource.Play();
+            }
+        }
+        // Ngược lại (nếu người chơi đứng yên hoặc đang nhảy)
+        else
+        {
+            // và nếu âm thanh đang phát, thì hãy tắt nó đi
+            if (footstepSource != null && footstepSource.isPlaying)
+            {
+                footstepSource.Stop();
+            }
+        }
+    }
     void FixedUpdate()
     {
         if (isDashing || combat.IsDead) // Không cần check canMove ở đây nữa
@@ -182,6 +205,7 @@ public class PlayerMovement : MonoBehaviour
         if (combat.IsDead) return;
         if (isGrounded && canMove)
         {
+            AudioManager.Instance.Play("PlayerJump");
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             anim.SetTrigger("Jump");
         }
@@ -200,6 +224,7 @@ public class PlayerMovement : MonoBehaviour
     // 👇 THAY ĐỔI: Cập nhật Coroutine của Dash
     private IEnumerator DashCoroutine()
     {
+        AudioManager.Instance.Play("PlayerRoll");
         isDashing = true;
         anim.SetTrigger("Dash");
         float originalGravity = rb.gravityScale;

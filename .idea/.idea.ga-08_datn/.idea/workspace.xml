@@ -4,32 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="Refactor combat system: Introduce CharacterStats and SkillData, update PlayerCombat and CombatController for improved attack handling">
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Player/ResetLayerWeightBehaviour.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Player/ResetLayerWeightBehaviour.cs.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Bringer-of-Death_Idle_1_0.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Bringer-of-Death_Idle_1_0.controller" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/CastBuff.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/CastBuff.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/HolySlash.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/HolySlash.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/Joanna.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/Joanna.controller" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/LightCut.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/LightCut.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Knight/Attack.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Knight/Attack.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Knight/Knight1.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Knight/Knight1.controller" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaD'ArcIIICasts.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaD'ArcIIICasts.aseprite.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/BoD/BoD A.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/BoD/BoD A.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Knight/K A.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Knight/K A.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/BoD.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/BoD.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Knight.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Knight.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Joanna.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Joanna.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Player.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Player.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/AttackBehaviour.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/AttackBehaviour.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/AttackStateBehaviour.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/AttackStateBehaviour.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerInputManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerInputManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/UIInputBridge.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/UIInputBridge.cs" afterDir="false" />
-    </list>
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="4 Skill đã hoạt động nhưng chưa hoạt động" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -60,6 +35,7 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Animation/Knight/Attack.anim" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Data/Joanna/Skills/AHA.asset" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/AttackHitbox.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/Hurtbox.cs" root0="FORCE_HIGHLIGHTING" />
@@ -184,7 +160,15 @@
       <option name="project" value="LOCAL" />
       <updated>1754310943482</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="4 Skill đã hoạt động nhưng chưa hoạt động">
+      <option name="closed" value="true" />
+      <created>1754430029840</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1754430029840</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -202,7 +186,8 @@
     <MESSAGE value="Update MainMenu.unity.meta: change GUID for asset tracking" />
     <MESSAGE value="Refactor gameplay mechanics and add attack data structure" />
     <MESSAGE value="Refactor combat system: Introduce CharacterStats and SkillData, update PlayerCombat and CombatController for improved attack handling" />
-    <option name="LAST_COMMIT_MESSAGE" value="Refactor combat system: Introduce CharacterStats and SkillData, update PlayerCombat and CombatController for improved attack handling" />
+    <MESSAGE value="4 Skill đã hoạt động nhưng chưa hoạt động" />
+    <option name="LAST_COMMIT_MESSAGE" value="4 Skill đã hoạt động nhưng chưa hoạt động" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
