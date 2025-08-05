@@ -168,11 +168,4 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
 
     }
     #endregion
-    public void PlaySound(string soundName)
-    {
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.Play(soundName);
-        }
-    }
 }

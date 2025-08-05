@@ -41,9 +41,7 @@ public class PlayerMovement : MonoBehaviour
     
     private UIMovementButton leftButton;
     private UIMovementButton rightButton;
-    [Header("Audio")]
-    public AudioSource footstepSource;
-
+    
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -95,7 +93,6 @@ public class PlayerMovement : MonoBehaviour
                 moveInput = 0;
             }
         }
-        HandleFootstepSounds();
         UpdateAnimatorParameters();
     }
 
@@ -146,27 +143,7 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         }
     }
-    private void HandleFootstepSounds()
-    {
-        // Nếu người chơi đang di chuyển trên mặt đất
-        if (moveInput != 0 && isGrounded)
-        {
-            // và nếu âm thanh chưa được phát, thì hãy phát nó
-            if (footstepSource != null && !footstepSource.isPlaying)
-            {
-                footstepSource.Play();
-            }
-        }
-        // Ngược lại (nếu người chơi đứng yên hoặc đang nhảy)
-        else
-        {
-            // và nếu âm thanh đang phát, thì hãy tắt nó đi
-            if (footstepSource != null && footstepSource.isPlaying)
-            {
-                footstepSource.Stop();
-            }
-        }
-    }
+    
     private void OnEnable()
     {
         // Khi Player được bật lên (hoặc được tạo ra), nó bắt đầu lắng nghe
@@ -205,7 +182,6 @@ public class PlayerMovement : MonoBehaviour
         if (combat.IsDead) return;
         if (isGrounded && canMove)
         {
-            AudioManager.Instance.Play("PlayerJump");
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             anim.SetTrigger("Jump");
         }
@@ -224,7 +200,6 @@ public class PlayerMovement : MonoBehaviour
     // 👇 THAY ĐỔI: Cập nhật Coroutine của Dash
     private IEnumerator DashCoroutine()
     {
-        AudioManager.Instance.Play("PlayerRoll");
         isDashing = true;
         anim.SetTrigger("Dash");
         float originalGravity = rb.gravityScale;
