@@ -110,6 +110,13 @@ AnimationClip:
     floatParameter: 0
     intParameter: 2
     messageOptions: 0
+  - time: 0.27
+    functionName: PlaySound
+    data: PlayerLightAttack
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
   - time: 0.37
     functionName: AnimationEvent_DisableAllHitboxes
     data: 
