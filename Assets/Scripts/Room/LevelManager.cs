@@ -30,6 +30,16 @@ public class LevelManager : MonoBehaviour
             return;
         }
 
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.Stop("Background Main Menu");
+            AudioManager.Instance.Play("Background Gameplay");
+        }
+
+        // Đăng ký lắng nghe sự kiện hoàn thành phòng.
+        RoomManager.OnRoomCompleted += GoToNextRoom;
+
+        // Bắt đầu màn chơi với phòng đầu tiên.
         GoToNextRoom();
     }
 
