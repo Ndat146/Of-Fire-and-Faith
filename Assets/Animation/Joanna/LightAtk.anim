@@ -113,6 +113,13 @@ AnimationClip:
     floatParameter: 0
     intParameter: 1
     messageOptions: 0
+  - time: 0.32
+    functionName: PlaySound
+    data: PlayerLightAttack
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
   - time: 0.48
     functionName: AnimationEvent_OpenComboWindow
     data: 
