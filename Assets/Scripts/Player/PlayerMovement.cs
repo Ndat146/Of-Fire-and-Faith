@@ -205,9 +205,10 @@ public class PlayerMovement : MonoBehaviour
         if (combat.IsDead) return;
         if (isGrounded && canMove)
         {
-            AudioManager.Instance.Play("PlayerJump");
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             anim.SetTrigger("Jump");
+            // AudioManager.Instance.Play("PlayerJump");
+
         }
     }
 
@@ -224,9 +225,9 @@ public class PlayerMovement : MonoBehaviour
     // 👇 THAY ĐỔI: Cập nhật Coroutine của Dash
     private IEnumerator DashCoroutine()
     {
-        AudioManager.Instance.Play("PlayerRoll");
         isDashing = true;
         anim.SetTrigger("Dash");
+        // AudioManager.Instance.Play("PlayerRoll");
         float originalGravity = rb.gravityScale;
         rb.gravityScale = 0f;
         

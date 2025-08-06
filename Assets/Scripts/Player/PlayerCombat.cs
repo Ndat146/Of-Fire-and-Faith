@@ -15,17 +15,13 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     [SerializeField] private SkillData airHeavyAttack;
     [Header("Special Skills")]
     [Tooltip("Gán asset SkillData cho LightCut khí vào đây")]
-    public SkillData projectileSkill;
-    
+    [SerializeField] private SkillData projectileSkill;
     [Tooltip("Gán asset SkillData cho HolySlash khí vào đây")]
-    public SkillData holySlashSkill; // ✨ Thêm biến cho Holy Slash nếu cần
-
+    [SerializeField] private SkillData holySlashSkill; // ✨ Thêm biến cho Holy Slash nếu cần
     [Tooltip("Gán asset SkillData cho chiêu hồi máu vào đây")]
-    public SkillData healSkill;
-
+    [SerializeField] private SkillData healSkill;
     [Tooltip("Gán asset SkillData cho chiêu buff vào đây")]
-    public SkillData buffSkill;
-
+    [SerializeField] private SkillData buffSkill;
     private Dictionary<SkillData, float> skillCooldowns = new Dictionary<SkillData, float>();
     [Header("Skill Specifics")]
     [SerializeField] private Transform projectileSpawnPoint;
@@ -35,7 +31,6 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
 
     // State
     private int comboCounter = 0;
-    private bool isAttacking = false;
     private int originalAttackDamage; // Biến để lưu lại sát thương gốc
     
 
@@ -234,6 +229,10 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     
     // ✨ EVENT MỚI: Được gọi giữa animation để cho phép combo tiếp theo
     // Tên cũ là AnimationEvent_AttackFinished
+    public void AnimationEvent_ActionFinished()
+    {
+        isAttacking = false;
+    }
     public void AnimationEvent_OpenComboWindow()
     {
         // Mở khóa, cho phép nhận input cho đòn tiếp theo

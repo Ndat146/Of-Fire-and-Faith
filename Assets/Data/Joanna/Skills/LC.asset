@@ -19,7 +19,7 @@ MonoBehaviour:
   hitboxIndex: 0
   knockbackForce: 10
   projectilePrefab: {fileID: 8009391436013720636, guid: 4bcf0a675705dbc45b6700a8d23e0e13, type: 3}
-  projectileSpeed: 10
+  projectileSpeed: 5
   healAmount: 0
   attackBuffMultiplier: 0
   buffDuration: 0

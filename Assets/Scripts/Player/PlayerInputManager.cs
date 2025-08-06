@@ -24,5 +24,4 @@ public static class PlayerInputManager
     public static void TriggerSkill2() => OnSkill2Pressed?.Invoke();
     public static void TriggerSkill3() => OnSkill3Pressed?.Invoke();
     public static void TriggerSkill4() => OnSkill4Pressed?.Invoke();
-    
 }
