@@ -27,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8009391436013720636}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -41,7 +41,7 @@ PolygonCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8009391436013720636}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -80,13 +80,13 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.6832058, y: 0.7010773}
-      - {x: 0.5489475, y: 0.7222861}
-      - {x: 0.5945282, y: 0.65463555}
-      - {x: 0.54982847, y: 0.57882583}
-      - {x: 0.68338966, y: 0.60209066}
-      - {x: 0.7637081, y: 0.63995576}
-      - {x: 0.7643421, y: 0.6594044}
+    - - {x: 0.058636427, y: 0.049112312}
+      - {x: -0.07066416, y: 0.07007134}
+      - {x: -0.018360525, y: 0.0028760135}
+      - {x: -0.0687934, y: -0.06887208}
+      - {x: 0.06196619, y: -0.051257484}
+      - {x: 0.14045435, y: -0.011850927}
+      - {x: 0.14114578, y: 0.01056809}
   m_UseDelaunayMesh: 0
 --- !u!114 &8469121861645118501
 MonoBehaviour:
