@@ -1,6 +1,7 @@
 ﻿// File: PlayerCombat.cs
 
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatController
@@ -12,13 +13,25 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     [SerializeField] private SkillData airLightAttack;
     [SerializeField] private SkillData groundHeavyAttack;
     [SerializeField] private SkillData airHeavyAttack;
-
+    [Header("Special Skills")]
+    [Tooltip("Gán asset SkillData cho LightCut khí vào đây")]
+    [SerializeField] private SkillData projectileSkill;
+    [Tooltip("Gán asset SkillData cho HolySlash khí vào đây")]
+    [SerializeField] private SkillData holySlashSkill; // ✨ Thêm biến cho Holy Slash nếu cần
+    [Tooltip("Gán asset SkillData cho chiêu hồi máu vào đây")]
+    [SerializeField] private SkillData healSkill;
+    [Tooltip("Gán asset SkillData cho chiêu buff vào đây")]
+    [SerializeField] private SkillData buffSkill;
+    private Dictionary<SkillData, float> skillCooldowns = new Dictionary<SkillData, float>();
+    [Header("Skill Specifics")]
+    [SerializeField] private Transform projectileSpawnPoint;
+    
     // Components
     private PlayerMovement movement;
 
     // State
     private int comboCounter = 0;
-    private bool isAttacking = false;
+    private int originalAttackDamage; // Biến để lưu lại sát thương gốc
     
 
     protected override void Awake()
@@ -39,12 +52,20 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     {
         PlayerInputManager.OnLightAttackPressed += OnLightAttack; // Sửa tên hàm nếu cần
         PlayerInputManager.OnHeavyAttackPressed += OnHeavyAttack;
+        PlayerInputManager.OnSkill1Pressed += UseProjectileSkill;
+        PlayerInputManager.OnSkill2Pressed += UseHealSkill;
+        PlayerInputManager.OnSkill3Pressed += UseBuffSkill;
+        PlayerInputManager.OnSkill4Pressed += UseHolySlashSkill; // ✨ Thêm sự kiện cho Holy Slash
     }
 
     private void OnDisable()
     {
         PlayerInputManager.OnLightAttackPressed -= OnLightAttack;
         PlayerInputManager.OnHeavyAttackPressed -= OnHeavyAttack;
+        PlayerInputManager.OnSkill1Pressed -= UseProjectileSkill;
+        PlayerInputManager.OnSkill2Pressed -= UseHealSkill;
+        PlayerInputManager.OnSkill3Pressed -= UseBuffSkill;
+        PlayerInputManager.OnSkill4Pressed -= UseHolySlashSkill; // ✨ Thêm sự kiện cho Holy Slash
     }
     
     // ♻️ Sửa đổi OnHitboxCollision để chỉ gây sát thương lên "Enemy"
@@ -55,7 +76,62 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
             base.OnHitboxCollision(hurtbox); // Gọi logic tính sát thương của lớp cha
         }
     }
+    private IEnumerator ApplyAttackBuffCoroutine(SkillData buffSkill)
+    {
+        Debug.Log("Buff tăng tấn công được kích hoạt!");
+        // Lưu lại sát thương gốc
+        originalAttackDamage = stats.baseAttackDamage;
+        // Tăng sát thương
+        stats.baseAttackDamage = Mathf.RoundToInt(originalAttackDamage * buffSkill.attackBuffMultiplier);
+
+        // TODO: Bật hiệu ứng hình ảnh cho buff ở đây
+
+        // Chờ hết thời gian buff
+        yield return new WaitForSeconds(buffSkill.buffDuration);
+
+        // Trả lại sát thương về như cũ
+        stats.baseAttackDamage = originalAttackDamage;
+        Debug.Log("Buff kết thúc, sát thương trở lại bình thường.");
+        // TODO: Tắt hiệu ứng hình ảnh của buff ở đây
+    }
+    public void UseProjectileSkill()
+    {
+        // ExecuteSkill sẽ tự động kiểm tra cooldown và các điều kiện khác
+        ExecuteSkill(projectileSkill);
+    }
     
+    public void UseHolySlashSkill()
+    {
+        // ExecuteSkill sẽ tự động kiểm tra cooldown và các điều kiện khác
+        ExecuteSkill(holySlashSkill);
+    }
+    
+    public void UseHealSkill()
+    {
+        ExecuteSkill(healSkill);
+    }
+
+    public void UseBuffSkill()
+    {
+        ExecuteSkill(buffSkill);
+    }
+    
+    public void AnimationEvent_SpawnProjectile()
+    {
+        if (currentSkill == null || currentSkill.projectilePrefab == null || projectileSpawnPoint == null) return;
+
+        // Tạo kiếm khí từ prefab
+        GameObject projGO = Instantiate(currentSkill.projectilePrefab, projectileSpawnPoint.position, projectileSpawnPoint.rotation);
+
+        // Truyền thông số từ SkillData vào cho kiếm khí
+        Projectile projectile = projGO.GetComponent<Projectile>();
+        if (projectile != null)
+        {
+            projectile.speed = currentSkill.projectileSpeed;
+            projectile.damage = Mathf.RoundToInt(stats.baseAttackDamage * currentSkill.damageMultiplier);
+            projectile.knockbackForce = currentSkill.knockbackForce;
+        }
+    }
     #region Input Handling
     // Gọi hàm này từ Input System khi bấm nút Đánh Thường
     public void OnLightAttack()
@@ -93,13 +169,39 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     #region Attack Logic
     protected override void ExecuteSkill(SkillData skill)
     {
-        if (IsDead || skill == null) return;
+        if (IsDead || skill == null || isAttacking) return;
+        if (skillCooldowns.ContainsKey(skill))
+        {
+            if (Time.time < skillCooldowns[skill])
+            {
+                Debug.Log($"Skill '{skill.skillName}' đang trong thời gian hồi chiêu!");
+                return; // Skill đang cooldown, không thực hiện
+            }
+        }
+
+        // Cập nhật thời gian hồi chiêu mới
+        skillCooldowns[skill] = Time.time + skill.cooldown;
         
         // Khóa input ngay khi bắt đầu tấn công
         isAttacking = true; 
-        
+        anim.SetLayerWeight(1, 1f);
         currentSkill = skill;
         anim.SetTrigger(skill.animationTrigger);
+        HandleSpecialSkillEffects(skill);
+    }
+    
+    private void HandleSpecialSkillEffects(SkillData skill)
+    {
+        // Skill hồi máu
+        if (skill.healAmount > 0)
+        {
+            healthSystem.Heal(skill.healAmount);
+        }
+        // Skill buff
+        if (skill.attackBuffMultiplier > 0 && skill.buffDuration > 0)
+        {
+            StartCoroutine(ApplyAttackBuffCoroutine(skill));
+        }
     }
     private void PerformGroundLightCombo()
     {
@@ -127,6 +229,10 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     
     // ✨ EVENT MỚI: Được gọi giữa animation để cho phép combo tiếp theo
     // Tên cũ là AnimationEvent_AttackFinished
+    public void AnimationEvent_ActionFinished()
+    {
+        isAttacking = false;
+    }
     public void AnimationEvent_OpenComboWindow()
     {
         // Mở khóa, cho phép nhận input cho đòn tiếp theo

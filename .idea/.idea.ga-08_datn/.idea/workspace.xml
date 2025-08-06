@@ -4,8 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="Sorting Files">
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="4 Skill đã hoạt động nhưng chưa hoạt động">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerInputManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerInputManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerMovement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerMovement.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -15,7 +19,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="Dev" />
+        <entry key="$PROJECT_DIR$" value="Manh_REDO_UI" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -37,12 +41,19 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$PROJECT_DIR$/Assets/Scripts/CombatController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Animation/Knight/Attack.anim" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Data/Joanna/Skills/AHA.asset" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Prefabs/Player/Joanna.prefab" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Prefabs/Player/Joanna.prefab" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Prefabs/Player/Joanna.prefab" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/AttackHitbox.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/Hurtbox.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/IAttackResponder.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemy/AttackBehaviour.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/Scripts/HealthUI/HealthSystem.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemy/ChaseBehaviour.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Player/AttackStateBehaviour.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Player/SkillData.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Projectile.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="false" />
   <component name="ProjectColorInfo">{
@@ -56,20 +67,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "cuonglt-playerskill",
-    "node.js.detected.package.eslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;cuonglt-playerskill&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.1.3f1\Editor\Unity.exe" />
@@ -133,7 +144,7 @@
       <workItem from="1754029236677" duration="8179000" />
       <workItem from="1754049883265" duration="10034000" />
       <workItem from="1754126563096" duration="3698000" />
-      <workItem from="1754392516679" duration="1098000" />
+      <workItem from="1754463458174" duration="3458000" />
     </task>
     <task id="LOCAL-00001" summary="Update MainMenu.unity.meta: change GUID for asset tracking">
       <option name="closed" value="true" />
@@ -159,31 +170,23 @@
       <option name="project" value="LOCAL" />
       <updated>1754310943482</updated>
     </task>
-    <task id="LOCAL-00004" summary="Merge remote-tracking branch 'origin/Manh_dieuchinhUI' into Manh_dieuchinhUI&#10;&#10;# Conflicts:&#10;#&#9;.idea/.idea.ga-08_datn/.idea/workspace.xml&#10;#&#9;Assets/Animation/Joanna/LightAtk.anim&#10;#&#9;Assets/Animation/Joanna/UpLightAtk.anim&#10;#&#9;Assets/Animation/Rider.meta&#10;#&#9;Assets/Audio.meta&#10;#&#9;Assets/Scenes/Player.unity&#10;#&#9;Assets/Script.meta&#10;#&#9;Assets/Scripts/Player/PlayerCombat.cs&#10;#&#9;Assets/Scripts/Player/PlayerMovement.cs&#10;#&#9;Assets/Scripts/Room/LevelManager.cs">
+    <task id="LOCAL-00004" summary="4 Skill đã hoạt động nhưng chưa hoạt động">
       <option name="closed" value="true" />
-      <created>1754334374082</created>
+      <created>1754430029840</created>
       <option name="number" value="00004" />
       <option name="presentableId" value="LOCAL-00004" />
       <option name="project" value="LOCAL" />
-      <updated>1754334374082</updated>
+      <updated>1754430029840</updated>
     </task>
-    <task id="LOCAL-00005" summary="Refactor combat system: Introduce CharacterStats and SkillData, update PlayerCombat and CombatController for improved attack handling">
+    <task id="LOCAL-00005" summary="4 Skill đã hoạt động nhưng chưa hoạt động">
       <option name="closed" value="true" />
-      <created>1754336115652</created>
+      <created>1754430393393</created>
       <option name="number" value="00005" />
       <option name="presentableId" value="LOCAL-00005" />
       <option name="project" value="LOCAL" />
-      <updated>1754336115652</updated>
+      <updated>1754430393393</updated>
     </task>
-    <task id="LOCAL-00006" summary="Sorting Files">
-      <option name="closed" value="true" />
-      <created>1754402488010</created>
-      <option name="number" value="00006" />
-      <option name="presentableId" value="LOCAL-00006" />
-      <option name="project" value="LOCAL" />
-      <updated>1754402488010</updated>
-    </task>
-    <option name="localTasksCounter" value="7" />
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -197,23 +200,12 @@
     <option name="unityProjectFolder" value="true" />
   </component>
   <component name="UnityUnitTestConfiguration" currentTestLauncher="Both" />
-  <component name="Vcs.Log.Tabs.Properties">
-    <option name="TAB_STATES">
-      <map>
-        <entry key="MAIN">
-          <value>
-            <State />
-          </value>
-        </entry>
-      </map>
-    </option>
-  </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Update MainMenu.unity.meta: change GUID for asset tracking" />
     <MESSAGE value="Refactor gameplay mechanics and add attack data structure" />
     <MESSAGE value="Refactor combat system: Introduce CharacterStats and SkillData, update PlayerCombat and CombatController for improved attack handling" />
-    <MESSAGE value="Sorting Files" />
-    <option name="LAST_COMMIT_MESSAGE" value="Sorting Files" />
+    <MESSAGE value="4 Skill đã hoạt động nhưng chưa hoạt động" />
+    <option name="LAST_COMMIT_MESSAGE" value="4 Skill đã hoạt động nhưng chưa hoạt động" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

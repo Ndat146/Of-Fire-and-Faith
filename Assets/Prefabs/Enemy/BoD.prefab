@@ -249,7 +249,8 @@ MonoBehaviour:
     m_Bits: 0
   skills:
   - {fileID: 11400000, guid: 0b64d5e6866c2ba4c8c091ab3a114778, type: 2}
-  attackCooldown: 10
+  attackCooldown: 1
+  currentState: 0
   monsterData: {fileID: 11400000, guid: b0ca86a4e9af44540a1d681849fc3f6f, type: 2}
 --- !u!114 &8768927493447125017
 MonoBehaviour:

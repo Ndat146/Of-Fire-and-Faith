@@ -4,7 +4,12 @@ using System.Collections;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
-
+public enum AIState
+{
+    Idle,
+    Chase,
+    Attack
+}
 public class EnemyBase : CombatController // ✨ Kế thừa từ CombatController
 {
     [Header("AI Settings")]
@@ -21,6 +26,8 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
     private Transform player;
     private HealthSystem playerHealthSystem;
     private Rigidbody2D rb;
+    public AIState currentState; // Biến để theo dõi trạng thái hiện tại
+
 
     // State
     private bool canAttack = true;
@@ -92,29 +99,92 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
     // UPDATE GIỜ LÀ BỘ NÃO CỦA AI
     protected virtual void Update()
     {
-        if (playerHealthSystem != null && playerHealthSystem.isDead)
+        if (IsDead || player == null || (playerHealthSystem != null && playerHealthSystem.isDead))
         {
-            // Đặt các bool trong animator về false để nó quay về Idle
-            anim.SetBool("isPlayerInVision", false);
-            anim.SetBool("isPlayerInAttackRange", false);
-            rb.linearVelocity = Vector2.zero; // Dừng di chuyển
-            return; // Dừng hàm Update tại đây
+            // Nếu chết hoặc không có người chơi, luôn ở trạng thái Idle
+            currentState = AIState.Idle;
+            SwitchState(currentState);
+            return;
         }
-        if (IsDead || player == null) return;
 
-        // 1. Kiểm tra tầm nhìn và khoảng cách
-        isPlayerInVision = CheckPlayerInVision();
+        // Tính toán các điều kiện
+        bool isPlayerInVision = CheckPlayerInVision();
         float distanceToPlayer = Vector2.Distance(transform.position, player.position);
-        bool inAttackRange = distanceToPlayer <= this.attackRange;
+        bool isPlayerInAttackRange = distanceToPlayer <= this.attackRange;
 
-        // 2. "Bơm" kết quả vào Animator
-        anim.SetBool("isPlayerInVision", isPlayerInVision);
-        anim.SetBool("isPlayerInAttackRange", inAttackRange);
+        // ✨ LOGIC QUYẾT ĐỊNH TRẠNG THÁI
+        switch (currentState)
+        {
+            case AIState.Idle:
+                // Nếu đang Idle mà thấy người chơi, bắt đầu đuổi theo
+                if (isPlayerInVision)
+                {
+                    currentState = AIState.Chase;
+                }
+                break;
+
+            case AIState.Chase:
+                // Nếu đang đuổi mà vào tầm đánh, chuyển sang trạng thái Tấn công
+                if (isPlayerInAttackRange)
+                {
+                    currentState = AIState.Attack;
+                }
+                // Nếu đang đuổi mà mất dấu người chơi, quay về Idle
+                else if (!isPlayerInVision)
+                {
+                    currentState = AIState.Idle;
+                }
+                break;
+
+            case AIState.Attack:
+                // Nếu đang trong trạng thái Tấn công mà người chơi chạy ra khỏi tầm,
+                // ngay lập tức đuổi theo
+                if (!isPlayerInAttackRange)
+                {
+                    currentState = AIState.Chase;
+                }
+                break;
+        }
+
+        // Sau khi đã quyết định, thực hiện hành động tương ứng
+        SwitchState(currentState);
+    }
+    private void SwitchState(AIState newState)
+    {
+        switch (newState)
+        {
+            case AIState.Idle:
+                // Ở trạng thái Idle, không làm gì cả, chỉ đứng yên
+                rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+                anim.SetInteger("State", 0); // Báo cho Animator biết để chạy animation Idle
+                break;
+
+            case AIState.Chase:
+                // Ở trạng thái Chase, di chuyển về phía người chơi
+                MoveTowardsPlayer();
+                anim.SetInteger("State", 1); // Báo cho Animator biết để chạy animation Chase
+                break;
+
+            case AIState.Attack:
+                // Ở trạng thái Attack, cố gắng tấn công
+                // Hàm AttemptToAttack đã có logic kiểm tra cooldown bên trong
+                AttemptToAttack();
+                // Nếu không thể tấn công (do cooldown), hàm AttemptToAttack sẽ tự động
+                // giữ cho quái đứng yên, khớp với yêu cầu "chờ cooldown thì đứng idle"
+                // Chúng ta vẫn báo cho Animator là đang ở trạng thái Idle để nó không chạy lung tung
+                if (!canAttack)
+                {
+                    anim.SetInteger("State", 0);
+                }
+                break;
+        }
     }
     
     public void AttemptToAttack()
     {
-        // Chỉ tấn công nếu không trong cooldown
+        // ✨ CHÌA KHÓA NẰM Ở ĐÂY
+        // Nếu có thể tấn công, nó sẽ thực hiện tấn công.
+        // Nếu không (đang cooldown), nó sẽ chỉ đứng yên và quay mặt về phía người chơi.
         if (canAttack)
         {
             // Đứng yên để tấn công
@@ -126,6 +196,11 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
             }
 
             PerformRandomAttack();
+        }
+        else
+        {
+            // Khi đang cooldown, chỉ đứng yên
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         }
     }
 
@@ -196,7 +271,10 @@ public void MoveTowardsPlayer()
     rb.linearVelocity = new Vector2(direction.x * stats.moveSpeed, rb.linearVelocity.y);
     FaceDirection(direction.x); // Dùng hàm mới
 }
-    
+public bool CanCurrentlyAttack()
+{
+    return canAttack;
+}
 private void PerformRandomAttack()
 {
     if (skills == null || skills.Length == 0) return;

@@ -15,7 +15,6 @@ public class AttackBehaviour : StateMachineBehaviour
 
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        // Liên tục ra lệnh cho EnemyBase cố gắng tấn công
         enemyBase?.AttemptToAttack();
     }
 }

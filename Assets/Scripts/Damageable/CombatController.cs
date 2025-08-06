@@ -16,6 +16,10 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     // Components
     protected Animator anim;
     protected HealthSystem healthSystem;
+    protected bool isHurt = false;
+    protected bool isAttacking = false;
+
+
 
     // State
     public bool IsDead { get; protected set; } = false;
@@ -71,7 +75,16 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
         
         // Gây sát thương
         hurtbox.healthSystem.TakeDamage(finalDamage);
-
+        if (currentSkill.knockbackForce > 0)
+        {
+            Rigidbody2D targetRb = hurtbox.GetComponentInParent<Rigidbody2D>();
+            if (targetRb != null)
+            {
+                // Tính toán hướng đẩy lùi là từ người tấn công đến mục tiêu
+                Vector2 knockbackDirection = (targetRb.transform.position - transform.position).normalized;
+                targetRb.AddForce(knockbackDirection * currentSkill.knockbackForce, ForceMode2D.Impulse);
+            }
+        }
         // Tắt hitbox ngay sau khi đánh trúng để tránh gây sát thương nhiều lần trong một đòn
         DisableAllHitboxes();
     }
@@ -79,13 +92,25 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     // ✨ Logic thực hiện kỹ năng chung
     protected virtual void ExecuteSkill(SkillData skill)
     {
-        if (IsDead || skill == null) return;
+        if (IsDead || skill == null || isAttacking || isHurt) return;
         currentSkill = skill;
         anim.SetTrigger(skill.animationTrigger);
     }
     
     #region Animation Events (Chung cho cả Player và Enemy)
     // Animation Event này sẽ được gọi từ animation clip
+    public void EnterHurtState()
+    {
+        if (isHurt || IsDead) return;
+        isHurt = true;
+        anim.SetTrigger("Hurt"); // Kích hoạt animation Hurt
+    }
+
+    // ✨ HÀM NÀY SẼ ĐƯỢC GỌI BẰNG ANIMATION EVENT
+    public void AnimationEvent_ExitHurtState()
+    {
+        isHurt = false;
+    }
     public void AnimationEvent_EnableHitbox()
     {
         if (IsDead || currentSkill == null) return;

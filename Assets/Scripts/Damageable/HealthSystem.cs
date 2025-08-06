@@ -8,6 +8,7 @@ public class HealthSystem : MonoBehaviour, IDamageable
     public bool isDead { get; private set; } = false;
     public event Action<int, int> OnHealthChanged;
     public event Action OnDeath;
+    private CombatController combatController;
 
     public int GetMaxHealth()
     {
@@ -43,6 +44,11 @@ public class HealthSystem : MonoBehaviour, IDamageable
         Debug.Log($"[HealthSystem] Máu sau khi nhận sát thương: {currentHealth}. Chuẩn bị phát sự kiện OnHealthChanged.");
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
+        if (currentHealth > 0 && combatController != null)
+        {
+            combatController.EnterHurtState();
+        }
+        
         if (currentHealth <= 0)
         {
             Die();

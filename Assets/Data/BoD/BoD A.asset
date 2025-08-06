@@ -13,6 +13,13 @@ MonoBehaviour:
   m_Name: BoD A
   m_EditorClassIdentifier: 
   skillName: BoD A
-  animationTrigger: 
+  animationTrigger: Attack
+  cooldown: 1
   damageMultiplier: 1
   hitboxIndex: 0
+  knockbackForce: 0
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 10
+  healAmount: 0
+  attackBuffMultiplier: 0
+  buffDuration: 0
