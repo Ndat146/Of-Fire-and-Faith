@@ -80,8 +80,15 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
             Rigidbody2D targetRb = hurtbox.GetComponentInParent<Rigidbody2D>();
             if (targetRb != null)
             {
-                // Tính toán hướng đẩy lùi là từ người tấn công đến mục tiêu
-                Vector2 knockbackDirection = (targetRb.transform.position - transform.position).normalized;
+                // 1. Xác định hướng đẩy ngang (trái hay phải)
+                Vector2 horizontalDirection = (targetRb.transform.position.x > transform.position.x) ? Vector2.right : Vector2.left;
+
+                // 2. Tạo vector lực đẩy cuối cùng bằng cách xoay vector ngang theo góc đã định
+                // Quaternion.Euler(0, 0, angle) tạo ra một phép xoay quanh trục Z
+                Vector2 knockbackDirection = Quaternion.Euler(0, 0, currentSkill.knockbackAngle) * horizontalDirection;
+
+                // 3. Áp dụng lực
+                // Sử dụng ForceMode2D.Impulse để tạo một cú đẩy tức thời
                 targetRb.AddForce(knockbackDirection * currentSkill.knockbackForce, ForceMode2D.Impulse);
             }
         }

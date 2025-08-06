@@ -122,14 +122,40 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
 
         // Tạo kiếm khí từ prefab
         GameObject projGO = Instantiate(currentSkill.projectilePrefab, projectileSpawnPoint.position, projectileSpawnPoint.rotation);
+    
+        // Lật hình ảnh của kiếm khí (giữ lại để hình ảnh đúng hướng)
+        projGO.transform.localScale = new Vector3(
+            this.transform.localScale.x,
+            projGO.transform.localScale.y,
+            projGO.transform.localScale.z
+        );
 
-        // Truyền thông số từ SkillData vào cho kiếm khí
+        // ✨ LOGIC MỚI BẮT ĐẦU TỪ ĐÂY
+    
+        // 1. Xác định hướng bắn dựa trên hướng của Player
+        Vector2 moveDirection = transform.localScale.x > 0 ? Vector2.right : Vector2.left;
+
+        // 2. Lấy Rigidbody2D của kiếm khí
+        Rigidbody2D projRb = projGO.GetComponent<Rigidbody2D>();
+
+        // 3. Truyền vận tốc ban đầu cho kiếm khí
+        if (projRb != null)
+        {
+            projRb.linearVelocity = moveDirection * currentSkill.projectileSpeed;
+        }
+
+        // 4. Truyền các thông số khác vào script Projectile
         Projectile projectile = projGO.GetComponent<Projectile>();
         if (projectile != null)
         {
-            projectile.speed = currentSkill.projectileSpeed;
+            // Không cần truyền speed nữa vì chúng ta đã dùng velocity
+            // projectile.speed = currentSkill.projectileSpeed; 
+        
             projectile.damage = Mathf.RoundToInt(stats.baseAttackDamage * currentSkill.damageMultiplier);
             projectile.knockbackForce = currentSkill.knockbackForce;
+            projectile.lifetime = currentSkill.projectileLifetime;
+            projectile.knockbackAngle = currentSkill.knockbackAngle;
+            projectile.behaviour = currentSkill.behaviour;
         }
     }
     #region Input Handling
