@@ -6,18 +6,24 @@
   <component name="ChangeListManager">
     <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="4 Skill đã hoạt động nhưng chưa hoạt động">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/HeavyAirAttack_Land.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/HeavyAirAttack_Land.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/HeavyAirAttack_Loop.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/HeavyAirAttack_Loop.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/HeavyAirAttack_StartUp.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/HeavyAirAttack_StartUp.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Bringer-of-Death_Idle_1_0.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Bringer-of-Death_Idle_1_0.controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/CastBuff.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/CastBuff.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/FrontHeavyAtk.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/FrontHeavyAtk.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/GreatHeal.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/GreatHeal.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/HolySlash.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/HolySlash.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/Hurt.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/Hurt.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/Joanna.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/Joanna.controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/LightAtk.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/LightAtk.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/LightCut.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/LightCut.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/SRoll.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/SRoll.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/UpLightAtk.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/UpLightAtk.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Knight/Knight1.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Knight/Knight1.controller" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/Skills/LC.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Joanna/Skills/LC.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Data/Knight/Knight 1.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Knight/Knight 1.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Player/Joanna.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Player/Joanna.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Player/LightCut.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Player/LightCut.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Player.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Player.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Damageable/CombatController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/CombatController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/SkillData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/SkillData.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Projectile.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Projectile.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Damageable/HealthSystem.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/HealthSystem.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerMovement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerMovement.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,7 +33,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="Dev" />
+        <entry key="$PROJECT_DIR$" value="cuonglt" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -80,7 +86,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "cuonglt",
+    "git-widget-placeholder": "Dev",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",

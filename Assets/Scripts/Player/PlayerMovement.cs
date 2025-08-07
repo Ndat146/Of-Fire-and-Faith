@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -38,6 +39,8 @@ public class PlayerMovement : MonoBehaviour
     // ✨ MỚI: Biến để lưu chỉ số layer của Player và Enemy
     private int playerLayer;
     private int enemyLayerIndex;
+    private List<Collider2D> hurtboxColliders = new List<Collider2D>();
+
     
     private UIMovementButton leftButton;
     private UIMovementButton rightButton;
@@ -54,6 +57,10 @@ public class PlayerMovement : MonoBehaviour
         playerLayer = gameObject.layer;
         // Chuyển đổi LayerMask thành một chỉ số layer đơn lẻ
         enemyLayerIndex = (int)Mathf.Log(enemyLayer.value, 2);
+        foreach (var hurtbox in GetComponentsInChildren<Hurtbox>())
+        {
+            hurtboxColliders.Add(hurtbox.GetComponent<Collider2D>());
+        }
     }
     
     private void Start()
@@ -73,12 +80,19 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        if (isDashing || !canMove || combat.IsDead)
+        if (isDashing || !canMove || combat.IsDead || combat.isHurt)
         {
-            moveInput = 0; // Đảm bảo dừng di chuyển khi không thể
+            moveInput = 0; // Đảm bảo dừng di chuyển
         }
         else
         {
+            float keyboardInput = Input.GetAxisRaw("Horizontal");
+
+            if (keyboardInput != 0)
+            {
+                // Nếu có nhấn phím, dùng giá trị từ bàn phím
+                moveInput = keyboardInput;
+            }
             // ✨ LOGIC "POLLING" MỚI CHO VIỆC DI CHUYỂN
             if (rightButton != null && rightButton.IsPressed)
             {
@@ -227,27 +241,55 @@ public class PlayerMovement : MonoBehaviour
     {
         isDashing = true;
         anim.SetTrigger("Dash");
-        // AudioManager.Instance.Play("PlayerRoll");
         float originalGravity = rb.gravityScale;
         rb.gravityScale = 0f;
-        
-        // Vô hiệu hóa va chạm với layer của Enemy
-        Physics2D.IgnoreLayerCollision(playerLayer, enemyLayerIndex, true);
 
-        rb.linearVelocity = new Vector2(transform.localScale.x * dashSpeed, 0f);
-        
-        yield return new WaitForSeconds(dashDuration);
-        
-        rb.gravityScale = originalGravity;
-        isDashing = false;
+        // ✨ LOGIC MỚI: TẠO I-FRAMES
+        // Vô hiệu hóa tất cả các hurtbox để trở nên bất tử
+        foreach (var collider in hurtboxColliders)
+        {
+            if (collider != null) collider.enabled = false;
+        }
+    
+        try
+        {
+            // Di chuyển nhân vật
+            rb.linearVelocity = new Vector2(transform.localScale.x * dashSpeed, 0f);
+            yield return new WaitForSeconds(dashDuration);
+        }
+        finally // ✨ Khối finally đảm bảo code bên trong LUÔN được thực thi, kể cả khi coroutine bị dừng đột ngột
+        {
+            // Khôi phục trạng thái
+            rb.gravityScale = originalGravity;
+            isDashing = false;
 
-        // Kích hoạt lại va chạm với layer của Enemy
-        Physics2D.IgnoreLayerCollision(playerLayer, enemyLayerIndex, false);
+            // Kích hoạt lại tất cả các hurtbox, kết thúc trạng thái bất tử
+            foreach (var collider in hurtboxColliders)
+            {
+                if (collider != null) collider.enabled = true;
+            }
+        }
     }
 
-    public void LockMovement(bool lockState)
+    private void LockMovement(bool lockState)
     {
         canMove = !lockState;
+    }
+
+// ✨ TẠO 2 HÀM PUBLIC TRUNG GIAN NÀY ✨
+
+// Hàm này sẽ được gọi từ Animation Event để KHÓA di chuyển
+    public void DisablePlayerMovement()
+    {
+        // Nó sẽ gọi hàm gốc với giá trị true
+        LockMovement(true);
+    }
+
+// Hàm này sẽ được gọi từ Animation Event để MỞ KHÓA di chuyển
+    public void EnablePlayerMovement()
+    {
+        // Nó sẽ gọi hàm gốc với giá trị false
+        LockMovement(false);
     }
     
     void OnDrawGizmosSelected()

@@ -28,10 +28,18 @@ public class HealthSystem : MonoBehaviour, IDamageable
         {
             currentHealth = maxHealth;
         }
+        combatController = GetComponent<CombatController>();
+
+        // ✨ THÊM DÒNG KIỂM TRA NÀY VÀO AWAKE
+        if (combatController == null)
+        {
+            Debug.LogError("--- LỖI NGHIÊM TRỌNG: HealthSystem không tìm thấy CombatController trên cùng GameObject! ---", this.gameObject);
+        }
     }
 
     public void TakeDamage(int damage)
     {
+        Debug.Log($"<color=orange>TakeDamage được gọi, mất {damage} máu. combatController có null không? -> {combatController == null}</color>");
         Debug.Log($"<color=green>[HEALTH SYSTEM]</color> Đối tượng {gameObject.name} đã nhận {damage} sát thương!");
         if (isDead) return;
 
