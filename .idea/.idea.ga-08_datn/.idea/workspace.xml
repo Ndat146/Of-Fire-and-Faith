@@ -4,53 +4,38 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="Hurt State">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Attack.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Attack.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Bringer-of-Death_Idle_1_0.controller" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Bringer-of-Death_Idle_1_0.controller.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Die.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Die.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Hurt.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Hurt.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Idle.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Idle.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Walk.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Walk.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_1.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_2.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_3.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_4.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_4.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_5.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_5.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_6.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_6.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_7.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_7.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_8.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_8.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_9.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_1.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_14.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_14.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_15.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_15.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_16.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_16.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_2.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_3.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_4.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_4.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_5.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_5.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_6.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_6.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_7.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_7.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/BoD/BoD A.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/BoD/BoD A.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/BoD/BoD.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/BoD/BoD.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/Joanna.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Joanna/Joanna.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Room/Room1.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Room/Room1.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/BoD.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/BoD.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ColliderUpdater.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/ColliderUpdater.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ColliderUpdater.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/ColliderUpdater.cs.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Bring of dead/BringOfDeadEnemy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Bring of dead/BringOfDeadEnemy.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/SkillData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/SkillData.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Projectile.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Projectile.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Projectile.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Projectile.cs.meta" afterDir="false" />
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="BoD: Cast, Spell, Pivot,">
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Character Data.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Animator Layers.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Button.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/BossController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Boss/BossController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/BossController.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Boss/BossController.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/AttackStateBehaviour.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Animator Layers/AttackStateBehaviour.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/AttackStateBehaviour.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Animator Layers/AttackStateBehaviour.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/CharacterCoreData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Character Data/CharacterCoreData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/CharacterCoreData.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Character Data/CharacterCoreData.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/ColliderUpdater.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ColliderUpdater.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/ColliderUpdater.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ColliderUpdater.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/P HA.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/P HA.asset.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/P LA.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/P LA.asset.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/P LUA.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/P LUA.asset.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerInputManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Button/PlayerInputManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerInputManager.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Button/PlayerInputManager.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Projectile.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/Projectile.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Projectile.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/Projectile.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/ResetLayerWeightBehaviour.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Animator Layers/ResetLayerWeightBehaviour.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/ResetLayerWeightBehaviour.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Animator Layers/ResetLayerWeightBehaviour.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/SkillData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Character Data/SkillData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/SkillData.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Character Data/SkillData.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/UIInputBridge.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Button/UIInputBridge.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/UIInputBridge.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Button/UIInputBridge.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/UIMovementButton.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Button/UIMovementButton.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/UIMovementButton.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Button/UIMovementButton.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Spell.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/Spell.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Spell.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/Spell.cs.meta" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -183,7 +168,7 @@
       <workItem from="1754126563096" duration="3698000" />
       <workItem from="1754463458174" duration="3458000" />
       <workItem from="1754482676616" duration="3484000" />
-      <workItem from="1754596173031" duration="4266000" />
+      <workItem from="1754596173031" duration="4735000" />
     </task>
     <task id="LOCAL-00001" summary="Update MainMenu.unity.meta: change GUID for asset tracking">
       <option name="closed" value="true" />
@@ -241,7 +226,15 @@
       <option name="project" value="LOCAL" />
       <updated>1754588116386</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="BoD: Cast, Spell, Pivot,">
+      <option name="closed" value="true" />
+      <created>1754600682447</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1754600682447</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -261,7 +254,8 @@
     <MESSAGE value="Refactor combat system: Introduce CharacterStats and SkillData, update PlayerCombat and CombatController for improved attack handling" />
     <MESSAGE value="4 Skill đã hoạt động nhưng chưa hoạt động" />
     <MESSAGE value="Hurt State" />
-    <option name="LAST_COMMIT_MESSAGE" value="Hurt State" />
+    <MESSAGE value="BoD: Cast, Spell, Pivot," />
+    <option name="LAST_COMMIT_MESSAGE" value="BoD: Cast, Spell, Pivot," />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
