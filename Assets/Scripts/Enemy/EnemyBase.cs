@@ -23,7 +23,7 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
     [SerializeField] private SkillData[] skills;
     [SerializeField] private float attackCooldown = 2f;
     // Components
-    private Transform player;
+    protected Transform player;
     private HealthSystem playerHealthSystem;
     private Rigidbody2D rb;
     public AIState currentState; // Biến để theo dõi trạng thái hiện tại

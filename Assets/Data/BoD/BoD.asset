@@ -17,3 +17,4 @@ MonoBehaviour:
   characterData: {fileID: 11400000, guid: 87979c04aa9be6548953866ea4621f11, type: 2}
   skills:
   - {fileID: 11400000, guid: 0b64d5e6866c2ba4c8c091ab3a114778, type: 2}
+  - {fileID: 11400000, guid: 0c5f5da3b6576b241896a3e99207882a, type: 2}

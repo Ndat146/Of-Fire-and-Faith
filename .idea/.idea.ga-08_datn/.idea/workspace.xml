@@ -4,7 +4,54 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="Hurt State" />
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="Hurt State">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Attack.anim" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Attack.anim.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Bringer-of-Death_Idle_1_0.controller" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Bringer-of-Death_Idle_1_0.controller.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Die.anim" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Die.anim.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Hurt.anim" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Hurt.anim.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Idle.anim" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Idle.anim.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Walk.anim" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Bring of dead/Walk.anim.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_4.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_4.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_5.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_5.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_6.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_6.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_7.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_7.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_8.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_8.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Cast/Bringer-of-Death_Cast_9.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_14.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_14.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_15.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_15.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_16.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_16.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_4.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_4.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_5.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_5.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_6.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_6.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_7.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Bring of dead/Spell/Bringer-of-Death_Spell_7.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/BoD/BoD A.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/BoD/BoD A.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/BoD/BoD.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/BoD/BoD.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/Joanna.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Joanna/Joanna.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Room/Room1.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Room/Room1.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/BoD.prefab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/BoD.prefab.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ColliderUpdater.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/ColliderUpdater.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ColliderUpdater.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/ColliderUpdater.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Bring of dead/BringOfDeadEnemy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Bring of dead/BringOfDeadEnemy.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/SkillData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/SkillData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Projectile.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Projectile.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Projectile.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Projectile.cs.meta" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -13,7 +60,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="cuonglt" />
+        <entry key="$PROJECT_DIR$" value="Dev" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -35,15 +82,15 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Animation/Bring of dead/Bringer-of-Death_Idle_1_0.controller" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/AttackHitbox.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/Hurtbox.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/IAttackResponder.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemy/AttackBehaviour.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemy/ChaseBehaviour.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Player/AttackStateBehaviour.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Player/Projectile.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Player/SkillData.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Projectile.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Spell.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="false" />
   <component name="ProjectColorInfo">{
@@ -62,7 +109,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "Dev",
+    "git-widget-placeholder": "cuonglt-BoDSkill",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
@@ -136,6 +183,7 @@
       <workItem from="1754126563096" duration="3698000" />
       <workItem from="1754463458174" duration="3458000" />
       <workItem from="1754482676616" duration="3484000" />
+      <workItem from="1754596173031" duration="4266000" />
     </task>
     <task id="LOCAL-00001" summary="Update MainMenu.unity.meta: change GUID for asset tracking">
       <option name="closed" value="true" />
@@ -185,7 +233,15 @@
       <option name="project" value="LOCAL" />
       <updated>1754587854956</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="Hurt State">
+      <option name="closed" value="true" />
+      <created>1754588116386</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1754588116386</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
