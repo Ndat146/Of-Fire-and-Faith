@@ -83,7 +83,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.73999983
+    m_StopTime: 0.74
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -105,6 +105,13 @@ AnimationClip:
   m_Events:
   - time: 0.62
     functionName: AnimationEvent_EnableHitbox
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0.74
+    functionName: AnimationEvent_ActionFinished
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

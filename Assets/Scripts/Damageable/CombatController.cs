@@ -16,7 +16,7 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     // Components
     protected Animator anim;
     protected HealthSystem healthSystem;
-    protected bool isHurt = false;
+    public bool isHurt = false;
     protected bool isAttacking = false;
 
 
@@ -80,8 +80,15 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
             Rigidbody2D targetRb = hurtbox.GetComponentInParent<Rigidbody2D>();
             if (targetRb != null)
             {
-                // Tính toán hướng đẩy lùi là từ người tấn công đến mục tiêu
-                Vector2 knockbackDirection = (targetRb.transform.position - transform.position).normalized;
+                // 1. Xác định hướng đẩy ngang (trái hay phải)
+                Vector2 horizontalDirection = (targetRb.transform.position.x > transform.position.x) ? Vector2.right : Vector2.left;
+
+                // 2. Tạo vector lực đẩy cuối cùng bằng cách xoay vector ngang theo góc đã định
+                // Quaternion.Euler(0, 0, angle) tạo ra một phép xoay quanh trục Z
+                Vector2 knockbackDirection = Quaternion.Euler(0, 0, currentSkill.knockbackAngle) * horizontalDirection;
+
+                // 3. Áp dụng lực
+                // Sử dụng ForceMode2D.Impulse để tạo một cú đẩy tức thời
                 targetRb.AddForce(knockbackDirection * currentSkill.knockbackForce, ForceMode2D.Impulse);
             }
         }
@@ -99,11 +106,36 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     
     #region Animation Events (Chung cho cả Player và Enemy)
     // Animation Event này sẽ được gọi từ animation clip
+    // File: CombatController.cs
+
     public void EnterHurtState()
     {
         if (isHurt || IsDead) return;
+
+        // ✨ LOGIC MỚI BẮT ĐẦU TỪ ĐÂY
+        // 1. HỦY TẤT CẢ CÁC TRIGGER HÀNH ĐỘNG ĐANG CHỜ
+        // Vòng lặp này sẽ quét qua tất cả các Parameter trong Animator của bạn.
+        foreach (AnimatorControllerParameter parameter in anim.parameters)
+        {
+            // Nếu Parameter đó là một Trigger...
+            if (parameter.type == AnimatorControllerParameterType.Trigger)
+            {
+                // ...hãy dập tắt nó.
+                anim.ResetTrigger(parameter.name);
+            }
+        }
+
+        // 2. CÁC LOGIC CŨ GIỮ NGUYÊN
         isHurt = true;
-        anim.SetTrigger("Hurt"); // Kích hoạt animation Hurt
+        isAttacking = false; 
+
+        // Ép buộc tắt Layer Tấn công
+        anim.SetLayerWeight(1, 0f);
+
+        // 3. BÂY GIỜ MỚI KÍCH HOẠT TRIGGER HURT
+        // Vì tất cả các trigger khác đã bị hủy, chỉ có Hurt được thực thi.
+        anim.SetTrigger("Hurt"); 
+        Debug.Log(">>> Đã reset các trigger khác và kích hoạt Trigger 'Hurt'!");
     }
 
     // ✨ HÀM NÀY SẼ ĐƯỢC GỌI BẰNG ANIMATION EVENT

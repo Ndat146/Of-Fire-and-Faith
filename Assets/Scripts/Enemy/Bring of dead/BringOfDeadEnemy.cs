@@ -2,11 +2,28 @@
 
 public class BringOfDeadEnemy : EnemyBase
 {
-    // Tương tự Knight, chúng ta xóa các hàm không cần thiết.
+    public void AnimationEvent_SummonLightning()
+    {
+        // Kiểm tra xem có mục tiêu không
+        if (player == null) return;
+        // Kiểm tra xem skill hiện tại có prefab để triệu hồi không
+        if (currentSkill == null || currentSkill.projectilePrefab == null) return;
 
-    // THAY ĐỔI 1: Xóa hoàn toàn hàm Update() và TakeDamageEnemy() cũ.
+        // 1. Lấy vị trí hiện tại của người chơi
+        Vector3 targetPosition = player.position;
 
-    // THAY ĐỔI 2: Ghi đè hàm HandleDeath() thay vì Die().
+        // 2. Tạo ra tia sét tại vị trí đó
+        GameObject lightningGO = Instantiate(currentSkill.projectilePrefab, targetPosition, Quaternion.identity);
+        
+        // 3. Truyền thông số sát thương vào cho tia sét
+        Spell lightningBolt = lightningGO.GetComponent<Spell>();
+        if (lightningBolt != null)
+        {
+            // Tính sát thương dựa trên sát thương cơ bản của quái và hệ số nhân của skill
+            int finalDamage = Mathf.RoundToInt(stats.baseAttackDamage * currentSkill.damageMultiplier);
+            lightningBolt.damage = finalDamage;
+        }
+    }
     protected override void HandleDeath()
     {
         // QUAN TRỌNG: Luôn gọi hàm của lớp cha trước.
