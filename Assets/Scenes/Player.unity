@@ -1508,7 +1508,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &517242920
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1541,6 +1541,71 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1822011007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &565625757 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8958355720273497649, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
+  m_PrefabInstance: {fileID: 597085673}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &597085673
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6098447131762989509, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.0326276
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.4206735
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6098447131762989509, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653122449346907831, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
+      propertyPath: m_Name
+      value: Rider
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7653122449346907831, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 884007460}
+  m_SourcePrefab: {fileID: 100100000, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
 --- !u!1 &631989299
 GameObject:
   m_ObjectHideFlags: 0
@@ -2684,6 +2749,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 847554402}
   m_CullTransparentMesh: 1
+--- !u!1 &884007452 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7653122449346907831, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
+  m_PrefabInstance: {fileID: 597085673}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &884007460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 884007452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53dca32f32738e14ebd36f7e918fc3ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stats: {fileID: 11400000, guid: 997f36ec601163740ae81e305a52a703, type: 2}
+  attackHitboxes:
+  - {fileID: 6733554573025107866, guid: 573205ae9a6fc6a46a9989d078680c89, type: 3}
+  bulletPrefab: {fileID: 1895039654995322317, guid: 573205ae9a6fc6a46a9989d078680c89, type: 3}
+  shootPoint: {fileID: 565625757}
+  monsterData: {fileID: 0}
+  riderSkills:
+  - {fileID: 11400000, guid: f561d169a8e3e2a429839020e59bd1c6, type: 2}
+  - {fileID: 11400000, guid: d2d83234c2198014db30e99767fcd5cf, type: 2}
+  attackInterval: 3
+  dismountHealthThreshold: 0.5
 --- !u!1 &901711330
 GameObject:
   m_ObjectHideFlags: 0
@@ -5431,3 +5524,4 @@ SceneRoots:
   - {fileID: 846373821}
   - {fileID: 901711331}
   - {fileID: 1822011007}
+  - {fileID: 597085673}

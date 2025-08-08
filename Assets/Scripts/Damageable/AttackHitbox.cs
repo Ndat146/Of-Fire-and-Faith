@@ -14,8 +14,7 @@ public class AttackHitbox : MonoBehaviour
         if (attackResponder != null)
         {
             MonoBehaviour mb = attackResponder as MonoBehaviour;
-            //Debug.LogWarning($"Đã tìm thấy IAttackResponder trên: {mb.gameObject.name}");
-            Debug.LogWarning($"[AttackHitbox] Đã tìm thấy IAttackResponder: {attackResponder} trên object: {((MonoBehaviour)attackResponder).gameObject.name}");
+            //Debug.LogWarning($"[AttackHitbox] Đã tìm thấy IAttackResponder: {attackResponder} trên object: {((MonoBehaviour)attackResponder).gameObject.name}");
 
         }
         else
@@ -27,7 +26,7 @@ public class AttackHitbox : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log($"AttackHitbox detected collision with {other.name}");
+        //Debug.Log($"AttackHitbox detected collision with {other.name}");
         // Nếu không có chủ nhân thì không làm gì cả
         if (attackResponder == null)
         {
@@ -35,14 +34,14 @@ public class AttackHitbox : MonoBehaviour
             return;
         }
 
-        Debug.LogWarning($"[AttackHitbox] attackResponder là: {attackResponder} trên object: {((MonoBehaviour)attackResponder).gameObject.name}");
+        //Debug.LogWarning($"[AttackHitbox] attackResponder là: {attackResponder} trên object: {((MonoBehaviour)attackResponder).gameObject.name}");
 
         Hurtbox hurtbox = other.GetComponent<Hurtbox>();
         if (hurtbox != null)
         {
             // Báo cáo lại cho chủ nhân rằng đã đánh trúng một hurtbox
             attackResponder.OnHitboxCollision(hurtbox);
-            Debug.LogWarning($"Đã đánh trúng hurt box của: {hurtbox.healthSystem.gameObject.name}");
+            //Debug.LogWarning($"Đã đánh trúng hurt box của: {hurtbox.healthSystem.gameObject.name}");
         }
     }
 

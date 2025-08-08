@@ -13,15 +13,15 @@ public class BossStomp : StateMachineBehaviour
     private bool initialized = false;
 
     // Tham chiếu
-    private BossController bossController;
+    private BossRiderController BossRiderController;
     private IAttackResponder bossResponder;
 
     public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        bossController = animator.GetComponent<BossController>();
+        BossRiderController = animator.GetComponent<BossRiderController>();
         bossResponder = animator.GetComponent<IAttackResponder>();
 
-        if (bossController == null || bossController.bulletPrefab == null || bossController.shootPoint == null)
+        if (BossRiderController == null || BossRiderController.bulletPrefab == null || BossRiderController.shootPoint == null)
         {
             Debug.LogError("❌ BossStomp: Chưa gán đủ thông tin từ BossController!");
             initialized = false;
@@ -69,7 +69,7 @@ public class BossStomp : StateMachineBehaviour
             float angle = i * angleStep * Mathf.Deg2Rad;
             Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
 
-            GameObject bullet = ObjectPool.Instance.SpawnFromPool("Bullet", bossController.shootPoint.position, Quaternion.identity);
+            GameObject bullet = ObjectPool.Instance.SpawnFromPool("Bullet", BossRiderController.shootPoint.position, Quaternion.identity);
             Bullet bulletScript = bullet.GetComponent<Bullet>();
 
             if (bulletScript != null)

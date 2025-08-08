@@ -41,7 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3165622550202351781}
   - component: {fileID: 1079646018042174631}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ObjectPoolManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -185,7 +185,6 @@ GameObject:
   - component: {fileID: 5685517985870624367}
   - component: {fileID: 7715015538410451683}
   - component: {fileID: 164202243440158206}
-  - component: {fileID: 5857578292291015284}
   m_Layer: 7
   m_Name: Rider
   m_TagString: Enemy
@@ -374,25 +373,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
---- !u!114 &5857578292291015284
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7653122449346907831}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e9fdbaa7e1f22949948544c4275e4e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  stats: {fileID: 11400000, guid: 5f7b9e9aa3b03814dab6c301113eb72a, type: 2}
-  attackHitboxes:
-  - {fileID: -6256167233123457535, guid: 86009d9dabf54734e9a109c31a04fcf9, type: 3}
-  bulletPrefab: {fileID: 7382223894537952686, guid: 86009d9dabf54734e9a109c31a04fcf9, type: 3}
-  shootPoint: {fileID: 8958355720273497649}
-  monsterData: {fileID: 11400000, guid: 311bbf6b7727164478f4eaee388dd43c, type: 2}
-  skills:
-  - {fileID: 11400000, guid: 152ad7f591b2b5841b15c981c88c525f, type: 2}
-  - {fileID: 11400000, guid: 5a1e0d6f6b97ab348b32ba4eb849b775, type: 2}
-  attackInterval: 5
