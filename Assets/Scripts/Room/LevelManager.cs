@@ -22,7 +22,13 @@ public class LevelManager : MonoBehaviour
     void Start()
     {
         RoomManager.OnRoomCompleted += GoToNextRoom;
-
+        if (AudioManager.Instance != null)
+        {
+            // Dừng bản nhạc của Main Menu
+            AudioManager.Instance.Stop("Background Main Menu");
+            // Bắt đầu phát bản nhạc của Gameplay
+            AudioManager.Instance.Play("Background Gameplay");
+        }
         // THAY ĐỔI 2: Thêm một bước kiểm tra để đảm bảo thiết lập đúng
         if (levelRooms.Count != roomSpawnPointGroups.Count)
         {

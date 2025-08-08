@@ -1,109 +1,145 @@
-﻿using UnityEngine;
+﻿// File: GraphicsSettings.cs (Phiên bản Mobile - Hoàn chỉnh)
+using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using System.Collections.Generic;
-using System.Linq;
 
 public class GraphicsSettings : MonoBehaviour
 {
-    // Struct để lưu trữ trạng thái cài đặt đã được áp dụng
-    private struct GraphicsData
+    // <<< THÊM VÀO: Struct để lưu trạng thái đã lưu, phục vụ cho IsDirty
+    private struct SavedSettings
     {
-        public int resolutionIndex;
-        public bool isFullscreen;
-        public bool isLightingOn; // <<< THÊM VÀO
-        public bool isVFXOn;      // <<< THÊM VÀO
+        public int qualityIndex;
+        public int fpsIndex;
+        public bool isLightingOn;
+        public bool isVFXOn;
     }
 
-    [Header("UI Elements")]
-    public TMP_Dropdown resolutionDropdown;
-    public Toggle fullscreenToggle;
-    public Toggle lightingToggle; // <<< THÊM VÀO
-    public Toggle vfxToggle;      // <<< THÊM VÀO
+    [Header("Mobile UI Elements")]
+    public TMP_Text qualityValueText;
+    public TMP_Text fpsValueText;
 
+    [Header("Advanced Toggles")]
+    public Toggle lightingToggle;
+    public Toggle vfxToggle;
 
-    private Resolution[] resolutions;
-    private GraphicsData savedSettings;
+    [Header("Dependencies")]
+    public NotificationController notificationController;
+
+    // --- Biến nội bộ ---
+    private int currentQualityIndex;
+    private int currentFpsIndex;
+    private SavedSettings savedState; // <<< THÊM VÀO
+
+    private readonly string[] qualityLevels = { "Low", "Medium", "High" };
+    private readonly int[] fpsOptions = { 30, 60 };
     private bool isInitializing = false;
-
-    void Awake()
-    {
-        // Lọc danh sách độ phân giải để chỉ hiển thị các tỷ lệ phổ biến
-        var whitelist = new List<Vector2Int>
-        {
-            new Vector2Int(1280, 720), new Vector2Int(1366, 768),
-            new Vector2Int(1600, 900), new Vector2Int(1920, 1080),
-            new Vector2Int(2560, 1440), new Vector2Int(3840, 2160)
-        };
-        resolutions = Screen.resolutions.Where(res => whitelist.Contains(new Vector2Int(res.width, res.height)))
-                                      .Distinct().ToArray();
-
-        resolutionDropdown.ClearOptions();
-        resolutionDropdown.AddOptions(resolutions.Select(res => $"{res.width} x {res.height}").ToList());
-    }
 
     private void OnEnable()
     {
-        // Khi panel được bật, tải và áp dụng các cài đặt đã lưu
-        LoadAndApplySavedSettings();
+        LoadSettings();
     }
 
-    // Tải cài đặt từ PlayerPrefs, cập nhật UI và áp dụng chúng lên game
-    public void LoadAndApplySavedSettings()
+    public void CycleQuality(int direction)
+    {
+        currentQualityIndex += direction;
+        if (currentQualityIndex >= qualityLevels.Length) currentQualityIndex = 0;
+        if (currentQualityIndex < 0) currentQualityIndex = qualityLevels.Length - 1;
+        ApplyQualitySetting();
+        UpdateUI();
+    }
+
+    public void CycleFPS(int direction)
+    {
+        currentFpsIndex += direction;
+        if (currentFpsIndex >= fpsOptions.Length) currentFpsIndex = 0;
+        if (currentFpsIndex < 0) currentFpsIndex = fpsOptions.Length - 1;
+        ApplyFpsSetting();
+        UpdateUI();
+    }
+
+    // <<< ĐỔI TÊN HÀM: từ SaveSettings thành tên này để UIManager gọi
+    public void SaveSettings()
+    {
+        PlayerPrefs.SetInt("QualityIndex", currentQualityIndex);
+        PlayerPrefs.SetInt("FpsIndex", currentFpsIndex);
+        PlayerPrefs.SetInt("LightingEnabled", lightingToggle.isOn ? 1 : 0);
+        PlayerPrefs.SetInt("VFXEnabled", vfxToggle.isOn ? 1 : 0);
+        PlayerPrefs.Save();
+
+        // <<< THÊM VÀO: Cập nhật trạng thái đã lưu sau khi bấm nút
+        CaptureSavedState();
+
+        Debug.Log("Graphics Settings Saved!");
+        if (notificationController != null)
+        {
+            notificationController.ShowNotification("Đã lưu thành công");
+        }
+    }
+
+    private void LoadSettings()
     {
         isInitializing = true;
 
-        // Tải tất cả giá trị từ PlayerPrefs hoặc dùng giá trị mặc định
-        savedSettings.resolutionIndex = PlayerPrefs.GetInt("ResolutionIndex", resolutions.Length - 1);
-        savedSettings.isFullscreen = PlayerPrefs.GetInt("IsFullscreen", 1) == 1;
-        savedSettings.isLightingOn = PlayerPrefs.GetInt("LightingEnabled", 1) == 1; // <<< THÊM VÀO
-        savedSettings.isVFXOn = PlayerPrefs.GetInt("VFXEnabled", 1) == 1;           // <<< THÊM VÀO
-        bool isVoiceOn = PlayerPrefs.GetInt("IsVoiceOn", 1) == 1;
-        bool isSfxOn = PlayerPrefs.GetInt("IsSfxOn", 1) == 1;
+        currentQualityIndex = PlayerPrefs.GetInt("QualityIndex", 2); // Default High
+        currentFpsIndex = PlayerPrefs.GetInt("FpsIndex", 1);   // Default 60 FPS
 
+        lightingToggle.isOn = PlayerPrefs.GetInt("LightingEnabled", 1) == 1;
+        vfxToggle.isOn = PlayerPrefs.GetInt("VFXEnabled", 1) == 1;
 
-        // Cập nhật giao diện (UI) mà không kích hoạt sự kiện OnValueChanged
-        resolutionDropdown.SetValueWithoutNotify(savedSettings.resolutionIndex);
-        fullscreenToggle.SetIsOnWithoutNotify(savedSettings.isFullscreen);
-        lightingToggle.SetIsOnWithoutNotify(savedSettings.isLightingOn); // <<< THÊM VÀO
-        vfxToggle.SetIsOnWithoutNotify(savedSettings.isVFXOn);           // <<< THÊM VÀO
+        // <<< THÊM VÀO: Lưu lại trạng thái vừa tải
+        CaptureSavedState();
 
-        // Áp dụng tất cả các cài đặt này vào game
         ApplyAllSettings();
+        UpdateUI();
 
         isInitializing = false;
     }
 
-    // Áp dụng các cài đặt hiện tại trên UI và lưu chúng vào PlayerPrefs
-    public void ApplyAndSaveSettings()
+    // <<< HÀM MỚI: Thêm lại để UIManager gọi
+    public bool IsDirty()
     {
-        // Áp dụng cài đặt lên game
-        ApplyAllSettings();
+        if (isInitializing) return false;
 
-        // Lưu các giá trị hiện tại trên UI vào PlayerPrefs
-        PlayerPrefs.SetInt("ResolutionIndex", resolutionDropdown.value);
-        PlayerPrefs.SetInt("IsFullscreen", fullscreenToggle.isOn ? 1 : 0);
-        PlayerPrefs.SetInt("LightingEnabled", lightingToggle.isOn ? 1 : 0); // <<< THÊM VÀO
-        PlayerPrefs.SetInt("VFXEnabled", vfxToggle.isOn ? 1 : 0);           // <<< THÊM VÀO
-        PlayerPrefs.Save();
+        if (currentQualityIndex != savedState.qualityIndex) return true;
+        if (currentFpsIndex != savedState.fpsIndex) return true;
+        if (lightingToggle.isOn != savedState.isLightingOn) return true;
+        if (vfxToggle.isOn != savedState.isVFXOn) return true;
 
-        // Cập nhật trạng thái "đã lưu" để logic IsDirty hoạt động đúng
-        savedSettings.resolutionIndex = resolutionDropdown.value;
-        savedSettings.isFullscreen = fullscreenToggle.isOn;
-        savedSettings.isLightingOn = lightingToggle.isOn; // <<< THÊM VÀO
-        savedSettings.isVFXOn = vfxToggle.isOn;           // <<< THÊM VÀO
-
-        Debug.Log("Graphics Settings Saved & Applied!");
+        return false;
     }
 
-    // Hàm trung tâm để áp dụng tất cả các cài đặt đồ họa
+    // <<< HÀM MỚI: Thêm lại để UIManager gọi
+    public void RevertChanges()
+    {
+        // Chỉ cần tải lại cài đặt đã lưu là mọi thứ sẽ quay về như cũ
+        LoadSettings();
+    }
+
     private void ApplyAllSettings()
     {
-        // 1. Áp dụng Độ phân giải và Toàn màn hình
-        Resolution res = resolutions[resolutionDropdown.value];
-        Screen.SetResolution(res.width, res.height, fullscreenToggle.isOn);
+        ApplyQualitySetting();
+        ApplyFpsSetting();
+    }
 
-        // 2. Áp dụng Ánh sáng và VFX qua GameSettingsManager
+    private void ApplyQualitySetting()
+    {
+        QualitySettings.SetQualityLevel(currentQualityIndex);
+        switch (currentQualityIndex)
+        {
+            case 0: lightingToggle.isOn = false; vfxToggle.isOn = false; break;
+            case 1: lightingToggle.isOn = true; vfxToggle.isOn = false; break;
+            case 2: lightingToggle.isOn = true; vfxToggle.isOn = true; break;
+        }
+        ApplyAdvancedToggles();
+    }
+
+    private void ApplyFpsSetting()
+    {
+        Application.targetFrameRate = fpsOptions[currentFpsIndex];
+    }
+
+    public void ApplyAdvancedToggles()
+    {
         if (GameSettingsManager.Instance != null)
         {
             GameSettingsManager.Instance.SetLighting(lightingToggle.isOn);
@@ -111,23 +147,18 @@ public class GraphicsSettings : MonoBehaviour
         }
     }
 
-    // Kiểm tra xem có cài đặt nào bị thay đổi so với lần lưu cuối không
-    public bool IsDirty()
+    private void UpdateUI()
     {
-        if (isInitializing) return false;
-
-        if (resolutionDropdown.value != savedSettings.resolutionIndex) return true;
-        if (fullscreenToggle.isOn != savedSettings.isFullscreen) return true;
-        if (lightingToggle.isOn != savedSettings.isLightingOn) return true; // <<< THÊM VÀO
-        if (vfxToggle.isOn != savedSettings.isVFXOn) return true;           // <<< THÊM VÀO
-
-        return false;
+        qualityValueText.text = qualityLevels[currentQualityIndex];
+        fpsValueText.text = fpsOptions[currentFpsIndex] + " FPS";
     }
 
-    // Hàm này sẽ được gọi bởi các nút "Hủy" hoặc "Back"
-    public void RevertChanges()
+    // <<< HÀM MỚI: Helper để chụp lại trạng thái
+    private void CaptureSavedState()
     {
-        // Chỉ cần tải lại các cài đặt đã lưu là UI sẽ được reset
-        LoadAndApplySavedSettings();
+        savedState.qualityIndex = currentQualityIndex;
+        savedState.fpsIndex = currentFpsIndex;
+        savedState.isLightingOn = lightingToggle.isOn;
+        savedState.isVFXOn = vfxToggle.isOn;
     }
 }

@@ -202,18 +202,20 @@ public class PlayerMovement : MonoBehaviour
     
     public void StartJump()
     {
+        if (!PlayerInputManager.isInputEnabled) return;
         if (combat.IsDead) return;
         if (isGrounded && canMove)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             anim.SetTrigger("Jump");
-            // AudioManager.Instance.Play("PlayerJump");
+           // AudioManager.Instance.Play("PlayerJump");
 
         }
     }
 
     public void StartDash()
     {
+        if (!PlayerInputManager.isInputEnabled) return;
         if (combat.IsDead) return;
         if (canMove && !isDashing && Time.time >= lastDashTime + dashCooldown)
         {
@@ -227,7 +229,7 @@ public class PlayerMovement : MonoBehaviour
     {
         isDashing = true;
         anim.SetTrigger("Dash");
-        // AudioManager.Instance.Play("PlayerRoll");
+        //AudioManager.Instance.Play("PlayerRoll");
         float originalGravity = rb.gravityScale;
         rb.gravityScale = 0f;
         

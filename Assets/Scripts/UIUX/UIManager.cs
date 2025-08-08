@@ -208,7 +208,7 @@ public class UIManager : MonoBehaviour
         {
             // Nếu CÓ, chúng ta chuẩn bị hành động cho nút "Lưu"
             // Hành động này sẽ là: "Lưu cài đặt đồ họa, sau đó quay lại màn hình chọn Cài đặt"
-            onConfirmAction = () => { graphicsSettings.ApplyAndSaveSettings(); GoBackToSettings(); };
+            onConfirmAction = () => { graphicsSettings.SaveSettings(); GoBackToSettings(); };
             needsConfirmation = true; // Đánh dấu là cần phải hỏi người chơi
         }
         // Tương tự, kiểm tra với panel Audio
@@ -329,7 +329,7 @@ public class UIManager : MonoBehaviour
         // Kiểm tra xem panel nào đang hoạt động để gọi hàm lưu tương ứng
         if (activeSettingsPanel == panelGraphics && graphicsSettings != null)
         {
-            graphicsSettings.ApplyAndSaveSettings();
+            graphicsSettings.SaveSettings();
         }
         else if (activeSettingsPanel == panelAudio && audioSettings != null)
         {
