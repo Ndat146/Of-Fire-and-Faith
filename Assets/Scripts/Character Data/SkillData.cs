@@ -26,7 +26,10 @@ public class SkillData : ScriptableObject
     [Range(0f, 90f)] // Giới hạn giá trị từ 0 đến 90 độ cho dễ chỉnh
     public float knockbackAngle = 45f;
 
-
+    [Header("Summon / Effect")]
+    [Tooltip("Prefab của hiệu ứng/vật thể sẽ được tạo ra.")]
+    public GameObject effectPrefab;
+    
     [Header("Projectile")]
     [Tooltip("Prefab của kiếm khí sẽ được bắn ra. Để trống nếu đây không phải skill bắn.")]
     public GameObject projectilePrefab;
