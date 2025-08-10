@@ -4,18 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="4 Skill đã hoạt động nhưng chưa hoạt động">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/LightCut.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/LightCut.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaD'ArcIII.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaD'ArcIII.aseprite.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaD'ArcIIIAttacks.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaD'ArcIIIAttacks.aseprite.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaD'ArcIIICasts.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaD'ArcIIICasts.aseprite.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaD'ArcIIIMoveset#2.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaD'ArcIIIMoveset#2.aseprite.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaD'ArcIIIMoveset#3.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaD'ArcIIIMoveset#3.aseprite.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaD'ArcIIIMoveset#4.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaD'ArcIIIMoveset#4.aseprite.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Player/Joanna.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Player/Joanna.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Player.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Player.unity" afterDir="false" />
-    </list>
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="4 Skill đã hoạt động nhưng chưa hoạt động" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -233,10 +222,10 @@
     <MESSAGE value="Update MainMenu.unity.meta: change GUID for asset tracking" />
     <MESSAGE value="Refactor gameplay mechanics and add attack data structure" />
     <MESSAGE value="Refactor combat system: Introduce CharacterStats and SkillData, update PlayerCombat and CombatController for improved attack handling" />
-    <MESSAGE value="4 Skill đã hoạt động nhưng chưa hoạt động" />
     <MESSAGE value="Hurt State" />
     <MESSAGE value="BoD: Cast, Spell, Pivot," />
-    <option name="LAST_COMMIT_MESSAGE" value="BoD: Cast, Spell, Pivot," />
+    <MESSAGE value="4 Skill đã hoạt động nhưng chưa hoạt động" />
+    <option name="LAST_COMMIT_MESSAGE" value="4 Skill đã hoạt động nhưng chưa hoạt động" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
