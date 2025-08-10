@@ -16,7 +16,7 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     // Components
     protected Animator anim;
     protected HealthSystem healthSystem;
-    protected bool isHurt = false;
+    public bool isHurt = false;
     protected bool isAttacking = false;
 
 
@@ -106,11 +106,36 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     
     #region Animation Events (Chung cho cả Player và Enemy)
     // Animation Event này sẽ được gọi từ animation clip
+    // File: CombatController.cs
+
     public void EnterHurtState()
     {
         if (isHurt || IsDead) return;
+
+        // ✨ LOGIC MỚI BẮT ĐẦU TỪ ĐÂY
+        // 1. HỦY TẤT CẢ CÁC TRIGGER HÀNH ĐỘNG ĐANG CHỜ
+        // Vòng lặp này sẽ quét qua tất cả các Parameter trong Animator của bạn.
+        foreach (AnimatorControllerParameter parameter in anim.parameters)
+        {
+            // Nếu Parameter đó là một Trigger...
+            if (parameter.type == AnimatorControllerParameterType.Trigger)
+            {
+                // ...hãy dập tắt nó.
+                anim.ResetTrigger(parameter.name);
+            }
+        }
+
+        // 2. CÁC LOGIC CŨ GIỮ NGUYÊN
         isHurt = true;
-        anim.SetTrigger("Hurt"); // Kích hoạt animation Hurt
+        isAttacking = false; 
+
+        // Ép buộc tắt Layer Tấn công
+        anim.SetLayerWeight(1, 0f);
+
+        // 3. BÂY GIỜ MỚI KÍCH HOẠT TRIGGER HURT
+        // Vì tất cả các trigger khác đã bị hủy, chỉ có Hurt được thực thi.
+        anim.SetTrigger("Hurt"); 
+        Debug.Log(">>> Đã reset các trigger khác và kích hoạt Trigger 'Hurt'!");
     }
 
     // ✨ HÀM NÀY SẼ ĐƯỢC GỌI BẰNG ANIMATION EVENT

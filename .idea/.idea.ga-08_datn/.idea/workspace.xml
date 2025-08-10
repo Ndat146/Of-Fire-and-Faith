@@ -4,20 +4,38 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="4 Skill đã hoạt động nhưng chưa hoạt động">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/HeavyAirAttack_Land.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/HeavyAirAttack_Land.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/HeavyAirAttack_Loop.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/HeavyAirAttack_Loop.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/HeavyAirAttack_StartUp.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/HeavyAirAttack_StartUp.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/Skills/LC.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Joanna/Skills/LC.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Knight/Knight 1.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Knight/Knight 1.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Player/Joanna.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Player/Joanna.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Player/LightCut.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Player/LightCut.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Player.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Player.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Damageable/CombatController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/CombatController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/SkillData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/SkillData.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Projectile.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Projectile.cs" afterDir="false" />
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="BoD: Cast, Spell, Pivot,">
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Character Data.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Animator Layers.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Button.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/BossController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Boss/BossController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/BossController.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Boss/BossController.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/AttackStateBehaviour.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Animator Layers/AttackStateBehaviour.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/AttackStateBehaviour.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Animator Layers/AttackStateBehaviour.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/CharacterCoreData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Character Data/CharacterCoreData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/CharacterCoreData.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Character Data/CharacterCoreData.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/ColliderUpdater.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ColliderUpdater.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/ColliderUpdater.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ColliderUpdater.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/P HA.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/P HA.asset.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/P LA.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/P LA.asset.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/P LUA.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/P LUA.asset.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerInputManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Button/PlayerInputManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerInputManager.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Button/PlayerInputManager.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Projectile.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/Projectile.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Projectile.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/Projectile.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/ResetLayerWeightBehaviour.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Animator Layers/ResetLayerWeightBehaviour.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/ResetLayerWeightBehaviour.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Animator Layers/ResetLayerWeightBehaviour.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/SkillData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Character Data/SkillData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/SkillData.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Character Data/SkillData.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/UIInputBridge.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Button/UIInputBridge.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/UIInputBridge.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Button/UIInputBridge.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/UIMovementButton.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Button/UIMovementButton.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/UIMovementButton.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Button/UIMovementButton.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Spell.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/Spell.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Spell.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/Spell.cs.meta" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,19 +67,15 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Animation/Knight/Attack.anim" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Data/Joanna/Skills/AHA.asset" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Prefabs/Player/Joanna.prefab" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Prefabs/Player/Joanna.prefab" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Prefabs/Player/Joanna.prefab" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/AttackHitbox.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/Hurtbox.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/IAttackResponder.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemy/AttackBehaviour.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemy/ChaseBehaviour.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Player/AttackStateBehaviour.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Player/Projectile.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Player/SkillData.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Projectile.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Spell.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="false" />
   <component name="ProjectColorInfo">{
@@ -80,7 +94,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "cuonglt",
+    "git-widget-placeholder": "cuonglt-BoDSkill",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
@@ -154,6 +168,7 @@
       <workItem from="1754126563096" duration="3698000" />
       <workItem from="1754463458174" duration="3458000" />
       <workItem from="1754482676616" duration="3484000" />
+      <workItem from="1754596173031" duration="4735000" />
     </task>
     <task id="LOCAL-00001" summary="Update MainMenu.unity.meta: change GUID for asset tracking">
       <option name="closed" value="true" />
@@ -195,7 +210,31 @@
       <option name="project" value="LOCAL" />
       <updated>1754430393393</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Hurt State">
+      <option name="closed" value="true" />
+      <created>1754587854956</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1754587854956</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Hurt State">
+      <option name="closed" value="true" />
+      <created>1754588116386</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1754588116386</updated>
+    </task>
+    <task id="LOCAL-00008" summary="BoD: Cast, Spell, Pivot,">
+      <option name="closed" value="true" />
+      <created>1754600682447</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1754600682447</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -214,7 +253,9 @@
     <MESSAGE value="Refactor gameplay mechanics and add attack data structure" />
     <MESSAGE value="Refactor combat system: Introduce CharacterStats and SkillData, update PlayerCombat and CombatController for improved attack handling" />
     <MESSAGE value="4 Skill đã hoạt động nhưng chưa hoạt động" />
-    <option name="LAST_COMMIT_MESSAGE" value="4 Skill đã hoạt động nhưng chưa hoạt động" />
+    <MESSAGE value="Hurt State" />
+    <MESSAGE value="BoD: Cast, Spell, Pivot," />
+    <option name="LAST_COMMIT_MESSAGE" value="BoD: Cast, Spell, Pivot," />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

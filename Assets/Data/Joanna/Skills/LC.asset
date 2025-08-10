@@ -17,10 +17,12 @@ MonoBehaviour:
   cooldown: 0
   damageMultiplier: 5
   hitboxIndex: 0
-  knockbackForce: 10
+  knockbackForce: 0
+  knockbackAngle: 0
   projectilePrefab: {fileID: 8009391436013720636, guid: 4bcf0a675705dbc45b6700a8d23e0e13, type: 3}
   projectileSpeed: 6
   projectileLifetime: 0.28
+  behaviour: 1
   healAmount: 0
   attackBuffMultiplier: 0
   buffDuration: 0
