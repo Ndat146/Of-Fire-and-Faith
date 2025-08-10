@@ -89,7 +89,7 @@ public class GameUIManager : MonoBehaviour
 
     private void UpdateRoomUI()
     {
-        roomText.text = $"Level: {currentRoom}";
+        roomText.text = $"{currentRoom}";
     }
 
     private string FormatTime(float timeInSeconds)
