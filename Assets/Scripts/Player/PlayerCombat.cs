@@ -96,23 +96,27 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     }
     public void UseProjectileSkill()
     {
+        if (!PlayerInputManager.isInputEnabled) return;
         // ExecuteSkill sẽ tự động kiểm tra cooldown và các điều kiện khác
         ExecuteSkill(projectileSkill);
     }
     
     public void UseHolySlashSkill()
     {
+        if (!PlayerInputManager.isInputEnabled) return;
         // ExecuteSkill sẽ tự động kiểm tra cooldown và các điều kiện khác
         ExecuteSkill(holySlashSkill);
     }
     
     public void UseHealSkill()
     {
+        if (!PlayerInputManager.isInputEnabled) return;
         ExecuteSkill(healSkill);
     }
 
     public void UseBuffSkill()
     {
+        if (!PlayerInputManager.isInputEnabled) return;
         ExecuteSkill(buffSkill);
     }
     
@@ -162,6 +166,7 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     // Gọi hàm này từ Input System khi bấm nút Đánh Thường
     public void OnLightAttack()
     {
+        if (!PlayerInputManager.isInputEnabled) return;
         if (IsDead) return;
         
         if (isAttacking) return;
@@ -179,6 +184,7 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     // Gọi hàm này từ Input System khi bấm nút Đánh Nặng
     public void OnHeavyAttack()
     {
+        if (!PlayerInputManager.isInputEnabled) return;
         if (IsDead || isAttacking) return;
         
         if (movement.isGrounded)

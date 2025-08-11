@@ -13,7 +13,7 @@ public static class PlayerInputManager
     public static event Action OnSkill2Pressed; // Dành cho Hồi máu
     public static event Action OnSkill3Pressed; // Dành cho Buff
     public static event Action OnSkill4Pressed; // Dành cho Holy Slash
-    
+    public static bool isInputEnabled = true;
 
     // Các hàm để kích hoạt sự kiện từ bên ngoài (ví dụ: từ UI)
     public static void TriggerJump() => OnJumpPressed?.Invoke();
