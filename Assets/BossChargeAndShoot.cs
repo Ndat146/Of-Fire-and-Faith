@@ -23,12 +23,12 @@ public class BossChargeAndShoot : StateMachineBehaviour
     private int moveDirection; // -1 trái, 1 phải
     private bool initialized = false;
 
-    private BossController bossController;
+    private BossRiderController BossRiderController;
 
     public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         rb = animator.GetComponent<Rigidbody2D>();
-        bossController = animator.GetComponent<BossController>();
+        BossRiderController = animator.GetComponent<BossRiderController>();
         bossTransform = animator.transform;
         animator.SetBool("Run", true);
         player = GameObject.FindGameObjectWithTag("Player")?.transform;

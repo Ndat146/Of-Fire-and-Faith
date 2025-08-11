@@ -273,6 +273,7 @@ MonoBehaviour:
   - {fileID: 5389910552470416582}
   - {fileID: 6956798703649710252}
   - {fileID: 8712732339260861279}
+  isHurt: 0
   groundLightAttack1: {fileID: 11400000, guid: 93ee1ff65ab4b8a4080128836959b1b7, type: 2}
   groundLightAttack2: {fileID: 11400000, guid: 0ad62af719981294691197ce377f2225, type: 2}
   groundComboFinisher: {fileID: 11400000, guid: 2686fa363c292bc45a52b0666c197d0a, type: 2}
@@ -357,7 +358,7 @@ GameObject:
   - component: {fileID: 1129163381624821693}
   - component: {fileID: 4191957376879864460}
   - component: {fileID: 7618048469408190861}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: LightATK
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -461,7 +462,7 @@ GameObject:
   - component: {fileID: 8090094589113847743}
   - component: {fileID: 1805442558940562215}
   - component: {fileID: 5389910552470416582}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: HeavyAirATK
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -562,7 +563,7 @@ GameObject:
   - component: {fileID: 5270398591604532390}
   - component: {fileID: 722690166090366447}
   - component: {fileID: 6956798703649710252}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: AirAtkCombo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -664,7 +665,7 @@ GameObject:
   - component: {fileID: 3296242637240564525}
   - component: {fileID: 3456860531489075884}
   - component: {fileID: 5208180554779576232}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hurtbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -756,7 +757,7 @@ GameObject:
   - component: {fileID: 5416419182435518621}
   - component: {fileID: 6190074851421095683}
   - component: {fileID: 8132032606725840052}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: UpLightATK
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -861,7 +862,7 @@ GameObject:
   - component: {fileID: 7990841662732247411}
   - component: {fileID: 7025670535046836021}
   - component: {fileID: 82938132590991652}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: FrontHeavyATK
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -957,7 +958,7 @@ GameObject:
   - component: {fileID: 693033148218421629}
   - component: {fileID: 5130130700390927350}
   - component: {fileID: 8712732339260861279}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: HolySlash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1063,7 +1064,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1432745348544394098}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ProjectileSP
   m_TagString: Untagged
   m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}

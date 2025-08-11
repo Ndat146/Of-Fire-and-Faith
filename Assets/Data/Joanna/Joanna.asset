@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9faef1560e38d34db3fbcdb07f65797, type: 3}
   m_Name: Joanna
   m_EditorClassIdentifier: 
-  maxHealth: 1000
+  maxHealth: 10000000
   moveSpeed: 5
-  baseAttackDamage: 1000
+  baseAttackDamage: 10

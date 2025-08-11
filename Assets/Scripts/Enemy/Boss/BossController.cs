@@ -3,12 +3,13 @@ using UnityEngine;
 
 public class BossController : CombatController
 {
-    [Header("Thiết lập bắn (nếu có)")]
+    [Header("Thiết lập bắn")]
     public GameObject bulletPrefab;
     public Transform shootPoint;
 
     [Header("Dữ liệu Boss")]
     public MonsterData monsterData;
+    protected SkillData[] skills;
 
     protected Transform player;
 

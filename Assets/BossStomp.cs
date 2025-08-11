@@ -82,6 +82,6 @@ public class BossStomp : StateMachineBehaviour
             }
         }
 
-        Debug.Log($"💥 Boss Stomp - Bắn đạn vòng tròn lần {shotCount + 1}");
+        //Debug.Log($"💥 Boss Stomp - Bắn đạn vòng tròn lần {shotCount + 1}");
     }
 }

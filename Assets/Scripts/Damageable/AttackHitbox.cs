@@ -41,7 +41,7 @@ public class AttackHitbox : MonoBehaviour
         {
             // Báo cáo lại cho chủ nhân rằng đã đánh trúng một hurtbox
             attackResponder.OnHitboxCollision(hurtbox);
-            //Debug.LogWarning($"Đã đánh trúng hurt box của: {hurtbox.healthSystem.gameObject.name}");
+            Debug.LogWarning($"Đã đánh trúng hurt box của: {hurtbox.healthSystem.gameObject.name}");
         }
     }
 

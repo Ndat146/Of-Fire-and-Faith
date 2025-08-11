@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: 8946922191763525177}
   - component: {fileID: 585955489221519668}
   - component: {fileID: 6733554573025107866}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Circle
-  m_TagString: Enemy
+  m_TagString: Bullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -101,7 +101,7 @@ Rigidbody2D:
   m_GameObject: {fileID: 1895039654995322317}
   m_BodyType: 0
   m_Simulated: 1
-  m_UseFullKinematicContacts: 0
+  m_UseFullKinematicContacts: 1
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
