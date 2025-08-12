@@ -19,19 +19,36 @@ public class BossDismount : StateMachineBehaviour
         // 1. Spawn Boss mới
         GameObject boss = GameObject.Instantiate(bossPrefab, spawnPos, Quaternion.identity);
 
+        // ❌ Ngay lập tức disable hành động của boss mới
+        var phase2Ctrl = boss.GetComponent<BossWalkerController>();
+        if (phase2Ctrl != null)
+        {
+            phase2Ctrl.enabled = false;
+            phase2Ctrl.StartCoroutine(EnableAfterDelay(phase2Ctrl, 1f));
+        }
+
         // 2. Spawn ngựa
         GameObject horse = GameObject.Instantiate(horsePrefab, spawnPos, Quaternion.identity);
 
         // 3. Ngựa chạy
-        HorseRunner horseScript = horse.GetComponent<HorseRunner>();
+        HorseProjectile horseScript = horse.GetComponent<HorseProjectile>();
         if (horseScript != null)
         {
-            horseScript.RunAway(); // bạn định nghĩa hướng chạy trong script
+            // Ngựa chạy thẳng sang phải (hoặc trái tuỳ hướng bạn chọn)
+            horseScript.Launch(Vector2.right, null); // null vì chưa cần gây sát thương
         }
+
 
         // 4. Ẩn Rider
         riderTransform.gameObject.SetActive(false);
 
-        Debug.Log("✅ Boss và ngựa đã được spawn từ OnStateEnter!");
+        Debug.Log("✅ Boss và ngựa đã được spawn, chờ chuyển phase...");
+    }
+
+    // Coroutine để delay
+    private System.Collections.IEnumerator EnableAfterDelay(MonoBehaviour script, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        script.enabled = true;
     }
 }

@@ -54,6 +54,8 @@ public class ObjectPool : MonoBehaviour
         objectToSpawn.transform.position = position;
         objectToSpawn.transform.rotation = rotation;
 
+        objectToSpawn.transform.SetParent(this.transform);
+
         poolDictionary[tag].Enqueue(objectToSpawn);
 
         return objectToSpawn;

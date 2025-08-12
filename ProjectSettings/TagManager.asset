@@ -7,6 +7,7 @@ TagManager:
   - Enemy
   - DeadPlayer
   - Bullet
+  - Horse
   layers:
   - Default
   - TransparentFX
