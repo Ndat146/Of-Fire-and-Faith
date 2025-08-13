@@ -1,34 +1,43 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿// File: RoomManager.cs
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
 
 public class RoomManager : MonoBehaviour
 {
-    private List<Transform> roomSpawnPoints = new List<Transform>();
+    // ✨ THAY ĐỔI 1: Bỏ các biến spawn points cũ
+    // private List<Transform> roomSpawnPoints = new List<Transform>();
+
+    [Header("Components")]
+    [Tooltip("Kéo đối tượng chứa script RandomWaveSpawner vào đây")]
+    [SerializeField] private RandomWaveSpawner waveSpawner;
+
+    [Header("Room Data")]
+    [Tooltip("Dữ liệu cho căn phòng này")]
+    [SerializeField] private RoomData currentRoomData;
     
     private List<GameObject> activeMonsters = new List<GameObject>();
     private bool isRoomActive = false;
-    private RoomData currentRoomData;
     private int currentWaveIndex = -1;
+    private RoomManager roomManager; // Thêm biến này
+
 
     public static event System.Action OnRoomCompleted;
 
-    // THAY ĐỔI 2: Tạo hàm khởi tạo mới để nhận cả data và nhóm điểm spawn
-    public void InitializeRoom(RoomData data, Transform spawnPointsContainer)
+    void Start()
+    {
+        if (waveSpawner == null)
+        {
+            Debug.LogError("RoomManager chưa được gán RandomWaveSpawner!", this);
+            this.enabled = false;
+            return;
+        }
+        StartRoom(currentRoomData);
+    }
+
+    public void StartRoom(RoomData data)
     {
         currentRoomData = data;
-
-        // Lấy tất cả các con (là các điểm spawn) từ đối tượng cha được đưa vào
-        // và tự xây dựng danh sách roomSpawnPoints
-        roomSpawnPoints.Clear();
-        foreach (Transform spawnPoint in spawnPointsContainer)
-        {
-            roomSpawnPoints.Add(spawnPoint);
-        }
-
-        Debug.Log($"Phòng '{data.name}' đã được khởi tạo với {roomSpawnPoints.Count} điểm spawn.");
-
-        // ... Các logic còn lại của việc bắt đầu phòng ...
         isRoomActive = true;
         currentWaveIndex = -1; 
         activeMonsters.Clear();
@@ -41,113 +50,76 @@ public class RoomManager : MonoBehaviour
         StartNextWave();
     }
     
-    public void StartRoom(RoomData data)
-    {
-        // DEBUG: Kiểm tra xem phòng có bắt đầu và nhận được data không
-        Debug.Log($"<color=cyan>ROOM_MANAGER: Cố gắng bắt đầu phòng. Nhận được RoomData: '{data?.name ?? "NULL"}'</color>");
-
-        currentRoomData = data;
-        isRoomActive = true;
-        currentWaveIndex = -1;
-        activeMonsters.Clear();
-
-        if (currentRoomData.waves == null || currentRoomData.waves.Count == 0)
-        {
-            // DEBUG: Lỗi nếu phòng không có wave nào
-            Debug.LogError($"<color=red>LỖI: Phòng '{currentRoomData.name}' không có wave nào được thiết lập trong danh sách 'Waves'. Hoàn thành phòng ngay lập tức.</color>");
-            CompleteRoom();
-            return;
-        }
-
-        // Nếu mọi thứ ổn, bắt đầu wave đầu tiên
-        StartNextWave();
-    }
-    
     private void StartNextWave()
     {
         currentWaveIndex++;
         
         if(currentWaveIndex >= currentRoomData.waves.Count)
         {
-            CompleteRoom();
+            // Đã hết các wave, hoàn thành phòng
+            // Chúng ta sẽ kiểm tra lại ở OnMonsterDefeated
             return;
         }
 
         WaveData currentWave = currentRoomData.waves[currentWaveIndex];
-        Debug.Log($"Bắt đầu Wave {currentWaveIndex + 1}/{currentRoomData.waves.Count}");
+        Debug.Log($"Bắt đầu Wave {currentWaveIndex + 1}/{currentRoomData.waves.Count} của phòng '{currentRoomData.name}'");
 
-        foreach (var spawnInfo in currentWave.spawnPointsInWave)
-        {
-            if (spawnInfo.monsterToSpawn == null || spawnInfo.monsterToSpawn.monsterPrefab == null)
-            {
-                Debug.LogError("Dữ liệu spawn không hợp lệ, MonsterData hoặc Prefab bị thiếu!");
-                continue; // Bỏ qua điểm spawn này và tiếp tục
-            }
-
-            // --- THAY ĐỔI 2: Logic lấy vị trí spawn mới ---
-
-            // A. Kiểm tra xem chỉ số spawn có hợp lệ không
-            if (spawnInfo.spawnPointIndex < 0 || spawnInfo.spawnPointIndex >= roomSpawnPoints.Count)
-            {
-                Debug.LogError($"Lỗi! Chỉ số điểm spawn '{spawnInfo.spawnPointIndex}' không hợp lệ. RoomManager chỉ có {roomSpawnPoints.Count} điểm spawn. Vui lòng kiểm tra WaveData: '{currentWave.waveName}'");
-                continue; // Bỏ qua, không spawn
-            }
-
-            // B. Lấy Transform của điểm spawn từ danh sách
-            Transform spawnTransform = roomSpawnPoints[spawnInfo.spawnPointIndex];
-
-            // C. Dùng vị trí và hướng của điểm spawn đó để tạo quái vật
-            GameObject monsterInstance = Instantiate(
-                spawnInfo.monsterToSpawn.monsterPrefab,
-                spawnTransform.position, // Lấy vị trí từ Transform
-                spawnTransform.rotation, // Lấy hướng xoay từ Transform
-                transform
-            );
-            
-            // ... Phần thiết lập cho quái vật giữ nguyên ...
-            var enemyScript = monsterInstance.GetComponent<EnemyBase>();
-            if (enemyScript != null)
-            {
-                enemyScript.monsterData = spawnInfo.monsterToSpawn;
-                enemyScript.SetRoomManager(this);
-            }
-            activeMonsters.Add(monsterInstance);
-        }
+        // ✨ THAY ĐỔI 2: Chỉ cần một dòng để ra lệnh cho Spawner
+        waveSpawner.StartSpawningWave(currentWave);
     }
 
-    // ... các hàm còn lại giữ nguyên ...
+    // Hàm này được gọi bởi EnemyBase khi nó chết
     public void OnMonsterDefeated(GameObject monster)
     {
         if (!isRoomActive) return;
         if (activeMonsters.Contains(monster))
         {
             activeMonsters.Remove(monster);
-            CheckWaveCompletion();
+        }
+        
+        // Luôn kiểm tra xem có nên bắt đầu wave mới hoặc kết thúc phòng không
+        CheckRoomCompletion();
+    }
+    
+    // Hàm này được gọi bởi spawner khi một con quái được sinh ra
+    public void RegisterMonster(GameObject monster)
+    {
+        if (!activeMonsters.Contains(monster))
+        {
+            activeMonsters.Add(monster);
         }
     }
-    private void CheckWaveCompletion()
+
+    private void CheckRoomCompletion()
     {
+        // Nếu không còn quái vật nào trong phòng
         if (activeMonsters.Count == 0)
         {
-            StartCoroutine(WaveTransitionCoroutine());
+            // Và đã spawn hết các wave
+            if (currentWaveIndex >= currentRoomData.waves.Count - 1)
+            {
+                CompleteRoom();
+            }
+            else
+            {
+                // Nếu còn wave, bắt đầu wave tiếp theo
+                StartCoroutine(WaveTransitionCoroutine());
+            }
         }
     }
+
     private IEnumerator WaveTransitionCoroutine()
     {
-        if (currentWaveIndex >= currentRoomData.waves.Count - 1)
-        {
-            CompleteRoom();
-        }
-        else
-        {
-            yield return new WaitForSeconds(3f); // Giảm thời gian chờ để debug nhanh hơn
-            StartNextWave();
-        }
+        Debug.Log("Wave hoàn thành! Chuẩn bị cho wave tiếp theo...");
+        yield return new WaitForSeconds(3f);
+        StartNextWave();
     }
+
     private void CompleteRoom()
     {
         if (!isRoomActive) return;
         isRoomActive = false;
+        Debug.Log($"<color=yellow>PHÒNG HOÀN THÀNH!</color>");
         OnRoomCompleted?.Invoke();
     }
 }

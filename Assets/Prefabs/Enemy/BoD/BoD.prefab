@@ -241,6 +241,7 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: 87979c04aa9be6548953866ea4621f11, type: 2}
   attackHitboxes:
   - {fileID: 501722018345248117}
+  isHurt: 0
   visionRange: 2
   visionAngle: 360
   attackRange: 1
@@ -392,7 +393,7 @@ GameObject:
   - component: {fileID: 2872584203608719291}
   - component: {fileID: 5195851780271363673}
   - component: {fileID: 746526613650132288}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Hurtbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}

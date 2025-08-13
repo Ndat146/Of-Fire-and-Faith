@@ -89,8 +89,9 @@ PolygonCollider2D:
       - {x: -0.10254204, y: 0.12393063}
       - {x: 0.01440987, y: 0.054723486}
       - {x: 0.06197814, y: -0.039450258}
-      - {x: 0.001558438, y: -0.12929083}
-      - {x: 0.2759369, y: -0.21793419}
+      - {x: -0.22626099, y: -0.03760747}
+      - {x: -0.38211852, y: -0.19430709}
+      - {x: -0.101909846, y: -0.19292954}
       - {x: 0.3343146, y: -0.134197}
       - {x: 0.33717605, y: -0.014398761}
       - {x: 0.2522776, y: 0.1411972}
@@ -377,7 +378,7 @@ Transform:
   m_GameObject: {fileID: 8370974634431925655}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.198, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -551,6 +552,7 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: 41dc88744f5ca354fb85bfe400c758c0, type: 2}
   attackHitboxes:
   - {fileID: 2184665456212956545}
+  isHurt: 0
   visionRange: 2
   visionAngle: 360
   attackRange: 0.7
@@ -586,7 +588,7 @@ GameObject:
   - component: {fileID: 5385514678653207086}
   - component: {fileID: 883046319322725987}
   - component: {fileID: 8899681810449003478}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Hurtbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e89ff61ac95224792a015f410714c5, type: 3}
+  m_Name: Arcane Archer
+  m_EditorClassIdentifier: 
+  monsterName: 
+  monsterPrefab: {fileID: 1713113480360175820, guid: 1adb76ace09ef024196ceac7c9de9dbf, type: 3}
+  characterData: {fileID: 11400000, guid: 96e644c142a115048975bed206e558f1, type: 2}
+  skills:
+  - {fileID: 11400000, guid: 793e4c6bc690d4048b4e16a3b2da09bf, type: 2}
