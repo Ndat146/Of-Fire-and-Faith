@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &8009391436013720636
+--- !u!1 &2540623769647170447
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,10 +8,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4632504676611089872}
-  - component: {fileID: 3946103352025669119}
-  - component: {fileID: 8469121861645118501}
-  - component: {fileID: 2295987844699464308}
+  - component: {fileID: 877356116586132067}
+  - component: {fileID: 8837866628489890380}
+  - component: {fileID: 4174086708365015958}
+  - component: {fileID: 6033121522996065735}
   m_Layer: 0
   m_Name: LightCut
   m_TagString: Untagged
@@ -19,13 +19,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4632504676611089872
+--- !u!4 &877356116586132067
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8009391436013720636}
+  m_GameObject: {fileID: 2540623769647170447}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -34,13 +34,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!60 &3946103352025669119
+--- !u!60 &8837866628489890380
 PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8009391436013720636}
+  m_GameObject: {fileID: 2540623769647170447}
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
@@ -88,13 +88,13 @@ PolygonCollider2D:
       - {x: 0.14045435, y: -0.011850927}
       - {x: 0.14114578, y: 0.01056809}
   m_UseDelaunayMesh: 0
---- !u!114 &8469121861645118501
+--- !u!114 &4174086708365015958
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8009391436013720636}
+  m_GameObject: {fileID: 2540623769647170447}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 642fbf40ad9c47f4b98174266806941d, type: 3}
@@ -103,14 +103,17 @@ MonoBehaviour:
   speed: 0
   damage: 0
   knockbackForce: 0
---- !u!50 &2295987844699464308
+  lifetime: 3
+  knockbackAngle: 45
+  behaviour: 0
+--- !u!50 &6033121522996065735
 Rigidbody2D:
   serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8009391436013720636}
+  m_GameObject: {fileID: 2540623769647170447}
   m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0

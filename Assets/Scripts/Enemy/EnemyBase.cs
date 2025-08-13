@@ -8,14 +8,15 @@ public enum AIState
 {
     Idle,
     Chase,
-    Attack
+    Attack,
+    Flee
 }
 public class EnemyBase : CombatController // ✨ Kế thừa từ CombatController
 {
     [Header("AI Settings")]
     [SerializeField] private float visionRange = 10f;
     [SerializeField] [Range(0, 360)] private float visionAngle = 90f;
-    [SerializeField] private float attackRange = 2f;
+    [SerializeField] protected float attackRange = 2f;
     [SerializeField] private LayerMask visionObstacleLayer; // Layer của tường, đất...
 
     [Header("Enemy Skills")]
@@ -24,13 +25,13 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
     [SerializeField] private float attackCooldown = 2f;
     // Components
     protected Transform player;
-    private HealthSystem playerHealthSystem;
-    private Rigidbody2D rb;
+    protected HealthSystem playerHealthSystem;
+    protected Rigidbody2D rb;
     public AIState currentState; // Biến để theo dõi trạng thái hiện tại
 
 
     // State
-    private bool canAttack = true;
+    protected bool canAttack = true;
     private bool isPlayerInVision = false;
     private RoomManager roomManager; // Biến này vẫn giữ lại từ script gốc
 
@@ -44,6 +45,7 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
     {
         base.Awake();
         rb = GetComponent<Rigidbody2D>();
+        
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
         if (playerObj != null)
         {
@@ -56,23 +58,7 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
 
     protected override void Start()
     {
-        // Không gọi base.Start() vì Enemy sẽ lấy chỉ số từ MonsterData
-        if (monsterData != null)
-        {
-            InitializeFromData();
-        }
-        else
-        {
-            Debug.LogError($"Chưa gán MonsterData cho {gameObject.name}");
-        }
-
         DisableAllHitboxes();
-
-        if (player == null)
-        {
-            Debug.LogError("AI của Enemy không tìm thấy Player trong Scene!", this);
-            this.enabled = false;
-        }
     }
 
     // ♻️ Sửa đổi OnHitboxCollision để chỉ gây sát thương lên "Player"
@@ -87,11 +73,18 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
     // Giữ lại từ script cũ của bạn
     [Header("Data (From old script)")]
     public MonsterData monsterData;
-
-    public void InitializeFromData()
+    
+    public void Initialize(CharacterStats coreDataToUse, SkillData[] skillsToUse)
     {
-        this.stats = monsterData.characterData; // ✨ Lấy core data từ monster data
-        this.skills = monsterData.skills; // ✨ Lấy skills từ monster data
+        // Gán trực tiếp dữ liệu được truyền vào từ spawner
+        this.stats = coreDataToUse;
+        this.skills = skillsToUse;
+
+        if (this.stats == null)
+        {
+            Debug.LogError($"Lỗi: coreData chưa được gán cho {gameObject.name}");
+            return;
+        }
 
         healthSystem.Initialize(stats.maxHealth);
     }
@@ -149,7 +142,7 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
         // Sau khi đã quyết định, thực hiện hành động tương ứng
         SwitchState(currentState);
     }
-    private void SwitchState(AIState newState)
+    protected void SwitchState(AIState newState)
     {
         switch (newState)
         {
@@ -205,7 +198,7 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
     }
 
     // ✨ HÀM KIỂM TRA TẦM NHÌN HÌNH NÓN MỚI
-    private bool CheckPlayerInVision()
+    protected bool CheckPlayerInVision()
     {
         if (player == null) return false;
 

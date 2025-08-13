@@ -14,21 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   roomName: Room 1
   waves:
-  - waveName: 1 - 2
-    spawnPointsInWave:
-    - spawnPointIndex: 1
-      monsterToSpawn: {fileID: 11400000, guid: b0ca86a4e9af44540a1d681849fc3f6f, type: 2}
-    - spawnPointIndex: 2
-      monsterToSpawn: {fileID: 11400000, guid: b0ca86a4e9af44540a1d681849fc3f6f, type: 2}
-  - waveName: 1 - 1
-    spawnPointsInWave:
-    - spawnPointIndex: 0
-      monsterToSpawn: {fileID: 11400000, guid: 9a5d729a7c096d7438ccbb1f69e2796d, type: 2}
-    - spawnPointIndex: 1
-      monsterToSpawn: {fileID: 11400000, guid: 9a5d729a7c096d7438ccbb1f69e2796d, type: 2}
-    - spawnPointIndex: 2
-      monsterToSpawn: {fileID: 11400000, guid: 9a5d729a7c096d7438ccbb1f69e2796d, type: 2}
-  - waveName: 1 - 3
-    spawnPointsInWave:
-    - spawnPointIndex: 5
-      monsterToSpawn: {fileID: 11400000, guid: 311bbf6b7727164478f4eaee388dd43c, type: 2}
+  - waveName: "Circle K l\xE0 Oke"
+    monstersInWave:
+    - monsterData: {fileID: 11400000, guid: 657964ac794547949b6d81bfdfed5230, type: 2}
+      count: 10
+  - waveName: Oge
+    monstersInWave:
+    - monsterData: {fileID: 11400000, guid: b0ca86a4e9af44540a1d681849fc3f6f, type: 2}
+      count: 1
+    - monsterData: {fileID: 11400000, guid: 9a5d729a7c096d7438ccbb1f69e2796d, type: 2}
+      count: 10
+  - waveName: "Circle K l\xE0 Oke"
+    monstersInWave:
+    - monsterData: {fileID: 11400000, guid: b0ca86a4e9af44540a1d681849fc3f6f, type: 2}
+      count: 10
+    - monsterData: {fileID: 11400000, guid: 9a5d729a7c096d7438ccbb1f69e2796d, type: 2}
+      count: 10
