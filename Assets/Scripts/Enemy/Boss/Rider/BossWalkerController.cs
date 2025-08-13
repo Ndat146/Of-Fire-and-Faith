@@ -90,7 +90,6 @@ public class BossWalkerController : BossController
         GameObject horse = ObjectPool.Instance.SpawnFromPool("Horse", spawnPos, Quaternion.identity);
         if (horse != null)
         {
-            horse.transform.SetParent(ObjectPool.Instance.transform);
 
             var horseProj = horse.GetComponent<HorseProjectile>();
             if (horseProj != null)
