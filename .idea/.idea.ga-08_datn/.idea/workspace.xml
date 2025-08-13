@@ -6,33 +6,52 @@
   <component name="ChangeListManager">
     <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="Add Skull Wolf">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/BoD/BoD Skill.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/BoD/BoD Skill.controller" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Skull Wolf/Skull Wolf.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Skull Wolf/Skull Wolf.controller" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Room/Room1.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Room/Room1.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Horizontal 1.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Horizontal 1.png.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Horizontal 2.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Horizontal 2.png.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Horizontal 3.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Horizontal 3.png.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Vertical 01.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Vertical 01.png.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Vertical 02.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Vertical 02.png.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Vertical 03.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Smear VFX 01/Smear 01 Vertical 03.png.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Player.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Player.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Damageable/Projectile.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/Projectile.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Bring of dead.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Bring of dead/BringOfDeadEnemy.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Bring of dead/BringOfDeadEnemy.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Knight.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Knight/Knight.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Knight/Knight.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Arcane Acrcher/projectile.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Arcane Acrcher/projectile.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Attack 1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Attack 1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Attack 2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Attack 2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Dash.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Dash.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Death.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Death.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Fall.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Fall.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Hurt.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Hurt.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Idle.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Idle.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Jump.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Jump.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Run.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Run.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/projectile.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/projectile.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/ATTACK.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/ATTACK.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/DEATH.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/DEATH.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/FLYING.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/FLYING.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/HURT.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/HURT.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/IDLE.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/IDLE.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/NIght Bone/NightBorne.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/NIght Bone/NightBorne.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer 2/Necromancer_creativekind-Sheet.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer 2/Necromancer_creativekind-Sheet.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Attack/spr_NecromancerAttackEffectWithBkg_strip47.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Attack/spr_NecromancerAttackEffectWithBkg_strip47.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Attack/spr_NecromancerAttackEffect_strip47.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Attack/spr_NecromancerAttackEffect_strip47.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Attack/spr_NecromancerAttackWithEffectWithBkg_strip47.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Attack/spr_NecromancerAttackWithEffectWithBkg_strip47.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Attack/spr_NecromancerAttackWithEffect_strip47.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Attack/spr_NecromancerAttackWithEffect_strip47.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Attack/spr_NecromancerAttackWithoutEffectWithBkg_strip47.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Attack/spr_NecromancerAttackWithoutEffectWithBkg_strip47.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Attack/spr_NecromancerAttackWithoutEffect_strip47.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Attack/spr_NecromancerAttackWithoutEffect_strip47.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Death/spr_NecromancerDeathWithBkg_strip52.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Death/spr_NecromancerDeathWithBkg_strip52.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Death/spr_NecromancerDeath_strip52.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Death/spr_NecromancerDeath_strip52.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/GetHit/spr_NecromancerGetHitEffectWithBkg_strip9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/GetHit/spr_NecromancerGetHitEffectWithBkg_strip9.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/GetHit/spr_NecromancerGetHitEffect_strip9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/GetHit/spr_NecromancerGetHitEffect_strip9.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/GetHit/spr_NecromancerGetHitWithBkg_strip9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/GetHit/spr_NecromancerGetHitWithBkg_strip9.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/GetHit/spr_NecromancerGetHitWithoutEffectWithBkg_strip9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/GetHit/spr_NecromancerGetHitWithoutEffectWithBkg_strip9.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/GetHit/spr_NecromancerGetHitWithoutEffect_strip9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/GetHit/spr_NecromancerGetHitWithoutEffect_strip9.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/GetHit/spr_NecromancerGetHit_strip9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/GetHit/spr_NecromancerGetHit_strip9.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Idle/spr_NecromancerIdleWithBkg_strip50.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Idle/spr_NecromancerIdleWithBkg_strip50.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Idle/spr_NecromancerIdle_strip50.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Idle/spr_NecromancerIdle_strip50.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Jump/spr_NecromancerIdle_strip50.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Jump/spr_NecromancerIdle_strip50.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Jump/spr_NecromancerJumpWithBkg_strip12.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Jump/spr_NecromancerJumpWithBkg_strip12.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Spawn/spr_NecromancerSpawnWithBkg_strip20.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Spawn/spr_NecromancerSpawnWithBkg_strip20.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Spawn/spr_NecromancerSpawn_strip20.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Spawn/spr_NecromancerSpawn_strip20.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Walk/spr_NecromancerWalkWithBkg_strip10.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Walk/spr_NecromancerWalkWithBkg_strip10.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Walk/spr_NecromancerWalk_strip10.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Necromancer/Walk/spr_NecromancerWalk_strip10.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaPortrait1(NOBG)4.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaPortrait1(NOBG)4.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaPortrait1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaPortrait1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaPortrait3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/JoannaD'ArcIII_v1.81/JoannaPortrait3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/UI Slider/HPbar.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/UI Slider/HPbar.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/UI Slider/XPBar.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/UI Slider/XPBar.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/UI Slider/characterHPbar1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/UI Slider/characterHPbar1.png.meta" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,6 +65,7 @@
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="UPDATE_TYPE" value="REBASE" />
   </component>
   <component name="GitLabMergeRequestFiltersHistory">{
   &quot;lastFilter&quot;: {
@@ -83,20 +103,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;toi-yeu-game-dev&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "dart.analysis.tool.window.visible": "false",
+    "git-widget-placeholder": "Dev",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.1.3f1\Editor\Unity.exe" />

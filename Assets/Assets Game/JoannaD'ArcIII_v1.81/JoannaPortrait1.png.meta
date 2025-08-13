@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      JoannaPortrait1_0: -3653993294886338857
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
