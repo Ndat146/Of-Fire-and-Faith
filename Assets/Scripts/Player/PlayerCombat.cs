@@ -26,6 +26,8 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     [Header("Skill Specifics")]
     [SerializeField] private Transform projectileSpawnPoint;
     
+    public Transform overheadSpawnPoint;
+
     // Components
     private PlayerMovement movement;
 
@@ -152,9 +154,7 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
         Projectile projectile = projGO.GetComponent<Projectile>();
         if (projectile != null)
         {
-            // Không cần truyền speed nữa vì chúng ta đã dùng velocity
-            // projectile.speed = currentSkill.projectileSpeed; 
-        
+            projectile.owner = this.gameObject;
             projectile.damage = Mathf.RoundToInt(stats.baseAttackDamage * currentSkill.damageMultiplier);
             projectile.knockbackForce = currentSkill.knockbackForce;
             projectile.lifetime = currentSkill.projectileLifetime;

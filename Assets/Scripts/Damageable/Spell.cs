@@ -37,16 +37,33 @@ public class Spell : MonoBehaviour
     // Hàm này sẽ được gọi khi có đối tượng khác đi vào Trigger
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // Nếu đã gây sát thương rồi thì không làm gì cả
+        // ✨ DEBUG 1: KIỂM TRA XEM VA CHẠM CÓ ĐƯỢC GHI NHẬN KHÔNG?
+        // Dòng này sẽ cho chúng ta biết tia sét đã va chạm với cái gì.
+        Debug.Log($"<color=cyan>Tia sét đã va chạm với: {other.gameObject.name} (Tag: {other.tag})</color>");
+
         if (hasDamaged) return;
 
-        // Kiểm tra xem có phải là Hurtbox của Player không
-        Hurtbox hurtbox = other.GetComponent<Hurtbox>();
-        if (hurtbox != null && hurtbox.gameObject.CompareTag("Player")) // Hoặc tag của Player
+        // ✨ DEBUG 2: KIỂM TRA TAG
+        // Chúng ta đang tìm kiếm tag "PlayerHurtbox". Hãy đảm bảo nó khớp 100%.
+        if (other.CompareTag("PlayerHurtbox")) 
         {
-            Debug.Log($"Tia sét đánh trúng Player, gây {damage} sát thương!");
-            hurtbox.healthSystem.TakeDamage(damage);
-            hasDamaged = true; // Đánh dấu là đã gây sát thương
+            Debug.Log("<color=green>Đã tìm thấy đối tượng có tag 'PlayerHurtbox'!</color>");
+            
+            Hurtbox hurtbox = other.GetComponent<Hurtbox>();
+            if (hurtbox != null)
+            {
+                Debug.Log("<color=green>Đã lấy được component Hurtbox!</color>");
+                
+                // Gây sát thương
+                hurtbox.healthSystem.TakeDamage(damage);
+                hasDamaged = true; 
+                Debug.Log($"<color=red>ĐÃ GÂY {damage} SÁT THƯƠNG CHO PLAYER!</color>");
+            }
+            else
+            {
+                // ✨ DEBUG 3: NẾU KHÔNG TÌM THẤY SCRIPT HURTBOX
+                Debug.LogError($"LỖI: Đối tượng '{other.gameObject.name}' có tag 'PlayerHurtbox' nhưng lại không có script Hurtbox.cs!", other.gameObject);
+            }
         }
     }
 

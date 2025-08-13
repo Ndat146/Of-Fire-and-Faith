@@ -1,85 +1,74 @@
-﻿using System.Collections.Generic;
+﻿// File: LevelManager.cs
 using UnityEngine;
+using System.Collections.Generic;
 
 public class LevelManager : MonoBehaviour
 {
-    [Header("Room Data")]
-    [Tooltip("Danh sách các 'công thức' phòng cho màn chơi này")]
-    public List<RoomData> levelRooms;
+    [Header("Room Prefabs")]
+    [Tooltip("Kéo các PREFAB phòng hoàn chỉnh của bạn vào đây theo đúng thứ tự")]
+    public List<GameObject> levelRoomPrefabs;
 
-    // THAY ĐỔI 1: Thêm danh sách để chứa các nhóm điểm spawn
-    [Header("Room Scene Setup")]
-    [Tooltip("Danh sách các GameObject cha chứa các điểm spawn. PHẢI CÙNG THỨ TỰ VÀ SỐ LƯỢNG với 'Level Rooms'")]
-    public List<Transform> roomSpawnPointGroups;
-
-    [Header("Prefabs")]
-    [Tooltip("Prefab chứa script RoomManager để tạo ra mỗi phòng")]
-    public GameObject roomManagerPrefab;
+    [Header("Spawn Settings")]
+    [Tooltip("Vị trí mà các phòng sẽ được tạo ra trong Scene")]
+    public Transform roomSpawnAnchor;
 
     private int currentRoomIndex = -1;
-    private RoomManager currentRoomManager;
+    private GameObject currentRoomInstance;
 
     void Start()
     {
+        // Đăng ký lắng nghe sự kiện khi một phòng được hoàn thành
         RoomManager.OnRoomCompleted += GoToNextRoom;
-        if (AudioManager.Instance != null)
-        {
-            // Dừng bản nhạc của Main Menu
-            AudioManager.Instance.Stop("Background Main Menu");
-            // Bắt đầu phát bản nhạc của Gameplay
-            AudioManager.Instance.Play("Background Gameplay");
-        }
-        // THAY ĐỔI 2: Thêm một bước kiểm tra để đảm bảo thiết lập đúng
-        if (levelRooms.Count != roomSpawnPointGroups.Count)
-        {
-            Debug.LogError("LỖI CẤU HÌNH: Số lượng 'Level Rooms' và 'Room Spawn Point Groups' trong LevelManager không bằng nhau!");
-            return;
-        }
 
+        // Bắt đầu với phòng đầu tiên
         GoToNextRoom();
     }
 
     void OnDestroy()
     {
+        // Luôn hủy đăng ký sự kiện để tránh lỗi
         RoomManager.OnRoomCompleted -= GoToNextRoom;
     }
 
     public void GoToNextRoom()
     {
-        if (currentRoomManager != null)
+        // 1. Nếu có một phòng cũ, hãy phá hủy nó
+        if (currentRoomInstance != null)
         {
-            Destroy(currentRoomManager.gameObject);
+            Destroy(currentRoomInstance);
         }
 
         currentRoomIndex++;
 
-        if (currentRoomIndex >= levelRooms.Count)
+        // 2. Kiểm tra xem đã hoàn thành tất cả các phòng chưa
+        if (currentRoomIndex >= levelRoomPrefabs.Count)
         {
             CompleteLevel();
             return;
         }
 
-        // Tạo ra RoomManager từ prefab
-        GameObject roomManagerObj = Instantiate(roomManagerPrefab, transform.position, Quaternion.identity);
-        currentRoomManager = roomManagerObj.GetComponent<RoomManager>();
-        
-        if (currentRoomManager != null)
-        {
-            // THAY ĐỔI 3: Lấy thông tin phòng VÀ nhóm điểm spawn tương ứng
-            RoomData nextRoomData = levelRooms[currentRoomIndex];
-            Transform spawnGroupForThisRoom = roomSpawnPointGroups[currentRoomIndex];
+        // 3. Lấy prefab của phòng tiếp theo từ danh sách
+        GameObject nextRoomPrefab = levelRoomPrefabs[currentRoomIndex];
 
-            // Giao cả hai thông tin này cho RoomManager
-            currentRoomManager.InitializeRoom(nextRoomData, spawnGroupForThisRoom);
+        // 4. Tạo ra một thực thể của phòng đó tại vị trí đã định
+        if (nextRoomPrefab != null)
+        {
+            Vector3 spawnPosition = roomSpawnAnchor != null ? roomSpawnAnchor.position : Vector3.zero;
+            currentRoomInstance = Instantiate(nextRoomPrefab, spawnPosition, Quaternion.identity);
+            Debug.Log($"<color=green>Đã tạo phòng: {currentRoomInstance.name}</color>");
         }
         else
         {
-            Debug.LogError("Prefab của RoomManager không chứa script RoomManager!");
+            Debug.LogError($"Prefab phòng tại vị trí {currentRoomIndex} trong LevelManager bị thiếu!");
         }
     }
 
     private void CompleteLevel()
     {
         Debug.Log("CHÚC MỪNG! BẠN ĐÃ HOÀN THÀNH MÀN CHƠI!");
+        // Ở đây bạn có thể gọi màn hình chiến thắng, v.v.
+        
+        // Tắt event đi để tránh lỗi khi restart
+        RoomManager.OnRoomCompleted -= GoToNextRoom;
     }
 }

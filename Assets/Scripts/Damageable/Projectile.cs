@@ -13,6 +13,7 @@ public class Projectile : MonoBehaviour
     public ProjectileBehaviour behaviour; // Biến để quyết định hành vi
     private Rigidbody2D rb;
     private List<Rigidbody2D> pushedEnemies = new List<Rigidbody2D>(); // Danh sách các kẻ địch đang bị đẩy
+    public GameObject owner; // Ai đã bắn ra viên đạn này?
 
     private void Awake()
     {
@@ -26,22 +27,38 @@ public class Projectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.CompareTag("Enemy")) return; // Nếu không phải Enemy thì bỏ qua
+        // Lấy HealthSystem từ đối tượng va chạm để tìm ra "gốc" của nó
+        HealthSystem health = other.GetComponentInParent<HealthSystem>();
 
-        // Sử dụng switch để chọn hành vi dựa trên giá trị được truyền vào
-        switch (behaviour)
+        // Nếu không có HealthSystem (ví dụ: va vào tường), bỏ qua
+        if (health == null) return;
+
+        // ✨ KIỂM TRA QUAN TRỌNG NHẤT
+        // Nếu đối tượng va chạm chính là chủ nhân, không làm gì cả và thoát ra ngay
+        if (health.gameObject == owner)
         {
-            // ===== TRƯỜNG HỢP 1: TÁC ĐỘNG TỨC THỜI (GIỐNG NHƯ CŨ) =====
-            case ProjectileBehaviour.Impact:
-                HandleImpact(other);
-                Destroy(gameObject); // Hủy projectile ngay sau khi va chạm
-                break;
+            return;
+        }
+        
+        // Ngăn chặn "friendly fire" giữa các kẻ địch với nhau
+        if (owner != null && owner.CompareTag("Enemy") && other.CompareTag("Enemy"))
+        {
+            return;
+        }
 
-            // ===== TRƯỜNG HỢP 2: ĐẨY ĐI THEO ĐƯỜNG BAY =====
-            case ProjectileBehaviour.Push:
-                HandlePush(other);
-                // Không hủy projectile, để nó tiếp tục bay
-                break;
+        // Logic xử lý va chạm chỉ chạy khi mục tiêu không phải là chủ nhân
+        if (other.CompareTag("Enemy") || other.CompareTag("PlayerHurtbox"))
+        {
+            switch (behaviour)
+            {
+                case ProjectileBehaviour.Impact:
+                    HandleImpact(other);
+                    Destroy(gameObject);
+                    break;
+                case ProjectileBehaviour.Push:
+                    HandlePush(other);
+                    break;
+            }
         }
     }
 
