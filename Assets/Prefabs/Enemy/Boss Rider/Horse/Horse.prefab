@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 4350076943363840997}
   - component: {fileID: 4095245869535792583}
   - component: {fileID: 8149326167140244365}
-  - component: {fileID: 7625605117027657726}
   m_Layer: 0
   m_Name: Horse
   m_TagString: Horse
@@ -201,15 +200,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 8
   lifeTime: 5
---- !u!114 &7625605117027657726
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5906965920778137457}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 87b2cf5d90f64dba83ee153dcd54f357, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

@@ -26,11 +26,6 @@ public class Bullet : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
         GetComponent<Collider2D>().enabled = true;
 
-        // 👇 Gắn lại parent là ObjectPoolManager (nếu cần)
-        if (transform.parent != ObjectPool.Instance.transform)
-        {
-            transform.SetParent(ObjectPool.Instance.transform);
-        }
     }
 
     public void Fire(Vector2 shotDirection, IAttackResponder shooter)

@@ -15,6 +15,7 @@ public class HorseProjectile : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         GetComponent<Collider2D>().isTrigger = true;
+
     }
 
     void OnEnable()
@@ -23,11 +24,7 @@ public class HorseProjectile : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
         GetComponent<Collider2D>().enabled = true;
 
-        // 👉 Set parent về ObjectPool (nếu cần tổ chức hierarchy)
-        if (transform.parent != ObjectPool.Instance.transform)
-        {
-            transform.SetParent(ObjectPool.Instance.transform);
-        }
+       
     }
 
     public void Launch(Vector2 direction, IAttackResponder shooter)
@@ -43,11 +40,11 @@ public class HorseProjectile : MonoBehaviour
         rb.linearVelocity = direction.normalized * speed;
         timer = 0f;
 
-        // 👉 Xoay mặt theo hướng chạy
         SpriteRenderer sr = GetComponent<SpriteRenderer>();
         if (sr != null)
         {
-            sr.flipX = direction.x < 0;
+            // 👉 Flip ngựa theo hướng nó chạy
+            sr.flipX = (direction.x < 0);
         }
     }
 

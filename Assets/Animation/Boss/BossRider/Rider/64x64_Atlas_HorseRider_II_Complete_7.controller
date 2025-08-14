@@ -15,6 +15,9 @@ MonoBehaviour:
   speed: 5
   shootInterval: 1
   moveDistance: 5
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1101 &-3440615341005600563
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -339,6 +342,9 @@ MonoBehaviour:
   speed: 3
   shootInterval: 1
   moveDistance: 5
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!1101 &7141971078754451705
 AnimatorStateTransition:
   m_ObjectHideFlags: 1

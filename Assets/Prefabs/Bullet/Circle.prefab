@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 3991278358380046955}
   - component: {fileID: 8946922191763525177}
   - component: {fileID: 585955489221519668}
-  - component: {fileID: 6733554573025107866}
   m_Layer: 0
   m_Name: Circle
   m_TagString: Bullet
@@ -168,15 +167,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 15
   lifeTime: 3
---- !u!114 &6733554573025107866
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1895039654995322317}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 87b2cf5d90f64dba83ee153dcd54f357, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

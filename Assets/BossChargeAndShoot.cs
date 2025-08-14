@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using static UnityEngine.UI.Image;
 
 public class BossChargeAndShoot : StateMachineBehaviour
 {
@@ -15,6 +16,7 @@ public class BossChargeAndShoot : StateMachineBehaviour
     private Rigidbody2D rb;
     private Transform bossTransform;
     private Transform player;
+    [SerializeField] private LayerMask groundLayer; // ✨ Layer chứa tường/ground
 
     // THÊM MỚI: Biến để lưu trữ tham chiếu đến "chủ nhân"
     private IAttackResponder bossResponder;
@@ -69,7 +71,22 @@ public class BossChargeAndShoot : StateMachineBehaviour
     {
         if (!initialized) return;
 
-        // Di chuyển (giữ nguyên logic cũ)
+        // Kiểm tra va chạm phía trước
+        float checkDistance = 0.5f;
+        Vector2 origin = bossTransform.position + (Vector3.right * moveDirection * 0.6f); // 0.6f = nửa thân boss + khoảng cách
+        Vector2 dir = Vector2.right * moveDirection;
+
+        RaycastHit2D hit = Physics2D.Raycast(origin, dir, checkDistance, groundLayer);
+        Debug.DrawRay(origin, dir * checkDistance, Color.red);
+        if (hit.collider != null)
+        {
+            Debug.Log("⚠️ Boss charge chạm tường, dừng charge!");
+            rb.linearVelocity = Vector2.zero;
+            animator.SetTrigger("ChargeDone");
+            return;
+        }
+
+        // Di chuyển bình thường
         float newX = bossTransform.position.x + moveDirection * speed * Time.deltaTime;
         if ((moveDirection == 1 && newX >= targetX) || (moveDirection == -1 && newX <= targetX))
         {
@@ -83,15 +100,13 @@ public class BossChargeAndShoot : StateMachineBehaviour
         shootTimer += Time.deltaTime;
         if (shootTimer >= shootInterval)
         {
-            // GỌI HÀM BẮN ĐẠN ĐÃ ĐƯỢC SỬA
             ShootSpread();
             shootTimer = 0f;
         }
 
-        // Lật mặt (giữ nguyên logic cũ)
+        // Lật mặt
         if (player != null)
         {
-            // Hướng mặt theo hướng di chuyển sẽ mượt hơn
             Vector3 scale = bossTransform.localScale;
             scale.x = moveDirection * Mathf.Abs(scale.x);
             bossTransform.localScale = scale;

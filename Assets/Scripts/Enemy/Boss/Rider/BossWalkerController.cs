@@ -68,15 +68,15 @@ public class BossWalkerController : BossController
 
         horseSpawnPositions = new Vector3[horseSpawnPoints.Length];
 
-        float y = transform.position.y;  // Lấy Y theo boss
-
         // Gán vị trí spawn dựa trên X chỉnh trong Inspector, Y lấy theo boss, Z = 0
-        horseSpawnPositions[0] = new Vector3(leftSpawnX, y, 0);
-        horseSpawnPositions[1] = new Vector3(rightSpawnX, y, 0);
+        for (int i = 0; i < horseSpawnPoints.Length; i++)
+        {
+            // 👉 Lưu đúng vị trí của các điểm spawn trong Editor
+            horseSpawnPositions[i] = horseSpawnPoints[i].position;
 
-        // Đồng thời update vị trí Transform trong hierarchy để dễ nhìn và chỉnh sửa
-        horseSpawnPoints[0].position = horseSpawnPositions[0];
-        horseSpawnPoints[1].position = horseSpawnPositions[1];
+            // 👉 Tách khỏi boss sau khi đã lưu vị trí để không bị boss di chuyển kéo theo
+            horseSpawnPoints[i].SetParent(null);
+        }
 
         spawnPointsInitialized = true;
     }
@@ -105,6 +105,11 @@ public class BossWalkerController : BossController
             if (horseProj != null)
             {
                 Vector2 direction = (player.position.x > spawnPos.x) ? Vector2.right : Vector2.left;
+
+                // Xác định boss đang quay mặt sang trái hay phải
+                bool bossFacingLeft = (transform.localScale.x < 0);
+
+                // Truyền trạng thái bossFacingLeft xuống HorseProjectile
                 horseProj.Launch(direction, this);
             }
             else
