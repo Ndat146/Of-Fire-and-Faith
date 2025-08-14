@@ -54,6 +54,10 @@ public class ObjectPool : MonoBehaviour
         objectToSpawn.transform.position = position;
         objectToSpawn.transform.rotation = rotation;
 
+        var poolable = objectToSpawn.GetComponent<IPoolable>();
+        Debug.Log($"🎯 SpawnFromPool: {tag}, got IPoolable? {poolable != null}");
+        poolable?.OnSpawn();
+
 
         poolDictionary[tag].Enqueue(objectToSpawn);
 

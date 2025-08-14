@@ -81,7 +81,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bossPrefab: {fileID: 5487227576152621620, guid: 71e643d4541b4cd4dbb5e3a180fed93f, type: 3}
-  horsePrefab: {fileID: 5906965920778137457, guid: 990d6571c6cda6142b1e84ddad58d7d2, type: 3}
+  horsePrefab: {fileID: 5906965920778137457, guid: d64f10cfb105e8f47a42dce2fa46454a, type: 3}
 --- !u!1107 &-236458599813857879
 AnimatorStateMachine:
   serializedVersion: 6

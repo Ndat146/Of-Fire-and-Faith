@@ -45,7 +45,12 @@ public class BossWalkerController : BossController
         attackTimer += Time.deltaTime;
         if (attackTimer >= attackInterval)
         {
-            if (attackIndex == 0) SpawnHorse();
+            currentSkill = walkerSkills[attackIndex];
+            if (attackIndex == 0)
+            {
+                currentSkill = walkerSkills[0];
+                SpawnHorse();
+            };
             // else anim.SetTrigger("Slash");
 
             //attackIndex = (attackIndex + 1) % skills.Length;  // Nếu muốn vòng lại
@@ -75,7 +80,10 @@ public class BossWalkerController : BossController
 
         spawnPointsInitialized = true;
     }
-
+    public override void OnHitboxCollision(Hurtbox hurtbox)
+    {
+        base.OnHitboxCollision(hurtbox);
+    }
     private void SpawnHorse()
     {
         if (horseSpawnPositions == null || horseSpawnPositions.Length == 0)
@@ -88,6 +96,8 @@ public class BossWalkerController : BossController
         currentSpawnIndex = (currentSpawnIndex + 1) % horseSpawnPositions.Length;
 
         GameObject horse = ObjectPool.Instance.SpawnFromPool("Horse", spawnPos, Quaternion.identity);
+        Debug.Log("🐎 BossWalker spawning horse via pool now.");
+
         if (horse != null)
         {
 

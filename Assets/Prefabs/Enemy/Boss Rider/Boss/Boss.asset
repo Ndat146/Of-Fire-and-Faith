@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: Boss
   m_EditorClassIdentifier: 
   monsterName: 
-  monsterPrefab: {fileID: 5167379947060801319, guid: 71e643d4541b4cd4dbb5e3a180fed93f, type: 3}
+  monsterPrefab: {fileID: 5487227576152621620, guid: 71e643d4541b4cd4dbb5e3a180fed93f, type: 3}
   characterData: {fileID: 11400000, guid: 0287135f8e8c84f4b9bde3534e96b945, type: 2}
   skills:
-  - {fileID: 11400000, guid: 152ad7f591b2b5841b15c981c88c525f, type: 2}
-  - {fileID: 11400000, guid: 5a1e0d6f6b97ab348b32ba4eb849b775, type: 2}
+  - {fileID: 11400000, guid: 92f97500c20dbf547b03e2201ce2c6a8, type: 2}

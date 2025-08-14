@@ -29,6 +29,8 @@ public class BossDismount : StateMachineBehaviour
 
         // 2. Spawn ngựa
         GameObject horse = GameObject.Instantiate(horsePrefab, spawnPos, Quaternion.identity);
+        horse.layer = LayerMask.NameToLayer("Enemy");
+        Destroy(horse, 5f);
 
         // 3. Ngựa chạy
         HorseProjectile horseScript = horse.GetComponent<HorseProjectile>();

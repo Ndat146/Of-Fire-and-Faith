@@ -345,7 +345,8 @@ MonoBehaviour:
   bulletPrefab: {fileID: 0}
   shootPoint: {fileID: 0}
   monsterData: {fileID: 11400000, guid: 57fb8ff646ad5b44f91044aebe75ee9c, type: 2}
-  walkerSkills: []
+  walkerSkills:
+  - {fileID: 11400000, guid: 92f97500c20dbf547b03e2201ce2c6a8, type: 2}
   attackInterval: 4
   horseSpawnPoints:
   - {fileID: 7610373343663846123}
@@ -363,7 +364,7 @@ GameObject:
   - component: {fileID: 2244233784912066482}
   - component: {fileID: 1726025596526781856}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: obj pool
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
