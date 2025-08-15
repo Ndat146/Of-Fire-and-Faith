@@ -6,8 +6,4 @@ public class AttackStateBehaviour : StateMachineBehaviour
     {
         animator.SetLayerWeight(1, 1f);
     }
-    // override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-    // {
-    //     animator.SetLayerWeight(1, 0f);
-    // }
 }

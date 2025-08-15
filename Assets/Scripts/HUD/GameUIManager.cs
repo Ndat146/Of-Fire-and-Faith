@@ -16,6 +16,8 @@ public class GameUIManager : MonoBehaviour
     private float elapsedTime;
     private int currentRoom;
     private bool isGameActive;
+    public event System.Action<HealthSystem> OnPlayerRegistered;
+    private HealthSystem playerHealthSystem;
 
     private void Awake()
     {
@@ -107,5 +109,11 @@ public class GameUIManager : MonoBehaviour
             roomText.transform.DOKill();
             roomText.transform.DOPunchScale(Vector3.one * 0.1f, 0.3f, 1, 0.5f);
         }
+    }
+    public void RegisterPlayer(HealthSystem healthSystem)
+    {
+        playerHealthSystem = healthSystem;
+        OnPlayerRegistered?.Invoke(playerHealthSystem); // Phát tín hiệu cho các UI khác
+        Debug.Log("<color=lightblue>[GameUIManager] Player's HealthSystem đã được đăng ký!</color>");
     }
 }
