@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e89ff61ac95224792a015f410714c5, type: 3}
+  m_Name: Flying Demon
+  m_EditorClassIdentifier: 
+  monsterName: 
+  monsterPrefab: {fileID: 2453195168749372457, guid: ff9e1f34de8572a4f9f1a824ddaf544b, type: 3}
+  characterData: {fileID: 11400000, guid: 18e00bf8497d5164cbd9be1a57dd91d1, type: 2}
+  isFlying: 1
+  skills:
+  - {fileID: 11400000, guid: 596784573f9b1f74e904905b194f8e9b, type: 2}

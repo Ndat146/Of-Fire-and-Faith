@@ -27,3 +27,5 @@ MonoBehaviour:
   healAmount: 0
   attackBuffMultiplier: 0
   buffDuration: 0
+  slowMultiplier: 1
+  slowDuration: 0

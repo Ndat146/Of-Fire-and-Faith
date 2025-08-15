@@ -4,18 +4,31 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="Fix Bug Heavy Air Attack">
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="fix bug Spell BoD ko gây dmg cho player&#10;fix bug ko chuyển wave">
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/FlyingEnemy.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/FlyingEnemy.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/BoD/BoD Spell.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/BoD/BoD Spell.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Player/Joanna.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Player/Joanna.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Damageable/AttackHitbox.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/AttackHitbox.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Damageable/CombatController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/CombatController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Damageable/HealthSystem.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/HealthSystem.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Damageable/Spell.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/Spell.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/StateDebugLogger.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/StateDebugLogger.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/Fall_Loop.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/Fall_Loop.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/Jump_ApexLoop.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/Jump_ApexLoop.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/Jump_StartUp.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/Jump_StartUp.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/LandHard.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/LandHard.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/Land_Impact.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/Land_Impact.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Knight/Knight1.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Knight/Knight1.controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Neggeromancer/Hurt.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Neggeromancer/Hurt.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Skull Wolf/Skull Wolf.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Skull Wolf/Skull Wolf.controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/ATTACK.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/ATTACK.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/DEATH.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/DEATH.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/FLYING.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/FLYING.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/HURT.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/HURT.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/IDLE.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Flying Demon 2D Pixel Art/with_outline/IDLE.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/BoD/BoD Spell.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/BoD/BoD Spell.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/Joanna.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Joanna/Joanna.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Room/Room1.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Room/Room1.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Knight.prefab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Knight.prefab.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Room.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Room.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/MonsterData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/MonsterData.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Room/RandomWaveSpawner.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Room/RandomWaveSpawner.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Room/RoomManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Room/RoomManager.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -290,7 +303,15 @@
       <option name="project" value="LOCAL" />
       <updated>1755252750054</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="fix bug Spell BoD ko gây dmg cho player&#10;fix bug ko chuyển wave">
+      <option name="closed" value="true" />
+      <created>1755267707925</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1755267707925</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -331,7 +352,8 @@
     <MESSAGE value="di ngu2" />
     <MESSAGE value="loi Skulll wolf khong gay sat thuong" />
     <MESSAGE value="Fix Bug Heavy Air Attack" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fix Bug Heavy Air Attack" />
+    <MESSAGE value="fix bug Spell BoD ko gây dmg cho player&#10;fix bug ko chuyển wave" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix bug Spell BoD ko gây dmg cho player&#10;fix bug ko chuyển wave" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
