@@ -22,7 +22,6 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     [SerializeField] private SkillData healSkill;
     [Tooltip("Gán asset SkillData cho chiêu buff vào đây")]
     [SerializeField] private SkillData buffSkill;
-    private Dictionary<SkillData, float> skillCooldowns = new Dictionary<SkillData, float>();
     [Header("Skill Specifics")]
     [SerializeField] private Transform projectileSpawnPoint;
     
@@ -99,8 +98,9 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     public void UseProjectileSkill()
     {
         if (!PlayerInputManager.isInputEnabled) return;
-        // ExecuteSkill sẽ tự động kiểm tra cooldown và các điều kiện khác
         ExecuteSkill(projectileSkill);
+        HandleSpecialSkillEffects(projectileSkill);
+
     }
     
     public void UseHolySlashSkill()
@@ -166,10 +166,7 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     // Gọi hàm này từ Input System khi bấm nút Đánh Thường
     public void OnLightAttack()
     {
-        if (!PlayerInputManager.isInputEnabled) return;
-        if (IsDead) return;
-        
-        if (isAttacking) return;
+        if (!PlayerInputManager.isInputEnabled || IsDead || isAttacking) return;
         
         if (movement.isGrounded)
         {
@@ -178,6 +175,7 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
         else
         {
             ExecuteSkill(airLightAttack);
+            HandleSpecialSkillEffects(airLightAttack);
         }
     }
 
@@ -197,34 +195,11 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
         }
     }
     #endregion
-
-    #region Attack Logic
-    protected override void ExecuteSkill(SkillData skill)
-    {
-        if (IsDead || skill == null || isAttacking) return;
-        if (skillCooldowns.ContainsKey(skill))
-        {
-            if (Time.time < skillCooldowns[skill])
-            {
-                Debug.Log($"Skill '{skill.skillName}' đang trong thời gian hồi chiêu!");
-                return; // Skill đang cooldown, không thực hiện
-            }
-        }
-
-        // Cập nhật thời gian hồi chiêu mới
-        skillCooldowns[skill] = Time.time + skill.cooldown;
-        
-        // Khóa input ngay khi bắt đầu tấn công
-        isAttacking = true; 
-        anim.SetLayerWeight(1, 1f);
-        currentSkill = skill;
-        anim.SetTrigger(skill.animationTrigger);
-        HandleSpecialSkillEffects(skill);
-    }
+    
     
     private void HandleSpecialSkillEffects(SkillData skill)
     {
-        // Skill hồi máu
+        if (skill == null) return;
         if (skill.healAmount > 0)
         {
             healthSystem.Heal(skill.healAmount);
@@ -252,19 +227,22 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
         
         if (skillToUse != null)
         {
-            ExecuteSkill(skillToUse);
+            // Bây giờ ExecuteSkill là hàm của CombatController, đã có sẵn logic cooldown
+            base.ExecuteSkill(skillToUse); 
+            // Gọi thêm hàm xử lý hiệu ứng đặc biệt của Player
+            HandleSpecialSkillEffects(skillToUse);
         }
     }
-    #endregion
+    // protected override void ExecuteSkill(SkillData skill)
+    // {
+    //     isAttacking = true; // <-- BẬT CỜ LÊN
+    // }
+
     
     #region Animation Events
     
     // ✨ EVENT MỚI: Được gọi giữa animation để cho phép combo tiếp theo
     // Tên cũ là AnimationEvent_AttackFinished
-    public void AnimationEvent_ActionFinished()
-    {
-        isAttacking = false;
-    }
     public void AnimationEvent_OpenComboWindow()
     {
         // Mở khóa, cho phép nhận input cho đòn tiếp theo

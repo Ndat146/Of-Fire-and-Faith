@@ -17,8 +17,8 @@ TagManager:
   - Player
   - Enemy
   - Dead
-  - 
-  - 
+  - PlayerHurtbox
+  - EnemyAttack
   - 
   - 
   - 

@@ -47,7 +47,11 @@ public class PlayerSpawner : MonoBehaviour
 
         // Tạo ra một thực thể (instance) của Player từ Prefab
         currentPlayerInstance = Instantiate(playerPrefab, spawnPosition, Quaternion.identity);
-
+        HealthSystem playerHealth = currentPlayerInstance.GetComponent<HealthSystem>();
+        if (playerHealth != null && GameUIManager.Instance != null)
+        {
+            GameUIManager.Instance.RegisterPlayer(playerHealth);
+        }
         // Lấy script của Player và báo cho nó biết rằng đây là chuỗi sự kiện spawn
         PlayerMovement playerMovement = currentPlayerInstance.GetComponent<PlayerMovement>();
         if (playerMovement != null)

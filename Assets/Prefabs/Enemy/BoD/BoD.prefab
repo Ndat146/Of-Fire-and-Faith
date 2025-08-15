@@ -250,7 +250,6 @@ MonoBehaviour:
     m_Bits: 0
   skills:
   - {fileID: 11400000, guid: 0b64d5e6866c2ba4c8c091ab3a114778, type: 2}
-  attackCooldown: 1
   currentState: 0
   monsterData: {fileID: 11400000, guid: b0ca86a4e9af44540a1d681849fc3f6f, type: 2}
 --- !u!114 &8768927493447125017
@@ -476,7 +475,7 @@ GameObject:
   - component: {fileID: 4298762495961141292}
   - component: {fileID: 7886256442070692473}
   - component: {fileID: 501722018345248117}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Hitbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505,7 +504,7 @@ PolygonCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4465276440121887930}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}

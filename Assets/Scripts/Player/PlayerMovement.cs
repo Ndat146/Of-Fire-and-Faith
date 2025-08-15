@@ -46,6 +46,9 @@ public class PlayerMovement : MonoBehaviour
     private UIMovementButton rightButton;
     //audio
     public AudioSource footstepSource;
+    
+    private float originalRunSpeed; // ✨ THÊM MỚI: Để lưu tốc độ gốc
+    private Coroutine slowCoroutine;
 
     void Awake()
     {
@@ -53,7 +56,8 @@ public class PlayerMovement : MonoBehaviour
         anim = GetComponent<Animator>();
         combat = GetComponent<PlayerCombat>();
 
-        // ✨ MỚI: Lấy chỉ số layer khi bắt đầu
+        originalRunSpeed = runSpeed;
+        
         playerLayer = gameObject.layer;
         // Chuyển đổi LayerMask thành một chỉ số layer đơn lẻ
         enemyLayerIndex = (int)Mathf.Log(enemyLayer.value, 2);
@@ -300,5 +304,35 @@ public class PlayerMovement : MonoBehaviour
         Gizmos.color = Color.yellow;
         Vector2 checkPosition = (Vector2)transform.position + groundCheckOffset;
         Gizmos.DrawWireSphere(checkPosition, groundCheckRadius);
+    }
+    public void ApplySpeedDebuff(float multiplier, float duration)
+    {
+        // Nếu đang bị làm chậm, hãy dừng coroutine cũ trước
+        if (slowCoroutine != null)
+        {
+            StopCoroutine(slowCoroutine);
+        }
+        // Bắt đầu coroutine mới
+        slowCoroutine = StartCoroutine(SlowCoroutine(multiplier, duration));
+    }
+
+    private IEnumerator SlowCoroutine(float multiplier, float duration)
+    {
+        Debug.Log($"Player bị làm chậm! Tốc độ giảm còn {multiplier * 100}%.");
+        // Giảm tốc độ hiện tại
+        runSpeed = originalRunSpeed * multiplier;
+
+        // TODO: Có thể thêm hiệu ứng hình ảnh/âm thanh cho debuff ở đây
+
+        // Chờ hết thời gian debuff
+        yield return new WaitForSeconds(duration);
+
+        // Khôi phục lại tốc độ gốc
+        Debug.Log("Debuff làm chậm kết thúc. Tốc độ trở lại bình thường.");
+        runSpeed = originalRunSpeed;
+        
+        // TODO: Tắt hiệu ứng hình ảnh/âm thanh của debuff
+
+        slowCoroutine = null; // Đánh dấu là đã xong
     }
 }

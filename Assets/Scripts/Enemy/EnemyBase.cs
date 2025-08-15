@@ -9,7 +9,8 @@ public enum AIState
     Idle,
     Chase,
     Attack,
-    Flee
+    Flee,
+    Summon
 }
 public class EnemyBase : CombatController // ✨ Kế thừa từ CombatController
 {
@@ -21,17 +22,16 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
 
     [Header("Enemy Skills")]
     [Tooltip("Danh sách các kỹ năng Enemy có thể sử dụng")]
-    [SerializeField] private SkillData[] skills;
-    [SerializeField] private float attackCooldown = 2f;
+    [SerializeField]protected SkillData[] skills;
     // Components
     protected Transform player;
     protected HealthSystem playerHealthSystem;
     protected Rigidbody2D rb;
     public AIState currentState; // Biến để theo dõi trạng thái hiện tại
 
+    private static readonly int StateID = Animator.StringToHash("State");
 
     // State
-    protected bool canAttack = true;
     private bool isPlayerInVision = false;
     private RoomManager roomManager; // Biến này vẫn giữ lại từ script gốc
 
@@ -46,27 +46,56 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
         base.Awake();
         rb = GetComponent<Rigidbody2D>();
         
-        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-        if (playerObj != null)
-        {
-            player = playerObj.transform;
-            playerHealthSystem = playerObj.GetComponent<HealthSystem>();
-        }
+        // GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        // if (playerObj != null)
+        // {
+        //     player = playerObj.transform;
+        //     playerHealthSystem = playerObj.GetComponent<HealthSystem>();
+        // }
         player = GameObject.FindGameObjectWithTag("Player")?.transform;
-        
+    }
+    public void Setup(Transform playerTransform)
+    {
+        player = playerTransform;
+        if (player != null)
+        {
+            playerHealthSystem = player.GetComponent<HealthSystem>();
+        }
+        else
+        {
+            Debug.LogError($"Setup Enemy '{gameObject.name}' thất bại: playerTransform là null!");
+        }
     }
 
     protected override void Start()
     {
         DisableAllHitboxes();
     }
-
+    protected override void ExecuteSkill(SkillData skill)
+    {
+        // Logic dành riêng cho Enemy: Luôn xoay mặt về phía người chơi trước khi ra đòn
+        if (player != null)
+        {
+            FaceDirection(player.position.x - transform.position.x);
+        }
+        
+        // Gọi đến hàm ExecuteSkill của lớp cha (CombatController)
+        // để xử lý các logic chung như cooldown, isAttacking, và trigger animation
+        base.ExecuteSkill(skill);
+    }
     // ♻️ Sửa đổi OnHitboxCollision để chỉ gây sát thương lên "Player"
     public override void OnHitboxCollision(Hurtbox hurtbox)
     {
+        Debug.Log($"<color=orange>[DAMAGE LOGIC]</color> Enemy '{this.gameObject.name}' xử lý va chạm với '{hurtbox.gameObject.name}'.");
+
         if (hurtbox.healthSystem.gameObject.CompareTag("Player"))
         {
+            Debug.Log($"<color=green>[DAMAGE LOGIC]</color> Mục tiêu là Player! Chuẩn bị gây sát thương.");
             base.OnHitboxCollision(hurtbox);
+        }
+        else
+        {
+            Debug.LogWarning($"<color=yellow>[DAMAGE DEBUG]</color> Mục tiêu không phải là Player. Bỏ qua.");
         }
     }
     
@@ -149,24 +178,25 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
             case AIState.Idle:
                 // Ở trạng thái Idle, không làm gì cả, chỉ đứng yên
                 rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-                anim.SetInteger("State", 0); // Báo cho Animator biết để chạy animation Idle
+                anim.SetInteger(StateID, 0);
                 break;
 
             case AIState.Chase:
                 // Ở trạng thái Chase, di chuyển về phía người chơi
                 MoveTowardsPlayer();
-                anim.SetInteger("State", 1); // Báo cho Animator biết để chạy animation Chase
+                anim.SetInteger(StateID, 1);
                 break;
 
             case AIState.Attack:
-                // Ở trạng thái Attack, cố gắng tấn công
-                // Hàm AttemptToAttack đã có logic kiểm tra cooldown bên trong
+                // Cố gắng tấn công. ExecuteSkill bên trong sẽ tự lo việc kiểm tra cooldown.
                 AttemptToAttack();
-                // Nếu không thể tấn công (do cooldown), hàm AttemptToAttack sẽ tự động
-                // giữ cho quái đứng yên, khớp với yêu cầu "chờ cooldown thì đứng idle"
-                // Chúng ta vẫn báo cho Animator là đang ở trạng thái Idle để nó không chạy lung tung
-                if (!canAttack)
+                
+                // KIỂM TRA MỚI:
+                // Nếu quái đã từng tấn công (currentSkill != null)
+                // và skill đó đang trong thời gian hồi...
+                if (currentSkill != null && IsSkillOnCooldown(currentSkill))
                 {
+                    // ... thì cho nó chạy animation Idle để đứng chờ.
                     anim.SetInteger("State", 0);
                 }
                 break;
@@ -175,26 +205,13 @@ public class EnemyBase : CombatController // ✨ Kế thừa từ CombatControll
     
     public void AttemptToAttack()
     {
-        // ✨ CHÌA KHÓA NẰM Ở ĐÂY
-        // Nếu có thể tấn công, nó sẽ thực hiện tấn công.
-        // Nếu không (đang cooldown), nó sẽ chỉ đứng yên và quay mặt về phía người chơi.
-        if (canAttack)
+        // Quay mặt về phía người chơi
+        if (player != null)
         {
-            // Đứng yên để tấn công
-            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-            // Quay mặt về phía người chơi
-            if (player != null)
-            {
-                FaceDirection(player.position.x - transform.position.x);
-            }
+            FaceDirection(player.position.x - transform.position.x);
+        }
 
-            PerformRandomAttack();
-        }
-        else
-        {
-            // Khi đang cooldown, chỉ đứng yên
-            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-        }
+        PerformRandomAttack();
     }
 
     // ✨ HÀM KIỂM TRA TẦM NHÌN HÌNH NÓN MỚI
@@ -264,30 +281,20 @@ public void MoveTowardsPlayer()
     rb.linearVelocity = new Vector2(direction.x * stats.moveSpeed, rb.linearVelocity.y);
     FaceDirection(direction.x); // Dùng hàm mới
 }
-public bool CanCurrentlyAttack()
-{
-    return canAttack;
-}
+
 private void PerformRandomAttack()
 {
     if (skills == null || skills.Length == 0) return;
-
     int skillIndex = Random.Range(0, skills.Length);
+        
+    // Hàm ExecuteSkill của lớp cha sẽ tự động kiểm tra cooldown
     ExecuteSkill(skills[skillIndex]);
-    
-    StartCoroutine(AttackCooldownRoutine());
 }
     
-    private IEnumerator AttackCooldownRoutine()
-    {
-        canAttack = false;
-        yield return new WaitForSeconds(attackCooldown);
-        canAttack = true;
-    }
-
+    
     protected override void HandleDeath()
     {
-        // Bước A: Gọi hàm của lớp cha để chạy animation và vô hiệu hóa
+        Debug.LogError($"---!!! HANDLE DEATH !!!--- Hàm HandleDeath() vừa được gọi trên '{this.gameObject.name}'", this.gameObject);
         base.HandleDeath(); 
 
         // Thông báo cho RoomManager
@@ -297,7 +304,7 @@ private void PerformRandomAttack()
         }
     
         // Bước B: HẸN GIỜ HỦY ĐỐI TƯỢNG SAU 2 GIÂY
-        Destroy(gameObject, 1.2f);
+        Destroy(gameObject, 2f);
     }
 
     protected virtual void OnDrawGizmosSelected()

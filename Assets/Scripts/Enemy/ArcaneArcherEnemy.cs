@@ -13,17 +13,7 @@ public class ArcaneArcherEnemy : EnemyBase
     [Header("Archer Specifics")]
     [Tooltip("Điểm mà mũi tên sẽ được tạo ra từ đó")]
     [SerializeField] private Transform projectileSpawnPoint;
-
-    // Enum để định nghĩa các trạng thái AI rõ ràng
-    public enum AIState
-    {
-        Idle,
-        Chase,
-        Flee,
-        Attack
-    }
-    public AIState currentState;
-
+    
     // Ghi đè (override) hàm Update của EnemyBase để tạo ra logic AI riêng cho Archer
     protected override void Update()
     {
@@ -93,10 +83,12 @@ public class ArcaneArcherEnemy : EnemyBase
                 break;
 
             case AIState.Attack:
+                // Cố gắng tấn công.
                 AttemptToAttack();
-                // Nếu đang cooldown, Archer sẽ đứng yên (logic trong AttemptToAttack)
-                // và chúng ta cho nó chạy animation Idle trong lúc chờ.
-                if (!CanCurrentlyAttack())
+                
+                // KIỂM TRA MỚI:
+                // Dùng logic tương tự EnemyBase để cho Cung thủ đứng yên chờ cooldown.
+                if (currentSkill != null && IsSkillOnCooldown(currentSkill))
                 {
                     anim.SetInteger("State", 0);
                 }

@@ -14,8 +14,6 @@ public class AttackHitbox : MonoBehaviour
         if (attackResponder != null)
         {
             MonoBehaviour mb = attackResponder as MonoBehaviour;
-            //Debug.LogWarning($"[AttackHitbox] Đã tìm thấy IAttackResponder: {attackResponder} trên object: {((MonoBehaviour)attackResponder).gameObject.name}");
-
         }
         else
         {
@@ -26,27 +24,37 @@ public class AttackHitbox : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        //Debug.Log($"AttackHitbox detected collision with {other.name}");
         // Nếu không có chủ nhân thì không làm gì cả
         if (attackResponder == null)
         {
-            Debug.LogWarning("[AttackHitbox] Không có attackResponder!");
             return;
         }
 
-        //Debug.LogWarning($"[AttackHitbox] attackResponder là: {attackResponder} trên object: {((MonoBehaviour)attackResponder).gameObject.name}");
+        Debug.Log($"<color=cyan>[HITBOX DEBUG]</color> Hitbox của '{attackResponder}' va chạm với '{other.name}' (Tag: {other.tag})");
 
         Hurtbox hurtbox = other.GetComponent<Hurtbox>();
         if (hurtbox != null)
         {
-            // Báo cáo lại cho chủ nhân rằng đã đánh trúng một hurtbox
+            Debug.Log($"<color=green>[HITBOX DEBUG]</color> Đã tìm thấy Hurtbox! Báo cáo cho chủ nhân.");
             attackResponder.OnHitboxCollision(hurtbox);
-            Debug.LogWarning($"Đã đánh trúng hurt box của: {hurtbox.healthSystem.gameObject.name}");
+        }
+        else
+        {
+            Debug.LogWarning($"[HITBOX DEBUG] Đối tượng '{other.name}' không có component Hurtbox.");
         }
     }
 
     public void SetActive(bool active)
     {
-        GetComponent<Collider2D>().enabled = active;
+        if (active)
+        {
+            // Màu xanh lá cho lệnh BẬT
+            Debug.LogWarning($"<color=lime>!!! LỆNH BẬT HITBOX !!! được thực thi trên '{this.gameObject.name}'</color>", this.gameObject);
+        }
+        else
+        {
+            // Màu đỏ cho lệnh TẮT
+            Debug.LogWarning($"<color=red>--- LỆNH TẮT HITBOX --- được thực thi trên '{this.gameObject.name}'</color>", this.gameObject);
+        }        GetComponent<Collider2D>().enabled = active;
     }
 }
