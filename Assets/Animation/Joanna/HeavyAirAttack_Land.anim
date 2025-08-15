@@ -114,7 +114,7 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.41
+  - time: 0.64
     functionName: AnimationEvent_ResetState
     data: 
     objectReferenceParameter: {fileID: 0}
