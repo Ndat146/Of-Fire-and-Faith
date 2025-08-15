@@ -13,8 +13,11 @@ public class MonsterData : ScriptableObject
 
     [Tooltip("Dữ liệu chỉ số cốt lõi (máu, tốc độ, sát thương...) của quái vật này")]
     public CharacterStats characterData;
+    [Tooltip("Đánh dấu nếu đây là quái vật bay để Spawner xử lý khác đi")]
+    public bool isFlying = false;
     
     [Header("Combat Settings")]
     [Tooltip("Danh sách các đòn đánh/kỹ năng mà quái vật này có thể sử dụng")]
     public SkillData[] skills;
+    
 }
