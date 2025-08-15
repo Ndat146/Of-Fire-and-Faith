@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4505299890410847807}
   - component: {fileID: 916163952943631049}
   - component: {fileID: 6188727425364730056}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Hurtbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -129,7 +129,6 @@ Transform:
   m_Children:
   - {fileID: 3399332499712759448}
   - {fileID: 4505299890410847807}
-  - {fileID: 3603131291482063161}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3822058253377510696
@@ -318,55 +317,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f561d169a8e3e2a429839020e59bd1c6, type: 2}
   - {fileID: 11400000, guid: d2d83234c2198014db30e99767fcd5cf, type: 2}
   attackInterval: 3
-  dismountHealthThreshold: 0.5
---- !u!1 &7091957023047651472
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3603131291482063161}
-  - component: {fileID: 8952304015838962965}
-  m_Layer: 7
-  m_Name: ObjectPoolManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3603131291482063161
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7091957023047651472}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.10374, y: 1.634825, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3622152235673922995}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8952304015838962965
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7091957023047651472}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9f64be8510ee0347ae2164350ac3465, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pools:
-  - tag: Bullet
-    prefab: {fileID: 1895039654995322317, guid: 573205ae9a6fc6a46a9989d078680c89, type: 3}
-    size: 20
+  dismountHealthThreshold: 0.99
 --- !u!1 &8846213623934606468
 GameObject:
   m_ObjectHideFlags: 0

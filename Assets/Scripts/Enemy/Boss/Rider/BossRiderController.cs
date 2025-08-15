@@ -59,7 +59,7 @@ public class BossRiderController : BossController
                 currentSkill = riderSkills[0]; // Charge
                 anim.SetTrigger("DoCharge");
             }
-            else
+            else 
             {
                 currentSkill = riderSkills[1]; // Stomp
                 anim.SetTrigger("DoStomp");

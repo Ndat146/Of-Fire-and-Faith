@@ -189,7 +189,7 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     }
     public void AnimationEvent_EnableHitbox()
     {
-        Debug.LogError("---!!! CÔNG TẮC ENABLE HITBOX ĐÃ ĐƯỢC NHẤN !!!---");
+        //Debug.LogError("---!!! CÔNG TẮC ENABLE HITBOX ĐÃ ĐƯỢC NHẤN !!!---");
 
         if (IsDead || currentSkill == null) return;
         

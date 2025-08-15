@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
 public class BossWalkerController : BossController
 {
@@ -43,6 +45,7 @@ public class BossWalkerController : BossController
         if (IsDead || player == null) return;
 
         attackTimer += Time.deltaTime;
+
         if (attackTimer >= attackInterval)
         {
             currentSkill = walkerSkills[attackIndex];
@@ -50,13 +53,27 @@ public class BossWalkerController : BossController
             {
                 currentSkill = walkerSkills[0];
                 SpawnHorse();
-            };
-            // else anim.SetTrigger("Slash");
+            }
+            else if (attackIndex == 1)
+            {
+                currentSkill = walkerSkills[1];
+                anim.SetTrigger("JumpSmash");
+            }
 
-            //attackIndex = (attackIndex + 1) % skills.Length;  // Nếu muốn vòng lại
+
+            attackIndex = (attackIndex + 1) % skills.Length;  // Nếu muốn vòng lại
             attackTimer = 0f;
         }
     }
+
+    public void OnSmashLand()
+    {
+        Vector2 centerPos = player.position; // hoặc bossTransform.position nếu cần
+        float spacing = 0.5f;
+
+        SpawnSmashEffectsArea(centerPos, spacing, this); // Gọi hàm chính
+    }
+
 
     private void InitializeHorseSpawnPoints()
     {
@@ -120,6 +137,64 @@ public class BossWalkerController : BossController
         else
         {
             Debug.LogError("❌ Không tìm thấy Horse trong ObjectPool!");
+        }
+    }
+
+    public void SpawnSmashEffectsArea(Vector2 centerPos, float spacing, IAttackResponder owner)
+    {
+        StartCoroutine(SpawnSmashEffectsAreaGradual(centerPos, spacing, owner));
+    }
+
+    private IEnumerator SpawnSmashEffectsAreaGradual(Vector2 centerPos, float spacing, IAttackResponder owner)
+    {
+        List<GameObject> allEffects = ObjectPool.Instance?.GetAllObjectsFromPool("earthquake");
+        if (allEffects == null || allEffects.Count == 0)
+            yield break;
+
+        int count = allEffects.Count;
+        float startX = centerPos.x - spacing * (count - 1) / 2f;
+
+        // Thứ tự spawn: bắt đầu từ giữa, rồi lần lượt sang hai bên
+        int midIndex = count / 2;
+
+        // Kích hoạt giữa trước
+        ActivateEffectAtIndex(allEffects, midIndex, startX, spacing, centerPos, owner);
+        yield return new WaitForSeconds(0.01f); // delay giữa mỗi lần spawn
+
+        // Spawn ra 2 bên từ từ
+        for (int offset = 1; offset <= midIndex; offset++)
+        {
+            // Bên phải
+            int rightIndex = midIndex + offset;
+            if (rightIndex < count)
+            {
+                ActivateEffectAtIndex(allEffects, rightIndex, startX, spacing, centerPos, owner);
+                yield return new WaitForSeconds(0.01f);
+            }
+
+            // Bên trái
+            int leftIndex = midIndex - offset;
+            if (leftIndex >= 0)
+            {
+                ActivateEffectAtIndex(allEffects, leftIndex, startX, spacing, centerPos, owner);
+                yield return new WaitForSeconds(0.1f);
+            }
+        }
+    }
+
+    private void ActivateEffectAtIndex(List<GameObject> effects, int i, float startX, float spacing, Vector2 centerPos, IAttackResponder owner)
+    {
+        float x = startX + i * spacing;
+        Vector2 spawnPos = new Vector2(x, centerPos.y);
+
+        GameObject obj = effects[i];
+        obj.transform.position = spawnPos;
+        obj.transform.rotation = Quaternion.identity;
+        obj.SetActive(true);
+
+        if (obj.TryGetComponent(out SmashEffect smashEffect))
+        {
+            smashEffect.Activate(owner);
         }
     }
 }

@@ -161,7 +161,6 @@ Transform:
   - {fileID: 7610373343663846123}
   - {fileID: 5250095490264108498}
   - {fileID: 8675538546985191155}
-  - {fileID: 2244233784912066482}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &345207704803578267
@@ -347,60 +346,13 @@ MonoBehaviour:
   monsterData: {fileID: 11400000, guid: 57fb8ff646ad5b44f91044aebe75ee9c, type: 2}
   walkerSkills:
   - {fileID: 11400000, guid: 92f97500c20dbf547b03e2201ce2c6a8, type: 2}
+  - {fileID: 11400000, guid: 0c80a111410fd6a4c93a5f49e5859622, type: 2}
   attackInterval: 4
   horseSpawnPoints:
   - {fileID: 7610373343663846123}
   - {fileID: 5250095490264108498}
   leftSpawnX: -7
   rightSpawnX: 7
---- !u!1 &6655670076459096260
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2244233784912066482}
-  - component: {fileID: 1726025596526781856}
-  m_Layer: 0
-  m_Name: obj pool
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2244233784912066482
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6655670076459096260}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.717005, y: 0.262385, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7205402545646725806}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1726025596526781856
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6655670076459096260}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9f64be8510ee0347ae2164350ac3465, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pools:
-  - tag: Horse
-    prefab: {fileID: 5906965920778137457, guid: 990d6571c6cda6142b1e84ddad58d7d2, type: 3}
-    size: 1
 --- !u!1 &7339753950413417138
 GameObject:
   m_ObjectHideFlags: 0

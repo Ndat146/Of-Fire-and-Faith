@@ -4414,6 +4414,60 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1161756701}
   m_CullTransparentMesh: 1
+--- !u!1 &1181211320
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1181211321}
+  - component: {fileID: 1181211322}
+  m_Layer: 7
+  m_Name: ObjectPoolManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1181211321
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1181211320}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -14.83832, y: 9.1908, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1822011007}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1181211322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1181211320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9f64be8510ee0347ae2164350ac3465, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pools:
+  - tag: Bullet
+    prefab: {fileID: 1895039654995322317, guid: 573205ae9a6fc6a46a9989d078680c89, type: 3}
+    size: 50
+  - tag: Horse
+    prefab: {fileID: 5906965920778137457, guid: 990d6571c6cda6142b1e84ddad58d7d2, type: 3}
+    size: 1
+  - tag: earthquake
+    prefab: {fileID: 4635761256403002412, guid: 86bb4890f7f320c48b826b2a6774d812, type: 3}
+    size: 20
 --- !u!1 &1197419180
 GameObject:
   m_ObjectHideFlags: 0
@@ -5752,10 +5806,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 3129484841735230885, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
-      propertyPath: dismountHealthThreshold
-      value: 0.99
-      objectReference: {fileID: 0}
     - target: {fileID: 3622152235673922995, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -13
@@ -5794,10 +5844,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3622152235673922995, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4345064762908085648, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
-      propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4480900502028117094, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
@@ -6279,6 +6325,7 @@ Transform:
   - {fileID: 970009554}
   - {fileID: 517242921}
   - {fileID: 1440737969}
+  - {fileID: 1181211321}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1839548170
