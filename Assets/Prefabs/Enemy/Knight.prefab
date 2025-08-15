@@ -40,7 +40,7 @@ PolygonCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1944448472154138256}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -561,7 +561,6 @@ MonoBehaviour:
     m_Bits: 0
   skills:
   - {fileID: 11400000, guid: dc66cf604cb69884db2dd2a215797fd2, type: 2}
-  attackCooldown: 1
   currentState: 0
   monsterData: {fileID: 11400000, guid: 9a5d729a7c096d7438ccbb1f69e2796d, type: 2}
 --- !u!114 &2637030606598378377

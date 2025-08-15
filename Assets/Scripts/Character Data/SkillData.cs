@@ -49,4 +49,10 @@ public class SkillData : ScriptableObject
     public float attackBuffMultiplier = 0f;
     [Tooltip("Thời gian hiệu lực của buff (tính bằng giây)")]
     public float buffDuration = 0f;
+    [Header("Debuff on Hit")]
+    [Tooltip("Hệ số làm chậm tốc độ di chuyển của mục tiêu. Ví dụ: 0.7 = giảm 30% tốc độ. Đặt là 1 nếu không có hiệu ứng.")]
+    [Range(0f, 1f)]
+    public float slowMultiplier = 1f; // Mặc định là 1 (không làm chậm)
+    [Tooltip("Thời gian hiệu lực của debuff làm chậm (tính bằng giây).")]
+    public float slowDuration = 0f;
 }

@@ -1,4 +1,6 @@
 ﻿// File: CombatController.cs
+
+using System.Collections.Generic;
 using UnityEngine;
 
 // Lớp trừu tượng làm nền tảng cho PlayerCombat và EnemyBase
@@ -18,6 +20,7 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     protected HealthSystem healthSystem;
     public bool isHurt = false;
     protected bool isAttacking = false;
+    protected readonly Dictionary<SkillData, float> skillCooldowns = new Dictionary<SkillData, float>();
 
 
 
@@ -72,7 +75,8 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
         // Tính sát thương
         float calculatedDamage = stats.baseAttackDamage * currentSkill.damageMultiplier;
         int finalDamage = Mathf.RoundToInt(calculatedDamage);
-        
+        Debug.Log($"<color=red>[FINAL DAMAGE]</color> Sát thương cuối cùng được tính là: {finalDamage}. Gây sát thương cho '{hurtbox.healthSystem.gameObject.name}'.");
+
         // Gây sát thương
         hurtbox.healthSystem.TakeDamage(finalDamage);
         if (currentSkill.knockbackForce > 0)
@@ -92,6 +96,17 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
                 targetRb.AddForce(knockbackDirection * currentSkill.knockbackForce, ForceMode2D.Impulse);
             }
         }
+        // ✨ THÊM MỚI: Logic áp dụng Debuff
+        if (currentSkill.slowMultiplier < 1f && currentSkill.slowDuration > 0)
+        {
+            // Thử lấy component PlayerMovement từ đối tượng bị đánh trúng
+            PlayerMovement playerMovement = hurtbox.GetComponentInParent<PlayerMovement>();
+            if (playerMovement != null)
+            {
+                // Nếu tìm thấy, áp dụng debuff
+                playerMovement.ApplySpeedDebuff(currentSkill.slowMultiplier, currentSkill.slowDuration);
+            }
+        }
         // Tắt hitbox ngay sau khi đánh trúng để tránh gây sát thương nhiều lần trong một đòn
         DisableAllHitboxes();
     }
@@ -100,8 +115,37 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     protected virtual void ExecuteSkill(SkillData skill)
     {
         if (IsDead || skill == null || isAttacking || isHurt) return;
+
+        // ✨ LOGIC COOLDOWN MỚI NẰM Ở ĐÂY
+        if (IsSkillOnCooldown(skill))
+        {
+            // Debug.Log($"Skill '{skill.skillName}' đang trong thời gian hồi chiêu!");
+            return; // Skill đang cooldown, không thực hiện
+        }
+        isAttacking = true; 
+        
+        // Cập nhật thời gian hồi chiêu mới
+        skillCooldowns[skill] = Time.time + skill.cooldown;
+        
         currentSkill = skill;
         anim.SetTrigger(skill.animationTrigger);
+    }
+    protected virtual void AnimationEvent_ActionFinished()
+    {
+        isAttacking = false;
+    }
+    
+    // ✨ THÊM MỚI: Hàm public để kiểm tra cooldown từ bên ngoài (cho AI)
+    public bool IsSkillOnCooldown(SkillData skill)
+    {
+        // Nếu skill chưa bao giờ được dùng, nó không có trong dictionary -> không cooldown
+        if (!skillCooldowns.ContainsKey(skill))
+        {
+            return false;
+        }
+        
+        // Trả về true nếu thời gian hiện tại vẫn nhỏ hơn thời gian hồi chiêu đã lưu
+        return Time.time < skillCooldowns[skill];
     }
     
     #region Animation Events (Chung cho cả Player và Enemy)
@@ -145,6 +189,8 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     }
     public void AnimationEvent_EnableHitbox()
     {
+        Debug.LogError("---!!! CÔNG TẮC ENABLE HITBOX ĐÃ ĐƯỢC NHẤN !!!---");
+
         if (IsDead || currentSkill == null) return;
         
         int index = currentSkill.hitboxIndex;
@@ -166,6 +212,8 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     // Hàm public để tắt hitbox bên ngoài
     public void DisableAllHitboxes()
     {
+            Debug.LogWarning($"<color=orange>---!!! LỆNH TẮT TẤT CẢ HITBOX !!!--- được gọi trên '{this.gameObject.name}'</color>", this.gameObject);
+
         if (attackHitboxes == null) return;
         foreach (var hitbox in attackHitboxes)
         {

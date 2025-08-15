@@ -25,10 +25,20 @@ public class RandomWaveSpawner : MonoBehaviour
     [SerializeField] private Color eliteColor = Color.red;
     
     private RoomManager roomManager; // Thêm biến này
+    private Transform playerTransform; // ✨ THÊM BIẾN NÀY
 
     private void Awake()
     {
         roomManager = FindObjectOfType<RoomManager>(); // Tự tìm RoomManager
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        if (playerObj != null)
+        {
+            playerTransform = playerObj.transform;
+        }
+        else
+        {
+            Debug.LogError("RandomWaveSpawner không tìm thấy Player trong scene!", this);
+        }
     }
     // Hàm public để RoomManager hoặc LevelManager có thể gọi
     public void StartSpawningWave(WaveData wave)
@@ -81,7 +91,8 @@ public class RandomWaveSpawner : MonoBehaviour
         EnemyBase enemyScript = monsterInstance.GetComponent<EnemyBase>();
 
         if (enemyScript == null) return;
-        
+        enemyScript.Setup(playerTransform);
+
         // 5. Logic Tinh anh
         CharacterStats finalCoreData = monsterData.characterData; // Mặc định là data gốc
         if (Random.value < eliteChance)
