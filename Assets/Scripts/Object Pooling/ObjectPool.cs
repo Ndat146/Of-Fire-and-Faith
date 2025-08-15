@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class ObjectPool : MonoBehaviour
@@ -14,26 +14,34 @@ public class ObjectPool : MonoBehaviour
     }
 
     public List<Pool> pools;
-    public Dictionary<string, Queue<GameObject>> poolDictionary;
+    public Dictionary<string, List<GameObject>> poolDictionary;
 
     private void Awake()
     {
-        Instance = this;
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject); // hoặc log lỗi nếu cần
+        }
     }
 
     void Start()
     {
-        poolDictionary = new Dictionary<string, Queue<GameObject>>();
+        poolDictionary = new Dictionary<string, List<GameObject>>();
 
         foreach (Pool pool in pools)
         {
-            Queue<GameObject> objectPool = new Queue<GameObject>();
+            List<GameObject> objectPool = new List<GameObject>();
 
             for (int i = 0; i < pool.size; i++)
             {
                 GameObject obj = Instantiate(pool.prefab);
                 obj.SetActive(false);
-                objectPool.Enqueue(obj);
+                obj.transform.SetParent(this.transform);
+                objectPool.Add(obj);
             }
 
             poolDictionary.Add(pool.tag, objectPool);
@@ -48,14 +56,35 @@ public class ObjectPool : MonoBehaviour
             return null;
         }
 
-        GameObject objectToSpawn = poolDictionary[tag].Dequeue();
+        List<GameObject> poolList = poolDictionary[tag];
 
-        objectToSpawn.SetActive(true);
-        objectToSpawn.transform.position = position;
-        objectToSpawn.transform.rotation = rotation;
+        foreach (GameObject obj in poolList)
+        {
+            if (!obj.activeInHierarchy)
+            {
+                obj.transform.position = position;
+                obj.transform.rotation = rotation;
+                obj.SetActive(true);
 
-        poolDictionary[tag].Enqueue(objectToSpawn);
+                IPoolable poolable = obj.GetComponent<IPoolable>();
+                poolable?.OnSpawn();
 
-        return objectToSpawn;
+                return obj;
+            }
+        }
+
+        Debug.LogWarning($"⚠️ No inactive object available in pool: {tag}");
+        return null;
+    }
+
+    public List<GameObject> GetAllObjectsFromPool(string tag)
+    {
+        if (!poolDictionary.ContainsKey(tag))
+        {
+            Debug.LogWarning($"Pool with tag {tag} does not exist.");
+            return null;
+        }
+
+        return poolDictionary[tag];
     }
 }

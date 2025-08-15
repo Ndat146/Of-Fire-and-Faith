@@ -9,10 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cdfb2e3979c839544873142cdac24f23, type: 3}
-  m_Name: Stomp
+  m_Script: {fileID: 11500000, guid: f9faef1560e38d34db3fbcdb07f65797, type: 3}
+  m_Name: BossCoreData
   m_EditorClassIdentifier: 
-  skillName: 
-  animationTrigger: StompDone
-  damageMultiplier: 2
-  hitboxIndex: 1
+  maxHealth: 500
+  moveSpeed: 5
+  baseAttackDamage: 10

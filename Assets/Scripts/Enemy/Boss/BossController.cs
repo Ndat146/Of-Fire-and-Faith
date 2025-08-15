@@ -7,31 +7,23 @@ public class BossController : CombatController
     public GameObject bulletPrefab;
     public Transform shootPoint;
 
-    [Header("Kỹ năng Boss")]
+    [Header("Dữ liệu Boss")]
     public MonsterData monsterData;
-    [SerializeField] private SkillData[] skills;
+    protected SkillData[] skills;
 
-    [Header("Cooldown kỹ năng")]
-    public float attackInterval = 5f;
-    private float attackTimer = 0f;
-    private int attackIndex = 0; // 0 = Charge, 1 = Stomp
-
-
-    private Transform player;
+    protected Transform player;
 
     // -------------------- Unity Lifecycle -------------------- //
     protected override void Awake()
     {
         base.Awake();
-
-        
     }
 
     protected override void Start()
     {
         base.Start();
 
-        if (skills != null)
+        if (monsterData != null)
         {
             InitializeFromData();
         }
@@ -47,38 +39,16 @@ public class BossController : CombatController
             Debug.LogError("❌ Không tìm thấy Player trong scene!", this);
             this.enabled = false;
         }
-
-        attackTimer = attackInterval;
     }
 
-    void Update()
+    protected virtual void Update()
     {
         if (IsDead || player == null) return;
 
-        FacePlayer(); // Giữ logic quay mặt theo Player
-
-        attackTimer += Time.deltaTime;
-
-        if (attackTimer >= attackInterval)
-        {
-            if (attackIndex == 0)
-            {
-                currentSkill = skills[0]; // Charge
-                anim.SetTrigger("DoCharge");
-            }
-            else
-            {
-                currentSkill = skills[1]; // Stomp
-                anim.SetTrigger("DoStomp");
-            }
-
-            attackIndex = (attackIndex + 1) % 2;
-            attackTimer = 0f;
-        }
+        FacePlayer();
     }
 
-    // -------------------- Hành vi đặc biệt -------------------- //
-    private void FacePlayer()
+    protected virtual void FacePlayer()
     {
         if (player == null) return;
 
@@ -94,21 +64,23 @@ public class BossController : CombatController
 
     public override void OnHitboxCollision(Hurtbox hurtbox)
     {
-        // Chỉ gây sát thương lên đối tượng có tag "Player"
         if (hurtbox.healthSystem.gameObject.CompareTag("Player"))
         {
-            base.OnHitboxCollision(hurtbox); // Gọi logic tính sát thương của lớp cha
+            base.OnHitboxCollision(hurtbox);
         }
     }
-    public void InitializeFromData()
+
+    public virtual void InitializeFromData()
     {
-        this.stats = monsterData.characterData; // ✨ Lấy core data từ monster data
-        this.skills = monsterData.skills; // ✨ Lấy skills từ monster data
+        this.stats = monsterData.characterData;
 
-        healthSystem.Initialize(stats.maxHealth);
+        if (stats != null)
+        {
+            healthSystem.Initialize(stats.maxHealth);
+        }
+        else
+        {
+            Debug.LogWarning("⚠️ Không có CharacterStats trong MonsterData!");
+        }
     }
-
-     
-
-   
 }
