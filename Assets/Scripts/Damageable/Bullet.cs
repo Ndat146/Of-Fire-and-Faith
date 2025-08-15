@@ -24,19 +24,19 @@ public class Bullet : MonoBehaviour
     {
         lifeTimer = 0f;
         rb.linearVelocity = Vector2.zero;
+        GetComponent<Collider2D>().enabled = true;
 
-        // 👇 Gắn lại parent là ObjectPoolManager (nếu cần)
-        if (transform.parent != ObjectPool.Instance.transform)
-        {
-            transform.SetParent(ObjectPool.Instance.transform);
-        }
     }
 
     public void Fire(Vector2 shotDirection, IAttackResponder shooter)
     {
+        if (shooter == null)
+        {
+            Debug.LogError("[Bullet] Không có shooter, đạn sẽ không gây damage!");
+        }
+
         this.owner = shooter;
         rb.linearVelocity = shotDirection.normalized * speed;
-        Debug.Log($"[Bullet] Đã Fire bởi {shooter} với hướng {shotDirection}");
     }
 
     void Update()
@@ -50,18 +50,25 @@ public class Bullet : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log($"Bullet collided with {other.name}");
-        if (owner == null) return;  
+        //Debug.Log("💥 Bullet chạm vào: " + other.name);
 
-        Hurtbox hurtbox = other.GetComponent<Hurtbox>();
-        MonoBehaviour ownerMono = owner as MonoBehaviour;
-
-        if (hurtbox != null && hurtbox.healthSystem.gameObject != ownerMono.gameObject)
+        var hurtbox = other.GetComponent<Hurtbox>();
+        if (hurtbox == null)
         {
-            Debug.Log($"[Bullet] Gọi owner.OnHitboxCollision với: {hurtbox.healthSystem.gameObject.name}");
-            owner.OnHitboxCollision(hurtbox);
-            Deactivate();
+            //Debug.Log("⛔ Không tìm thấy Hurtbox trên " + other.name);
+            return;
         }
+
+        var ownerMono = owner as MonoBehaviour;
+        if (hurtbox.healthSystem.gameObject == ownerMono.gameObject)
+        {
+            //Debug.Log("⚠️ Bullet chạm vào chính chủ -> Bỏ qua");
+            return;
+        }
+
+        //Debug.Log("✅ Bullet gây damage vào: " + hurtbox.healthSystem.gameObject.name);
+        owner.OnHitboxCollision(hurtbox);
+        Deactivate();
     }
 
     void Deactivate()
