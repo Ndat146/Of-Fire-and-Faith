@@ -189,8 +189,6 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     }
     public void AnimationEvent_EnableHitbox()
     {
-        //Debug.LogError("---!!! CÔNG TẮC ENABLE HITBOX ĐÃ ĐƯỢC NHẤN !!!---");
-
         if (IsDead || currentSkill == null) return;
         
         int index = currentSkill.hitboxIndex;
@@ -212,8 +210,6 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     // Hàm public để tắt hitbox bên ngoài
     public void DisableAllHitboxes()
     {
-            Debug.LogWarning($"<color=orange>---!!! LỆNH TẮT TẤT CẢ HITBOX !!!--- được gọi trên '{this.gameObject.name}'</color>", this.gameObject);
-
         if (attackHitboxes == null) return;
         foreach (var hitbox in attackHitboxes)
         {

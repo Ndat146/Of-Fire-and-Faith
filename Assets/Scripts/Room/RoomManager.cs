@@ -75,6 +75,8 @@ public class RoomManager : MonoBehaviour
         if (activeMonsters.Contains(monster))
         {
             activeMonsters.Remove(monster);
+            Debug.Log($"<color=orange>Một quái vật đã bị tiêu diệt! Số quái còn lại: {activeMonsters.Count}</color>");
+
         }
         
         // Luôn kiểm tra xem có nên bắt đầu wave mới hoặc kết thúc phòng không
@@ -102,7 +104,7 @@ public class RoomManager : MonoBehaviour
             }
             else
             {
-                // Nếu còn wave, bắt đầu wave tiếp theo
+                Debug.Log("<color=cyan>WAVE HIỆN TẠI HOÀN THÀNH! Chuẩn bị cho wave tiếp theo...</color>");
                 StartCoroutine(WaveTransitionCoroutine());
             }
         }

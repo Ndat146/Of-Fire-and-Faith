@@ -28,8 +28,6 @@ AnimationClip:
       value: {fileID: 2871827919977003417, guid: a1bf4fd9c3b8ab4499d51bc1dce45494, type: 3}
     - time: 0.3000002
       value: {fileID: -9182136264871340706, guid: a1bf4fd9c3b8ab4499d51bc1dce45494, type: 3}
-    - time: 0.4000001
-      value: {fileID: -5463145568552895679, guid: a1bf4fd9c3b8ab4499d51bc1dce45494, type: 3}
     - time: 0.5
       value: {fileID: -2072487717436624011, guid: a1bf4fd9c3b8ab4499d51bc1dce45494, type: 3}
     - time: 0.6000004
@@ -72,7 +70,6 @@ AnimationClip:
     - {fileID: -6339079501820545670, guid: a1bf4fd9c3b8ab4499d51bc1dce45494, type: 3}
     - {fileID: 2871827919977003417, guid: a1bf4fd9c3b8ab4499d51bc1dce45494, type: 3}
     - {fileID: -9182136264871340706, guid: a1bf4fd9c3b8ab4499d51bc1dce45494, type: 3}
-    - {fileID: -5463145568552895679, guid: a1bf4fd9c3b8ab4499d51bc1dce45494, type: 3}
     - {fileID: -2072487717436624011, guid: a1bf4fd9c3b8ab4499d51bc1dce45494, type: 3}
     - {fileID: -8705729055026982722, guid: a1bf4fd9c3b8ab4499d51bc1dce45494, type: 3}
     - {fileID: 4539388884251236029, guid: a1bf4fd9c3b8ab4499d51bc1dce45494, type: 3}
@@ -105,4 +102,18 @@ AnimationClip:
   m_EulerEditorCurves: []
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
-  m_Events: []
+  m_Events:
+  - time: 0
+    functionName: DisablePlayerMovement
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 1.3
+    functionName: EnablePlayerMovement
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0

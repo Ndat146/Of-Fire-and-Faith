@@ -26,7 +26,10 @@ public class RandomWaveSpawner : MonoBehaviour
     
     private RoomManager roomManager; // Thêm biến này
     private Transform playerTransform; // ✨ THÊM BIẾN NÀY
-
+    [Header("Flying Spawn Settings")]
+    [Tooltip("Độ cao cộng thêm khi spawn quái bay (so với mặt đất)")]
+    [SerializeField] private float flyingSpawnHeight = 5f;
+    
     private void Awake()
     {
         roomManager = FindObjectOfType<RoomManager>(); // Tự tìm RoomManager
@@ -85,12 +88,20 @@ public class RandomWaveSpawner : MonoBehaviour
             Debug.LogError("Không thể tìm thấy vị trí hợp lệ trên mặt đất trong khu vực spawn!");
             return;
         }
+        if (monsterData.isFlying)
+        {
+            // ...thì cộng thêm độ cao cho vị trí spawn
+            spawnPosition.y += flyingSpawnHeight;
+        }
+
 
         // 4. Tạo ra quái vật
         GameObject monsterInstance = Instantiate(monsterData.monsterPrefab, spawnPosition, Quaternion.identity);
         EnemyBase enemyScript = monsterInstance.GetComponent<EnemyBase>();
 
         if (enemyScript == null) return;
+        enemyScript.SetRoomManager(this.roomManager);
+
         enemyScript.Setup(playerTransform);
 
         // 5. Logic Tinh anh

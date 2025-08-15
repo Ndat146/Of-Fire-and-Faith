@@ -710,7 +710,7 @@ GameObject:
   - component: {fileID: 5208180554779576232}
   m_Layer: 9
   m_Name: Hurtbox
-  m_TagString: Untagged
+  m_TagString: PlayerHurtbox
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
