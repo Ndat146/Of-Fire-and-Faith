@@ -4,33 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="loi Skulll wolf khong gay sat thuong">
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/HeavyAirAttack_Land.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/HeavyAirAttack_Land.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/Joanna.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/Joanna.controller" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Attack/spr_NecromancerAttackEffectWithBkg_strip47.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Attack/spr_NecromancerAttackEffectWithBkg_strip47.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Attack/spr_NecromancerAttackEffect_strip47.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Attack/spr_NecromancerAttackEffect_strip47.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Attack/spr_NecromancerAttackWithEffectWithBkg_strip47.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Attack/spr_NecromancerAttackWithEffectWithBkg_strip47.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Attack/spr_NecromancerAttackWithEffect_strip47.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Attack/spr_NecromancerAttackWithEffect_strip47.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Attack/spr_NecromancerAttackWithoutEffectWithBkg_strip47.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Attack/spr_NecromancerAttackWithoutEffectWithBkg_strip47.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Attack/spr_NecromancerAttackWithoutEffect_strip47.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Attack/spr_NecromancerAttackWithoutEffect_strip47.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Death/spr_NecromancerDeathWithBkg_strip52.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Death/spr_NecromancerDeathWithBkg_strip52.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Death/spr_NecromancerDeath_strip52.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Death/spr_NecromancerDeath_strip52.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/GetHit/spr_NecromancerGetHitEffectWithBkg_strip9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/GetHit/spr_NecromancerGetHitEffectWithBkg_strip9.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/GetHit/spr_NecromancerGetHitEffect_strip9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/GetHit/spr_NecromancerGetHitEffect_strip9.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/GetHit/spr_NecromancerGetHitWithBkg_strip9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/GetHit/spr_NecromancerGetHitWithBkg_strip9.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/GetHit/spr_NecromancerGetHitWithoutEffectWithBkg_strip9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/GetHit/spr_NecromancerGetHitWithoutEffectWithBkg_strip9.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/GetHit/spr_NecromancerGetHitWithoutEffect_strip9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/GetHit/spr_NecromancerGetHitWithoutEffect_strip9.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/GetHit/spr_NecromancerGetHit_strip9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/GetHit/spr_NecromancerGetHit_strip9.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Idle/spr_NecromancerIdleWithBkg_strip50.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Idle/spr_NecromancerIdleWithBkg_strip50.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Idle/spr_NecromancerIdle_strip50.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Idle/spr_NecromancerIdle_strip50.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Jump/spr_NecromancerIdle_strip50.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Jump/spr_NecromancerIdle_strip50.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Jump/spr_NecromancerJumpWithBkg_strip12.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Jump/spr_NecromancerJumpWithBkg_strip12.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Spawn/spr_NecromancerSpawnWithBkg_strip20.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Spawn/spr_NecromancerSpawnWithBkg_strip20.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Spawn/spr_NecromancerSpawn_strip20.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Spawn/spr_NecromancerSpawn_strip20.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Walk/spr_NecromancerWalkWithBkg_strip10.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Walk/spr_NecromancerWalkWithBkg_strip10.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Walk/spr_NecromancerWalk_strip10.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Neggeromancer/Walk/spr_NecromancerWalk_strip10.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Player.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Player.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="Fix Bug Heavy Air Attack">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/BoD/BoD Spell.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/BoD/BoD Spell.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Player/Joanna.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Player/Joanna.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Damageable/AttackHitbox.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/AttackHitbox.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Damageable/CombatController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/CombatController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Damageable/HealthSystem.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/HealthSystem.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Damageable/Spell.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/Spell.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/StateDebugLogger.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/StateDebugLogger.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Room/RandomWaveSpawner.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Room/RandomWaveSpawner.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Room/RoomManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Room/RoomManager.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,7 +25,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="cuonglt-Necromancer" />
+        <entry key="$PROJECT_DIR$" value="Dev" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -88,7 +73,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "Dev",
+    "git-widget-placeholder": "cuonglt-flyingdemon",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
@@ -297,7 +282,15 @@
       <option name="project" value="LOCAL" />
       <updated>1755196618430</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="Fix Bug Heavy Air Attack">
+      <option name="closed" value="true" />
+      <created>1755252750054</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1755252750054</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -337,7 +330,8 @@
     <MESSAGE value="di ngu" />
     <MESSAGE value="di ngu2" />
     <MESSAGE value="loi Skulll wolf khong gay sat thuong" />
-    <option name="LAST_COMMIT_MESSAGE" value="loi Skulll wolf khong gay sat thuong" />
+    <MESSAGE value="Fix Bug Heavy Air Attack" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix Bug Heavy Air Attack" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

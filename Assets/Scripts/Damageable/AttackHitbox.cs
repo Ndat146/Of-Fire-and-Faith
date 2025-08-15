@@ -45,16 +45,7 @@ public class AttackHitbox : MonoBehaviour
     }
 
     public void SetActive(bool active)
-    {
-        if (active)
-        {
-            // Màu xanh lá cho lệnh BẬT
-            Debug.LogWarning($"<color=lime>!!! LỆNH BẬT HITBOX !!! được thực thi trên '{this.gameObject.name}'</color>", this.gameObject);
-        }
-        else
-        {
-            // Màu đỏ cho lệnh TẮT
-            Debug.LogWarning($"<color=red>--- LỆNH TẮT HITBOX --- được thực thi trên '{this.gameObject.name}'</color>", this.gameObject);
-        }        GetComponent<Collider2D>().enabled = active;
+    { 
+        GetComponent<Collider2D>().enabled = active;
     }
 }

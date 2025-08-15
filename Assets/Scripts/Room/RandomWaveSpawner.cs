@@ -91,6 +91,8 @@ public class RandomWaveSpawner : MonoBehaviour
         EnemyBase enemyScript = monsterInstance.GetComponent<EnemyBase>();
 
         if (enemyScript == null) return;
+        enemyScript.SetRoomManager(this.roomManager);
+
         enemyScript.Setup(playerTransform);
 
         // 5. Logic Tinh anh

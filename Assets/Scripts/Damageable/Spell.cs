@@ -18,6 +18,8 @@ public class Spell : MonoBehaviour
     }
     public void ActivateDamage()
     {
+        Debug.LogError("---!!! VÙNG SÁT THƯƠNG ĐÃ ĐƯỢC KÍCH HOẠT (ActivateDamage called) !!!---");
+
         Debug.Log("Vùng sát thương của tia sét BẬT!");
         if (damageCollider != null)
         {
@@ -37,14 +39,9 @@ public class Spell : MonoBehaviour
     // Hàm này sẽ được gọi khi có đối tượng khác đi vào Trigger
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // ✨ DEBUG 1: KIỂM TRA XEM VA CHẠM CÓ ĐƯỢC GHI NHẬN KHÔNG?
-        // Dòng này sẽ cho chúng ta biết tia sét đã va chạm với cái gì.
-        Debug.Log($"<color=cyan>Tia sét đã va chạm với: {other.gameObject.name} (Tag: {other.tag})</color>");
-
         if (hasDamaged) return;
 
         // ✨ DEBUG 2: KIỂM TRA TAG
-        // Chúng ta đang tìm kiếm tag "PlayerHurtbox". Hãy đảm bảo nó khớp 100%.
         if (other.CompareTag("PlayerHurtbox")) 
         {
             Debug.Log("<color=green>Đã tìm thấy đối tượng có tag 'PlayerHurtbox'!</color>");
