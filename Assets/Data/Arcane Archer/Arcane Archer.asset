@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91e89ff61ac95224792a015f410714c5, type: 3}
   m_Name: Arcane Archer
   m_EditorClassIdentifier: 
-  monsterName: 
+  monsterName: Arcane Archer
   monsterPrefab: {fileID: 1713113480360175820, guid: 1adb76ace09ef024196ceac7c9de9dbf, type: 3}
   characterData: {fileID: 11400000, guid: 96e644c142a115048975bed206e558f1, type: 2}
+  isFlying: 0
   skills:
   - {fileID: 11400000, guid: 793e4c6bc690d4048b4e16a3b2da09bf, type: 2}

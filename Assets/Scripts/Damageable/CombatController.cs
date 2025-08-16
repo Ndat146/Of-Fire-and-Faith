@@ -179,7 +179,6 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
         // 3. BÂY GIỜ MỚI KÍCH HOẠT TRIGGER HURT
         // Vì tất cả các trigger khác đã bị hủy, chỉ có Hurt được thực thi.
         anim.SetTrigger("Hurt"); 
-        Debug.Log(">>> Đã reset các trigger khác và kích hoạt Trigger 'Hurt'!");
     }
 
     // ✨ HÀM NÀY SẼ ĐƯỢC GỌI BẰNG ANIMATION EVENT
