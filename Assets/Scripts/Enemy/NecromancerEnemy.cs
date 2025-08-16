@@ -4,10 +4,6 @@ using System.Collections;
 
 public class NecromancerEnemy : EnemyBase
 {
-    [Header("Necromancer AI")]
-    [Tooltip("Khoảng cách mà Necromancer bắt đầu bỏ chạy")]
-    [SerializeField] private float fleeDistance = 3f;
-
     [Header("Necromancer Skills")]
     [Tooltip("Kỹ năng Triệu hồi Sói")]
     [SerializeField] private SkillData summonSkill;
@@ -23,12 +19,10 @@ public class NecromancerEnemy : EnemyBase
         {
             currentState = AIState.Idle;
             SwitchState(currentState);
-            anim.SetInteger("State", 0);
             return;
         }
-        if (isAttacking)
+        if (isAttacking) // Vẫn giữ lại để tránh bị trượt khi đang ra đòn
         {
-            // Dừng di chuyển trong lúc đang ra đòn để tránh bị trượt
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             return;
         }
@@ -43,32 +37,29 @@ public class NecromancerEnemy : EnemyBase
         }
         else // Nếu thấy người chơi...
         {
-            if (distanceToPlayer < fleeDistance)
+            // Sử dụng fleeDistance từ lớp cha
+            if (distanceToPlayer < this.fleeDistance)
             {
-                // Nếu player quá gần, có 2 trường hợp
-                // Chúng ta dùng hàm CanCurrentlyAttack() có sẵn trong EnemyBase
                 if (!IsSkillOnCooldown(meleeAttackSkill))
                 {
-                    // Trường hợp 1: Tấn công trước rồi mới chạy
                     currentState = AIState.Attack;
                 }
                 else
                 {
-                    // Trường hợp 2: Đang cooldown, chạy ngay lập tức
                     currentState = AIState.Flee;
                 }
             }
-            else if (distanceToPlayer <= attackRange)
+            // Sử dụng attackRange từ lớp cha
+            else if (distanceToPlayer <= this.attackRange)
             {
-                // Nếu ở trong tầm tấn công (nhưng ngoài tầm bỏ chạy), thì TRIỆU HỒI
                 currentState = AIState.Summon;
             }
-            else // Nếu ở ngoài tầm tấn công nhưng trong tầm nhìn
+            else 
             {
                 currentState = AIState.Chase;
             }
         }
-         
+        
         SwitchState(currentState);
     }
 
@@ -81,61 +72,26 @@ public class NecromancerEnemy : EnemyBase
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         }
 
+        // Gọi hàm SwitchState của cha để xử lý các state chung
+        if (newState == AIState.Idle || newState == AIState.Chase || newState == AIState.Flee)
+        {
+            base.SwitchState(newState);
+            return;
+        }
+        
+        // Xử lý các state đặc biệt của Necromancer
         switch (newState)
         {
-            case AIState.Idle:
-                rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-                anim.SetInteger("State", 0); // Animation Idle
-                break;
-
-            case AIState.Chase:
-                MoveTowardsPlayer();
-                anim.SetInteger("State", 1); // Animation Chạy/Chase
-                break;
-            
             case AIState.Attack:
-                // Hàm ExecuteSkill đã tự kiểm tra cooldown bên trong.
-                // Nó sẽ chỉ kích hoạt animation một lần, các lần gọi sau sẽ bị bỏ qua
-                // cho đến khi hết cooldown.
                 ExecuteSkill(meleeAttackSkill);
-                
-                // Trong lúc chờ cooldown của skill cận chiến, chúng ta cho nó chạy animation Idle.
-                // AI sẽ tự chuyển sang Flee trong frame tiếp theo nếu player vẫn ở gần.
-                if (IsSkillOnCooldown(meleeAttackSkill))
-                {
-                    anim.SetInteger("State", 0); // Chạy anim idle trong lúc chờ
-                }
+                if (IsSkillOnCooldown(meleeAttackSkill)) anim.SetInteger("State", 0);
                 break;
             
-            // ♻️ SỬA LẠI CASE NÀY
             case AIState.Summon:
-                // Tương tự, ExecuteSkill sẽ xử lý cooldown của việc triệu hồi.
                 ExecuteSkill(summonSkill);
-
-                // ✨ ĐÂY LÀ THAY ĐỔI QUAN TRỌNG NHẤT
-                // Thay vì `!CanCurrentlyAttack()`, chúng ta kiểm tra cooldown của chính skill đó.
-                // Nếu skill triệu hồi đang trong thời gian hồi...
-                if (IsSkillOnCooldown(summonSkill))
-                {
-                    // ...thì cho nó chạy animation Idle để đứng chờ.
-                    anim.SetInteger("State", 0);
-                }
-                break;
-
-            case AIState.Flee:
-                MoveAwayFromPlayer();
-                anim.SetInteger("State", 2); // Animation Bỏ chạy
+                if (IsSkillOnCooldown(summonSkill)) anim.SetInteger("State", 0);
                 break;
         }
-    }
-
-    // Hàm di chuyển ra xa khỏi người chơi
-    private void MoveAwayFromPlayer()
-    {
-        if (player == null) return;
-        Vector2 direction = (transform.position - player.position).normalized;
-        rb.linearVelocity = new Vector2(direction.x * stats.moveSpeed, rb.linearVelocity.y);
-        FaceDirection(direction.x);
     }
     
     // ✨ HÀM NÀY SẼ ĐƯỢC GỌI BẰNG ANIMATION EVENT từ animation triệu hồi
@@ -150,15 +106,5 @@ public class NecromancerEnemy : EnemyBase
 
         // Tạo ra con sói từ prefab được gán trong SkillData
         Instantiate(summonSkill.effectPrefab, spawnPos, Quaternion.identity);
-    }
-
-    // Vẽ Gizmos để dễ dàng debug trong Editor
-    protected override void OnDrawGizmosSelected()
-    {
-        base.OnDrawGizmosSelected(); // Giữ lại gizmos của tầm nhìn và tầm đánh
-
-        // Vẽ thêm vòng tròn của tầm bỏ chạy (fleeDistance)
-        Gizmos.color = Color.magenta;
-        Gizmos.DrawWireSphere(transform.position, fleeDistance);
     }
 }

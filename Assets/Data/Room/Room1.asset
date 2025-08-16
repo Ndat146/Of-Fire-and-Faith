@@ -16,7 +16,7 @@ MonoBehaviour:
   waves:
   - waveName: "Circle K l\xE0 Oke"
     monstersInWave:
-    - monsterData: {fileID: 11400000, guid: 4fdd3a2e90335df41a084161ac4ec451, type: 2}
+    - monsterData: {fileID: 11400000, guid: 657964ac794547949b6d81bfdfed5230, type: 2}
       count: 1
   - waveName: Oge
     monstersInWave:

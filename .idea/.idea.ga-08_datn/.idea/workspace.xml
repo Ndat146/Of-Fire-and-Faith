@@ -4,26 +4,22 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="fix bug Spell BoD ko gây dmg cho player&#10;fix bug ko chuyển wave">
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="Add Axion">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/001.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/001.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/002.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/002.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/003.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/003.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/004.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/004.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/005.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/005.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/006.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/006.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/007.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/007.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/008.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/008.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/009.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Earth_Spike/009.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Attack 1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Attack 1.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Attack 2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Attack 2.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Dash.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Dash.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Death.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Death.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Fall.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Fall.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Hurt.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Hurt.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Idle.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Idle.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Jump.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Jump.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Run.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Enemy Asset/Axion/Run.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Arcane Archer/Arcane Archer.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Arcane Archer/Arcane Archer.controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Arcane Archer/Arcane Archer Stats.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Arcane Archer/Arcane Archer Stats.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Arcane Archer/Arcane Archer.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Arcane Archer/Arcane Archer.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Arcane Archer/Attack.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Arcane Archer/Attack.asset.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Axion/Attack.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Axion/Attack.asset.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Room/Room1.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Room/Room1.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Arcane Archer/Arcane Archer.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Arcane Archer/Arcane Archer.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Player.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Player.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Damageable/CombatController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/CombatController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/ArcaneArcherEnemy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/ArcaneArcherEnemy.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/NecromancerEnemy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/NecromancerEnemy.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,6 +52,7 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Assets Game/Battle vfx/Earth_Spike/001.png.meta" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/AttackHitbox.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/HealthSystem.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/Hurtbox.cs" root0="FORCE_HIGHLIGHTING" />
@@ -307,7 +304,15 @@
       <option name="project" value="LOCAL" />
       <updated>1755267707925</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="Add Axion">
+      <option name="closed" value="true" />
+      <created>1755310273356</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1755310273356</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -349,7 +354,8 @@
     <MESSAGE value="loi Skulll wolf khong gay sat thuong" />
     <MESSAGE value="Fix Bug Heavy Air Attack" />
     <MESSAGE value="fix bug Spell BoD ko gây dmg cho player&#10;fix bug ko chuyển wave" />
-    <option name="LAST_COMMIT_MESSAGE" value="fix bug Spell BoD ko gây dmg cho player&#10;fix bug ko chuyển wave" />
+    <MESSAGE value="Add Axion" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add Axion" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

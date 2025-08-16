@@ -217,21 +217,18 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: 96e644c142a115048975bed206e558f1, type: 2}
   attackHitboxes: []
   isHurt: 0
-  visionRange: 3
+  visionRange: 4.43
   visionAngle: 360
-  attackRange: 2
+  attackRange: 4.43
+  fleeDistance: 1
   visionObstacleLayer:
     serializedVersion: 2
     m_Bits: 0
   skills:
   - {fileID: 11400000, guid: 793e4c6bc690d4048b4e16a3b2da09bf, type: 2}
-  attackCooldown: 1
   currentState: 0
-  monsterData: {fileID: 11400000, guid: 657964ac794547949b6d81bfdfed5230, type: 2}
-  preferredDistance: 1.7
-  fleeDistance: 1.32
+  preferredDistance: 4.43
   projectileSpawnPoint: {fileID: 653303443465983472}
-  currentState: 0
 --- !u!1 &2142456273598523767
 GameObject:
   m_ObjectHideFlags: 0

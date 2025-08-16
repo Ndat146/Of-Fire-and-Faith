@@ -10,20 +10,22 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cdfb2e3979c839544873142cdac24f23, type: 3}
-  m_Name: Attack
+  m_Name: Arcane Archer Attack
   m_EditorClassIdentifier: 
   skillName: 
   animationTrigger: Attack
-  cooldown: 1
-  damageMultiplier: 1
+  cooldown: 3
+  damageMultiplier: 2
   hitboxIndex: 0
   knockbackForce: 0
   knockbackAngle: 45
   effectPrefab: {fileID: 0}
   projectilePrefab: {fileID: 6106619261629907841, guid: 2c2e04839099e7d42a53a9f2f91427a7, type: 3}
   projectileSpeed: 10
-  projectileLifetime: 3
+  projectileLifetime: 2
   behaviour: 0
   healAmount: 0
   attackBuffMultiplier: 0
   buffDuration: 0
+  slowMultiplier: 1
+  slowDuration: 0
