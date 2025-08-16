@@ -217,9 +217,9 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: 96e644c142a115048975bed206e558f1, type: 2}
   attackHitboxes: []
   isHurt: 0
-  visionRange: 4.43
+  visionRange: 4.5
   visionAngle: 360
-  attackRange: 4.43
+  attackRange: 4
   fleeDistance: 1
   visionObstacleLayer:
     serializedVersion: 2
@@ -227,7 +227,7 @@ MonoBehaviour:
   skills:
   - {fileID: 11400000, guid: 793e4c6bc690d4048b4e16a3b2da09bf, type: 2}
   currentState: 0
-  preferredDistance: 4.43
+  preferredDistance: 3.6
   projectileSpawnPoint: {fileID: 653303443465983472}
 --- !u!1 &2142456273598523767
 GameObject:
