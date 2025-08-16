@@ -4,22 +4,26 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="Add Axion">
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="Archer adjust">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Arcane Archer/Arcane Archer.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Arcane Archer/Arcane Archer.controller" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Arcane Archer/Arcane Archer Stats.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Arcane Archer/Arcane Archer Stats.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Arcane Archer/Arcane Archer.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Arcane Archer/Arcane Archer.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Arcane Archer/Attack.asset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Arcane Archer/Attack.asset.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Axion/Attack.asset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Axion/Attack.asset.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Axion/Axion.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Axion/Axion.controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/BoD/Bringer-of-Death_Idle_1_0.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/BoD/Bringer-of-Death_Idle_1_0.controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/BoD/BoD Spell.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/BoD/BoD Spell.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/Joanna.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Joanna/Joanna.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Data/Room/Room1.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Room/Room1.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Arcane Archer/Arcane Archer.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Arcane Archer/Arcane Archer.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Player.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Player.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Damageable/CombatController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/CombatController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/ArcaneArcherEnemy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/ArcaneArcherEnemy.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Axion/Axion.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Axion/Axion.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/BoD/BoD.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/BoD/BoD.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Flying Demon/Flying Demon.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Flying Demon/Flying Demon.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Knight/Death.anim" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Knight/Death.anim.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Knight/Knight.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Knight/Knight.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/AttackBehaviour.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/AttackBehaviour.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Axion.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Axion.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/ChaseBehaviour.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/ChaseBehaviour.cs.meta" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/NecromancerEnemy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/NecromancerEnemy.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Knight.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Knight.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,7 +56,9 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Animation/Joanna/AirAtkCombo.anim" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Assets Game/Battle vfx/Earth_Spike/001.png.meta" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Data/Arcane Archer/Arcane Archer.asset" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/AttackHitbox.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/HealthSystem.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/Hurtbox.cs" root0="FORCE_HIGHLIGHTING" />
@@ -74,20 +80,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "cuonglt-Axion",
-    "node.js.detected.package.eslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;cuonglt-Axion&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.1.3f1\Editor\Unity.exe" />
@@ -312,7 +318,15 @@
       <option name="project" value="LOCAL" />
       <updated>1755310273356</updated>
     </task>
-    <option name="localTasksCounter" value="20" />
+    <task id="LOCAL-00020" summary="Archer adjust">
+      <option name="closed" value="true" />
+      <created>1755345652571</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1755345652571</updated>
+    </task>
+    <option name="localTasksCounter" value="21" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -355,7 +369,8 @@
     <MESSAGE value="Fix Bug Heavy Air Attack" />
     <MESSAGE value="fix bug Spell BoD ko gây dmg cho player&#10;fix bug ko chuyển wave" />
     <MESSAGE value="Add Axion" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add Axion" />
+    <MESSAGE value="Archer adjust" />
+    <option name="LAST_COMMIT_MESSAGE" value="Archer adjust" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

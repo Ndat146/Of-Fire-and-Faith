@@ -17,6 +17,8 @@ public enum AIState
 public class EnemyBase : CombatController
 {
     [Header("AI Settings")]
+    [Tooltip("Kẻ địch này có khả năng bỏ chạy khi người chơi lại quá gần không?")]
+    [SerializeField] protected bool canFlee = true;
     [SerializeField] private float visionRange = 10f;
     [SerializeField] [Range(0, 360)] private float visionAngle = 90f;
     [SerializeField] protected float attackRange = 2f;
@@ -95,66 +97,59 @@ public class EnemyBase : CombatController
 
     protected virtual void Update()
     {
+        // --- Điều kiện tiên quyết ---
         if (IsDead || player == null || (playerHealthSystem != null && playerHealthSystem.isDead))
         {
-            currentState = AIState.Idle;
-            SwitchState(currentState);
+            // Nếu không có mục tiêu, luôn là Idle
+            if (currentState != AIState.Idle)
+            {
+                currentState = AIState.Idle;
+                SwitchState(currentState);
+            }
             return;
         }
 
+        // --- Thu thập thông tin ---
         bool isPlayerInVision = CheckPlayerInVision();
         float distanceToPlayer = Vector2.Distance(transform.position, player.position);
-        bool isPlayerInAttackRange = distanceToPlayer <= this.attackRange;
-        bool isPlayerTooClose = distanceToPlayer < this.fleeDistance; // ✨ Điều kiện bỏ chạy
+        SkillData mainSkill = (skills != null && skills.Length > 0) ? skills[0] : null;
 
-        switch (currentState)
+        // --- BỘ NÃO QUYẾT ĐỊNH TRẠNG THÁI MỚI (Logic chuẩn cho cận chiến) ---
+
+        // Quy tắc 1: Nếu mất dấu hoàn toàn, quay về Idle.
+        if (!isPlayerInVision)
         {
-            case AIState.Idle:
-                if (isPlayerInVision)
-                {
-                    currentState = AIState.Chase;
-                }
-                break;
-
-            case AIState.Chase:
-                if (isPlayerTooClose)
-                {
-                    currentState = AIState.Flee;
-                }
-                else if (isPlayerInAttackRange)
+            currentState = AIState.Idle;
+        }
+        else // Nếu thấy người chơi...
+        {
+            // Quy tắc 2: Kiểm tra Flee (chỉ khi được cho phép)
+            if (canFlee && distanceToPlayer < this.fleeDistance)
+            {
+                currentState = AIState.Flee;
+            }
+            // Quy tắc 3: Nếu Player ở ngoài tầm đánh, phải đuổi theo (Chase)
+            else if (distanceToPlayer > this.attackRange)
+            {
+                currentState = AIState.Chase;
+            }
+            // Quy tắc 4: Nếu Player đã ở trong tầm đánh
+            else
+            {
+                // Nếu skill sẵn sàng -> Tấn công (Attack)
+                if (!IsSkillOnCooldown(mainSkill))
                 {
                     currentState = AIState.Attack;
                 }
-                else if (!isPlayerInVision)
+                // Nếu skill đang cooldown -> Đứng chờ (Idle)
+                else
                 {
                     currentState = AIState.Idle;
                 }
-                break;
-
-            case AIState.Attack:
-                if (isPlayerTooClose)
-                {
-                    currentState = AIState.Flee;
-                }
-                else if (!isPlayerInAttackRange)
-                {
-                    currentState = AIState.Chase;
-                }
-                break;
-            
-            case AIState.Flee:
-                if (!isPlayerTooClose && isPlayerInVision)
-                {
-                    currentState = AIState.Chase;
-                }
-                else if (!isPlayerInVision)
-                {
-                    currentState = AIState.Idle;
-                }
-                break;
+            }
         }
-        Debug.Log($"<color=yellow>AI Decision:</color> Distance: {distanceToPlayer:F2}, isTooClose: {isPlayerTooClose}, isVisible: {isPlayerInVision} --> <color=cyan>Final State: {currentState}</color>");
-
+    
+        // --- Ra lệnh thực thi ---
         SwitchState(currentState);
     }
 
@@ -173,6 +168,8 @@ public class EnemyBase : CombatController
                 break;
 
             case AIState.Attack:
+                rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+                anim.SetInteger(StateID, 0);
                 AttemptToAttack();
                 // (Optional) Logic chờ cooldown có thể cần tinh chỉnh nếu cần
                 break;

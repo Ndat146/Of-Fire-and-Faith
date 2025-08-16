@@ -246,16 +246,17 @@ MonoBehaviour:
   attackHitboxes:
   - {fileID: 5767910034792504823}
   isHurt: 0
-  visionRange: 2
+  canFlee: 0
+  visionRange: 3.5
   visionAngle: 360
-  attackRange: 1.5
+  attackRange: 0.63
+  fleeDistance: 0
   visionObstacleLayer:
     serializedVersion: 2
     m_Bits: 0
   skills:
   - {fileID: 11400000, guid: 997d6f7642db58440b647fe167b825ca, type: 2}
   currentState: 0
-  monsterData: {fileID: 11400000, guid: 4fdd3a2e90335df41a084161ac4ec451, type: 2}
 --- !u!50 &5669581253736758393
 Rigidbody2D:
   serializedVersion: 5
