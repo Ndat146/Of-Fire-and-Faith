@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdfb2e3979c839544873142cdac24f23, type: 3}
   m_Name: Attack2
   m_EditorClassIdentifier: 
-  skillName: 
+  skillName: Attack2
   animationTrigger: DoAttack2
   cooldown: 1
   damageMultiplier: 1
-  hitboxIndex: 1
+  hitboxIndex: 3
   knockbackForce: 0
   knockbackAngle: 45
   effectPrefab: {fileID: 0}

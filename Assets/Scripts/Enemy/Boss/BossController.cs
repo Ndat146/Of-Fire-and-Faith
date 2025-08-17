@@ -107,6 +107,20 @@ public class BossController : CombatController
         }
     }
 
+    public void SetCurrentSkill(int index)
+    {
+        if (skills != null && index >= 0 && index < skills.Length)
+        {
+            currentSkill = skills[index];
+            Debug.Log($"[🌀 BossController] currentSkill đã được cập nhật: {currentSkill.skillName} (index {index})");
+        }
+        else
+        {
+            Debug.LogWarning($"⚠️ Skill index {index} không hợp lệ trong BossController của {gameObject.name}");
+        }
+    }
+
+
     protected virtual void OnDrawGizmosSelected()
     {
         // Vẽ tầm tấn công của boss

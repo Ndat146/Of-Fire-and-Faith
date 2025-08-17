@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cdfb2e3979c839544873142cdac24f23, type: 3}
-  m_Name: Attack5
+  m_Name: Attack1 - 2
   m_EditorClassIdentifier: 
   skillName: 
-  animationTrigger: DoAttack5
+  animationTrigger: DoAttack1
   cooldown: 1
   damageMultiplier: 1
-  hitboxIndex: 4
+  hitboxIndex: 1
   knockbackForce: 0
   knockbackAngle: 45
   effectPrefab: {fileID: 0}

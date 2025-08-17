@@ -189,12 +189,15 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     public void AnimationEvent_EnableHitbox()
     {
         if (IsDead || currentSkill == null) return;
-        
+
+        Debug.Log($"[⚔️ EnableHitbox] Skill: {currentSkill.skillName}, hitboxIndex: {currentSkill.hitboxIndex}");
+
         int index = currentSkill.hitboxIndex;
         if (attackHitboxes != null && index >= 0 && index < attackHitboxes.Length)
         {
             if (attackHitboxes[index] != null)
             {
+                Debug.Log($"✅ Hitbox [{index}] đã được bật cho skill: {currentSkill.skillName}");
                 attackHitboxes[index].SetActive(true);
             }
         }

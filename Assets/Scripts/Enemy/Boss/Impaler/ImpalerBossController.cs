@@ -23,7 +23,7 @@ public class ImpalerBossController : BossController
         canMove = true;
         canAttackByRange = true;
 
-        //impalerSkills = monsterData.skills;
+        skills = impalerSkills; // Gán vào biến của BossController để dùng chung logic
 
         if (impalerSkills == null || impalerSkills.Length == 0)
         {
@@ -39,28 +39,32 @@ public class ImpalerBossController : BossController
 
         if (IsDead || player == null) return;
 
-        // ➤ Nếu boss đang ở trong tầm đánh
-        if (IsInAttackRange())
+        // 👉 Nếu đang tấn công, không di chuyển
+        if (!isAttacking)
         {
-            // ➤ Gọi trạng thái idle khi chuẩn bị tấn công
-            anim.SetInteger("State", 0);
-
-            attackTimer += Time.deltaTime;
-
-            if (attackTimer >= attackInterval)
-            {
-                TriggerNextAttack();
-                attackTimer = 0f;
-            }
-        }
-        else
-        {
-            // ➤ Ngoài tầm đánh thì di chuyển
-            if (canMove)
+            if (canMove && !IsInAttackRange())
             {
                 MoveTowardsPlayer();
                 anim.SetInteger("State", 1); // Walk
             }
+            else
+            {
+                anim.SetInteger("State", 0); // Idle
+            }
+        }
+        else
+        {
+            // Đảm bảo boss dừng khi đang dùng chiêu
+            anim.SetInteger("State", 0);
+        }
+
+        // ✅ Xử lý thời gian để ra đòn
+        attackTimer += Time.deltaTime;
+
+        if (attackTimer >= attackInterval && IsInAttackRange() && !isAttacking)
+        {
+            TriggerNextAttack();
+            attackTimer = 0f;
         }
     }
 
@@ -71,12 +75,11 @@ public class ImpalerBossController : BossController
 
         currentSkill = impalerSkills[currentSkillIndex];
 
-        // Mapping index → trigger name
         int skillNumber = GetSkillNumberByIndex(currentSkillIndex);
 
         if (skillNumber != -1)
         {
-            anim.SetInteger("State", 0);
+            isAttacking = true;
             anim.SetTrigger($"DoAttack{skillNumber}");
         }
         else

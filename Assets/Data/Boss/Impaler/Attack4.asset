@@ -16,7 +16,7 @@ MonoBehaviour:
   animationTrigger: DoAttack4
   cooldown: 1
   damageMultiplier: 1
-  hitboxIndex: 3
+  hitboxIndex: 9
   knockbackForce: 0
   knockbackAngle: 45
   effectPrefab: {fileID: 0}
