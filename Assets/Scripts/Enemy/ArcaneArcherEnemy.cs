@@ -7,8 +7,6 @@ public class ArcaneArcherEnemy : EnemyBase
     [Header("Archer AI Behaviour")]
     [Tooltip("Archer sẽ cố gắng giữ khoảng cách này với người chơi")]
     [SerializeField] private float preferredDistance = 8f;
-    [Tooltip("Archer sẽ bắt đầu bỏ chạy nếu người chơi lại quá gần")]
-    [SerializeField] private float fleeDistance = 4f;
 
     [Header("Archer Specifics")]
     [Tooltip("Điểm mà mũi tên sẽ được tạo ra từ đó")]
@@ -17,102 +15,66 @@ public class ArcaneArcherEnemy : EnemyBase
     // Ghi đè (override) hàm Update của EnemyBase để tạo ra logic AI riêng cho Archer
     protected override void Update()
     {
-        // Các kiểm tra cơ bản: Chết, không có người chơi, hoặc người chơi đã chết
+        // --- Điều kiện tiên quyết: Nếu chết hoặc không có người chơi ---
         if (IsDead || player == null || (playerHealthSystem != null && playerHealthSystem.isDead))
         {
             currentState = AIState.Idle;
             SwitchState(currentState);
-            // Cập nhật Animator để đảm bảo trạng thái visuaal đúng
-            anim.SetInteger("State", 0);
             return;
         }
 
-        // Cập nhật trạng thái isGrounded cho Animator nếu cần cho các animation khác
-        // bool isGrounded = Physics2D.OverlapCircle(...);
-        // anim.SetBool("isGrounded", isGrounded);
-
-        // --- BỘ NÃO QUYẾT ĐỊNH CỦA ARCHER ---
+        // --- Thu thập thông tin ---
         bool isPlayerInVision = CheckPlayerInVision();
         float distanceToPlayer = Vector2.Distance(transform.position, player.position);
+        
+        // Giả sử Archer chỉ có 1 kỹ năng tấn công chính ở vị trí đầu tiên trong mảng skills
+        SkillData mainAttackSkill = (skills != null && skills.Length > 0) ? skills[0] : null;
 
+        // --- BỘ NÃO QUYẾT ĐỊNH TRẠNG THÁI ---
+
+        // Quy tắc 1: Nếu mất dấu người chơi, luôn quay về Idle
         if (!isPlayerInVision)
         {
-            currentState = AIState.Idle; // Mất dấu thì đứng yên
+            currentState = AIState.Idle;
         }
         else // Nếu thấy người chơi...
         {
-            if (distanceToPlayer < fleeDistance)
+            // Quy tắc 2: Nếu người chơi quá gần, luôn ưu tiên bỏ chạy (Flee)
+            if (distanceToPlayer < this.fleeDistance)
             {
-                // Nếu người chơi quá gần, BỎ CHẠY!
                 currentState = AIState.Flee;
             }
+            // Quy tắc 3: Nếu người chơi quá xa, đuổi theo (Chase)
             else if (distanceToPlayer > preferredDistance)
             {
-                // Nếu người chơi ở xa, ĐUỔI THEO để vào khoảng cách đẹp
                 currentState = AIState.Chase;
             }
+            // Quy tắc 4: Nếu người chơi ở khoảng cách lý tưởng (giữa flee và preferred)
             else
             {
-                // Nếu ở khoảng cách lý tưởng, TẤN CÔNG
-                currentState = AIState.Attack;
+                // Đây là logic cốt lõi bạn muốn:
+                // Nếu skill KHÔNG trong cooldown -> Tấn công (Attack)
+                if (!IsSkillOnCooldown(mainAttackSkill))
+                {
+                    currentState = AIState.Attack;
+                }
+                // Nếu skill ĐANG trong cooldown -> Đứng chờ (Idle)
+                else
+                {
+                    currentState = AIState.Idle;
+                }
             }
         }
-        
-        // Sau khi quyết định, thực thi hành động
+
+        // --- Ra lệnh thực thi ---
+        // Sau khi bộ não đã quyết định, ra lệnh cho SwitchState của lớp cha thực hiện hành động
         SwitchState(currentState);
     }
 
-    // Hàm thực thi hành động dựa trên trạng thái đã quyết định
-    private void SwitchState(AIState newState)
-    {
-        switch (newState)
-        {
-            case AIState.Idle:
-                rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-                anim.SetInteger("State", 0); // Animation Idle
-                break;
-
-            case AIState.Chase:
-                MoveTowardsPlayer();
-                anim.SetInteger("State", 1); // Animation Chạy
-                break;
-            
-            case AIState.Flee:
-                MoveAwayFromPlayer();
-                anim.SetInteger("State", 2); // Animation Bỏ chạy (có thể dùng lại anim chạy)
-                break;
-
-            case AIState.Attack:
-                // Cố gắng tấn công.
-                AttemptToAttack();
-                
-                // KIỂM TRA MỚI:
-                // Dùng logic tương tự EnemyBase để cho Cung thủ đứng yên chờ cooldown.
-                if (currentSkill != null && IsSkillOnCooldown(currentSkill))
-                {
-                    anim.SetInteger("State", 0);
-                }
-                break;
-        }
-    }
-
-    // Hàm di chuyển ra xa khỏi người chơi
-    private void MoveAwayFromPlayer()
-    {
-        if (player == null) return;
-
-        // Tính toán hướng ngược lại với người chơi
-        Vector2 direction = (transform.position - player.position).normalized;
-        rb.linearVelocity = new Vector2(direction.x * stats.moveSpeed, rb.linearVelocity.y);
-        FaceDirection(direction.x); // Quay mặt cho đúng (thường là quay lưng lại)
-    }
-
-    // Hàm này sẽ được gọi bằng Animation Event từ animation bắn cung
     public void AnimationEvent_FireArrow()
     {
         if (currentSkill == null || currentSkill.projectilePrefab == null || projectileSpawnPoint == null || player == null) return;
     
-        // Quay mặt về phía người chơi lần cuối trước khi bắn để đảm bảo chính xác
         FaceDirection(player.position.x - transform.position.x);
 
         GameObject arrowGO = Instantiate(currentSkill.projectilePrefab, projectileSpawnPoint.position, projectileSpawnPoint.rotation);
@@ -145,20 +107,8 @@ public class ArcaneArcherEnemy : EnemyBase
     }
     protected override void OnDrawGizmosSelected()
     {
-        // QUAN TRỌNG: Gọi lại hàm của lớp cha trước
-        // để giữ lại các vòng Gizmos cũ (tầm đánh, tầm phát hiện)
         base.OnDrawGizmosSelected();
-
-        // --- Vẽ các vòng tròn khoảng cách mới cho Archer ---
-
-        // Đặt màu cho vòng "bỏ chạy" (fleeDistance)
-        Gizmos.color = Color.magenta; // Màu tím cho vùng "quá gần"
-        // Vẽ một vòng tròn tại vị trí của Archer với bán kính là fleeDistance
-        Gizmos.DrawWireSphere(transform.position, fleeDistance);
-
-        // Đặt màu cho vòng "khoảng cách lý tưởng" (preferredDistance)
-        Gizmos.color = Color.cyan; // Màu xanh lam cho vùng "lý tưởng"
-        // Vẽ một vòng tròn tại vị trí của Archer với bán kính là preferredDistance
+        Gizmos.color = Color.cyan;
         Gizmos.DrawWireSphere(transform.position, preferredDistance);
     }
 }

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Arcane Archer Stats
   m_EditorClassIdentifier: 
   maxHealth: 100
-  moveSpeed: 5
+  moveSpeed: 2
   baseAttackDamage: 10

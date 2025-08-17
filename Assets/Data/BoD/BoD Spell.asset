@@ -19,7 +19,7 @@ MonoBehaviour:
   hitboxIndex: 0
   knockbackForce: 0
   knockbackAngle: 0
-  effectPrefab: {fileID: 0}
+  effectPrefab: {fileID: 2743704288287808916, guid: f96778f10e7912042a00a193c6e97dca, type: 3}
   projectilePrefab: {fileID: 2743704288287808916, guid: f96778f10e7912042a00a193c6e97dca, type: 3}
   projectileSpeed: 0
   projectileLifetime: 0
