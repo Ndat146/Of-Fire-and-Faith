@@ -3,13 +3,14 @@ using UnityEngine;
 
 public class BossController : CombatController
 {
-    [Header("Thiết lập bắn")]
-    public GameObject bulletPrefab;
-    public Transform shootPoint;
-
     [Header("Dữ liệu Boss")]
-    public MonsterData monsterData;
     protected SkillData[] skills;
+
+    [Header("Di chuyển & Tấn công")]
+    public bool canMove = false;
+    public bool canAttackByRange = false;
+    public float moveSpeed = 2f;
+    public float attackRange = 2f;
 
     protected Transform player;
 
@@ -23,14 +24,6 @@ public class BossController : CombatController
     {
         base.Start();
 
-        if (monsterData != null)
-        {
-            InitializeFromData();
-        }
-        else
-        {
-            Debug.LogError("❌ Chưa gán MonsterData!", this);
-        }
 
         player = GameObject.FindGameObjectWithTag("Player")?.transform;
 
@@ -46,6 +39,38 @@ public class BossController : CombatController
         if (IsDead || player == null) return;
 
         FacePlayer();
+
+        if (canMove && !isAttacking)
+        {
+            float distanceToPlayer = Vector2.Distance(transform.position, player.position);
+
+            if (canAttackByRange && distanceToPlayer <= attackRange)
+            {
+                AttemptToAttack();
+            }
+            else if (distanceToPlayer > attackRange)
+            {
+                MoveTowardsPlayer();
+            }
+        }
+    }
+
+    protected virtual void MoveTowardsPlayer()
+    {
+        if (player == null) return;
+
+        Vector2 direction = (player.position - transform.position).normalized;
+        transform.position += new Vector3(direction.x, 0, 0) * moveSpeed * Time.deltaTime;
+    }
+
+    protected void AttemptToAttack()
+    {
+        if (skills == null || skills.Length == 0) return;
+
+        int skillIndex = Random.Range(0, skills.Length);
+        SkillData skill = skills[skillIndex];
+
+        ExecuteSkill(skill);
     }
 
     protected virtual void FacePlayer()
@@ -72,8 +97,6 @@ public class BossController : CombatController
 
     public virtual void InitializeFromData()
     {
-        this.stats = monsterData.characterData;
-
         if (stats != null)
         {
             healthSystem.Initialize(stats.maxHealth);
@@ -82,5 +105,12 @@ public class BossController : CombatController
         {
             Debug.LogWarning("⚠️ Không có CharacterStats trong MonsterData!");
         }
+    }
+
+    protected virtual void OnDrawGizmosSelected()
+    {
+        // Vẽ tầm tấn công của boss
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, attackRange);
     }
 }

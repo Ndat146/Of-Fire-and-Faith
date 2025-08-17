@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e89ff61ac95224792a015f410714c5, type: 3}
+  m_Name: Impaler
+  m_EditorClassIdentifier: 
+  monsterName: 
+  monsterPrefab: {fileID: 7666844269163317555, guid: 840963d646fa41e40be9755485a7fd11, type: 3}
+  characterData: {fileID: 11400000, guid: 52a91aa9613cc264eb33347b5cfa38b2, type: 2}
+  isFlying: 0
+  skills:
+  - {fileID: 11400000, guid: f69e93498e06f254fbe06f76d6fcf871, type: 2}
+  - {fileID: 11400000, guid: d0a37dddf876b9b4c98ea8d73c8a5aa0, type: 2}
+  - {fileID: 11400000, guid: fcd06a19990a4484ea34cfd55a83dd29, type: 2}
+  - {fileID: 11400000, guid: ee75aabc7d88db340bdb952dd656da4b, type: 2}
+  - {fileID: 11400000, guid: c3fb93457de56d244b7fab9ea9dc4148, type: 2}
+  - {fileID: 11400000, guid: 914ecdf6861812d4dbbedfe73359844d, type: 2}

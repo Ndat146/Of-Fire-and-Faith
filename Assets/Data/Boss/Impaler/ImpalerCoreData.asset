@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9faef1560e38d34db3fbcdb07f65797, type: 3}
-  m_Name: RiderCoreData
+  m_Name: ImpalerCoreData
   m_EditorClassIdentifier: 
-  maxHealth: 1000
+  maxHealth: 100
   moveSpeed: 5
-  baseAttackDamage: 5
+  baseAttackDamage: 10

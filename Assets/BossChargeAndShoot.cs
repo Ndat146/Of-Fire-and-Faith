@@ -52,7 +52,7 @@ public class BossChargeAndShoot : StateMachineBehaviour
         }
 
         // SỬA ĐỔI: Lấy thông tin từ BossController
-        var bossCtrl = animator.GetComponent<BossController>();
+        var bossCtrl = animator.GetComponent<BossRiderController>();
         if (bossCtrl != null)
         {
             bulletPrefab = bossCtrl.bulletPrefab;

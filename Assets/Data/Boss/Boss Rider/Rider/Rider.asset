@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Rider
   m_EditorClassIdentifier: 
   monsterName: Rider
-  monsterPrefab: {fileID: 7653122449346907831, guid: 10966c146f391c64ea0ac3390c3dfc23, type: 3}
-  characterData: {fileID: 11400000, guid: 5f7b9e9aa3b03814dab6c301113eb72a, type: 2}
+  monsterPrefab: {fileID: 4480900502028117094, guid: 6084f3253fb68a64283e96f079fce8d9, type: 3}
+  characterData: {fileID: 11400000, guid: 997f36ec601163740ae81e305a52a703, type: 2}
+  isFlying: 0
   skills:
-  - {fileID: 11400000, guid: 152ad7f591b2b5841b15c981c88c525f, type: 2}
-  - {fileID: 11400000, guid: 5a1e0d6f6b97ab348b32ba4eb849b775, type: 2}
+  - {fileID: 11400000, guid: f561d169a8e3e2a429839020e59bd1c6, type: 2}
+  - {fileID: 11400000, guid: d2d83234c2198014db30e99767fcd5cf, type: 2}
