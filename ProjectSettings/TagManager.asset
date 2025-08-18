@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Enemy
   - DeadPlayer
+  - WaveAnnouncer
   - PlayerHurtbox
   layers:
   - Default

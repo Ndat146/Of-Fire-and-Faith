@@ -32,7 +32,12 @@ public class LevelSystem : MonoBehaviour
         currentExp -= expToNextLevel;
         expToNextLevel *= (1 + expIncreaseRate);
         Debug.Log($"Lên Level {currentLevel}! EXP cần cho level tiếp theo: {expToNextLevel}");
-
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            // Lấy component SpriteFlasher và gọi hàm Flash()
+            player.GetComponent<SpriteFlasher>()?.Play();
+        }
         // Tạm dừng game khi lên level
         Time.timeScale = 0f;
 
