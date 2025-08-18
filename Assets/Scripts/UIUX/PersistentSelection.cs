@@ -16,11 +16,15 @@ public class PersistentSelection : MonoBehaviour, IPointerDownHandler
     // (Tùy chọn) Hàm này sẽ bỏ chọn khi nút bị vô hiệu hóa
     private void OnDisable()
     {
-        // Kiểm tra xem có phải nút này đang được chọn không
-        if (EventSystem.current.currentSelectedGameObject == this.gameObject)
+      
+        if (EventSystem.current != null)
         {
-            // Bỏ chọn bằng cách chọn một đối tượng null
-            EventSystem.current.SetSelectedGameObject(null);
+            // Kiểm tra xem có phải nút này đang được chọn không
+            if (EventSystem.current.currentSelectedGameObject == this.gameObject)
+            {
+                // Bỏ chọn bằng cách chọn một đối tượng null
+                EventSystem.current.SetSelectedGameObject(null);
+            }
         }
     }
 }

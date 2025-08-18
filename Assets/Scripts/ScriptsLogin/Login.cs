@@ -3,6 +3,7 @@ using Firebase.Extensions;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using System.Collections;
 
 public class Login : MonoBehaviour
 {
@@ -91,7 +92,15 @@ public class Login : MonoBehaviour
                 }
             });
     }
+    private IEnumerator LoadMainMenuAfterDelay()
+    {
+        // 1. Đợi 1 giây
+        yield return new WaitForSeconds(1f);
 
+        // 2. Tải trực tiếp Scene MainMenu
+        // Hãy chắc chắn tên "MainMenu" là chính xác
+        SceneManager.LoadScene("MainMenu");
+    }
     public void SignInAccountWithFirebase()
     {
         string email = ipLoginEmail.text;
@@ -122,7 +131,7 @@ public class Login : MonoBehaviour
                         Debug.Log("Đăng nhập thành công");
                         if (verificationStatusText != null)
                             verificationStatusText.text = "Đăng nhập thành công!";
-                        SceneManager.LoadScene("Player");
+                        StartCoroutine(LoadMainMenuAfterDelay());
                     }
                     else
                     {
