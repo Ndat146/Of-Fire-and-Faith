@@ -54,6 +54,7 @@ public class LoadingScreenController : MonoBehaviour
         {
             readyToContinue = false;
 
+
             if (pressToContinueCanvasGroup != null)
             {
                 pressToContinueCanvasGroup.DOKill();

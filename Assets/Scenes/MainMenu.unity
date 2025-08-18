@@ -3649,6 +3649,7 @@ GameObject:
   - component: {fileID: 702519167}
   - component: {fileID: 702519166}
   - component: {fileID: 702519165}
+  - component: {fileID: 702519168}
   m_Layer: 0
   m_Name: EventSystem
   m_TagString: Untagged
@@ -3717,6 +3718,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &702519168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702519164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 502dda86dbbebeb4680747c81f09be9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  eventSystem: {fileID: 0}
+  activationDelay: 0.2
 --- !u!1 &746431687
 GameObject:
   m_ObjectHideFlags: 0
@@ -8075,8 +8090,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 400, y: 80}
+  m_AnchoredPosition: {x: 1, y: 0}
+  m_SizeDelta: {x: -69.5198, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1664448348
 MonoBehaviour:
@@ -8154,8 +8169,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -34}
-  m_SizeDelta: {x: 400, y: 80}
+  m_AnchoredPosition: {x: 0, y: 3}
+  m_SizeDelta: {x: 0, y: 6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1681562039
 MonoBehaviour:

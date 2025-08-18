@@ -42,8 +42,17 @@ public class Login : MonoBehaviour
     public Button buttonResendVerification;
     public Text verificationStatusText; // Hiển thị trạng thái xác minh
 
+    [Header("Scene Names")]
+    public string loadingSceneName = "LoadScene";
+    public string mainMenuSceneName = "MainMenu";
+
     private void Start()
     {
+        if (SceneFader.Instance != null)
+        {
+            // Ra lệnh cho màn hình mờ dần vào (từ đen sang trong suốt)
+            SceneFader.Instance.FadeIn(0.5f); // 0.5f là thời gian, bạn có thể thay đổi
+        }
         auth = FirebaseAuth.DefaultInstance;
 
         buttonRegister.onClick.AddListener(RegisterAccountWithFirebase);
@@ -92,15 +101,6 @@ public class Login : MonoBehaviour
                 }
             });
     }
-    private IEnumerator LoadMainMenuAfterDelay()
-    {
-        // 1. Đợi 1 giây
-        yield return new WaitForSeconds(1f);
-
-        // 2. Tải trực tiếp Scene MainMenu
-        // Hãy chắc chắn tên "MainMenu" là chính xác
-        SceneManager.LoadScene("MainMenu");
-    }
     public void SignInAccountWithFirebase()
     {
         string email = ipLoginEmail.text;
@@ -128,10 +128,15 @@ public class Login : MonoBehaviour
                     FirebaseUser user = task.Result.User;
                     if (user.IsEmailVerified)
                     {
-                        Debug.Log("Đăng nhập thành công");
-                        if (verificationStatusText != null)
-                            verificationStatusText.text = "Đăng nhập thành công!";
-                        StartCoroutine(LoadMainMenuAfterDelay());
+                        Debug.Log("Đăng nhập thành công, chuyển đến Main Menu qua Loading Screen.");
+
+                        // <<< LOGIC MỚI: GỬI "BƯU KIỆN" ĐẾN LOADING SCENE >>>
+                        PlayerPrefs.SetString("SceneToLoad", mainMenuSceneName);
+                        PlayerPrefs.SetInt("LoadSceneWaitForInput", 1); // 0 = không cần chờ nhấn nút
+                        PlayerPrefs.Save();
+
+                        // Tải Loading Scene
+                        SceneManager.LoadScene(loadingSceneName);
                     }
                     else
                     {
@@ -142,7 +147,7 @@ public class Login : MonoBehaviour
                 }
             });
     }
-
+    
     private void SendVerificationEmail(FirebaseUser user)
     {
         if (user != null)
