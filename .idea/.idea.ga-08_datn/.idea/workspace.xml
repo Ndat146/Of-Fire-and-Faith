@@ -4,26 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="Archer adjust">
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="xem lai loading scene va gan FirebaseManager.cs">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Axion/Axion.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Axion/Axion.controller" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/BoD/Bringer-of-Death_Idle_1_0.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/BoD/Bringer-of-Death_Idle_1_0.controller" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/BoD/BoD Spell.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/BoD/BoD Spell.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/Joanna.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Joanna/Joanna.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Room/Room1.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Room/Room1.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Axion/Axion.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Axion/Axion.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/BoD/BoD.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/BoD/BoD.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Flying Demon/Flying Demon.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Flying Demon/Flying Demon.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Knight/Death.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Knight/Death.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Knight/Knight.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Knight/Knight.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/AttackBehaviour.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/AttackBehaviour.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Axion.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Axion.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/ChaseBehaviour.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/ChaseBehaviour.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Knight.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Knight.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Player.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Player.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,7 +21,6 @@
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
-    <option name="UPDATE_TYPE" value="REBASE" />
   </component>
   <component name="GitLabMergeRequestFiltersHistory">{
   &quot;lastFilter&quot;: {
@@ -56,17 +39,20 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Animation/Joanna/AirAtkCombo.anim" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Assets Game/Battle vfx/Earth_Spike/001.png.meta" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Data/Arcane Archer/Arcane Archer.asset" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Data/Joanna/Joanna Progression.asset" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Scenes/Player.unity" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Scenes/Player.unity" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scenes/Player.unity" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/CharacterSelectButton.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/AttackHitbox.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/HealthSystem.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/Hurtbox.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/IAttackResponder.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemy/ArcaneArcherEnemy.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemy/AttackBehaviour.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemy/Axion.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemy/ChaseBehaviour.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Room/FirebaseManager.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Room/GameManager.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Room/GameSession.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="false" />
   <component name="ProjectColorInfo">{
@@ -85,12 +71,12 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;cuonglt-Axion&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;cuonglt-bugspellbod&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.build.unityPlugin&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
@@ -104,6 +90,7 @@
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
       <option name="PTY_MODE" value="Auto" />
+      <option name="MIXED_MODE_DEBUG" value="0" />
       <method v="2" />
     </configuration>
     <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
@@ -115,6 +102,7 @@
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
       <option name="PTY_MODE" value="Auto" />
+      <option name="MIXED_MODE_DEBUG" value="0" />
       <method v="2" />
     </configuration>
     <configuration name="Attach to Unity Editor &amp; Play" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="UNITY_ATTACH_AND_PLAY" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost">
@@ -145,6 +133,9 @@
       <option name="useMixedMode" value="false" />
       <method v="2" />
     </configuration>
+    <configuration name="Attach to Device" type="UnityDevicePlayer" factoryName="UnityAttachToDevicePlayer">
+      <method v="2" />
+    </configuration>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
@@ -165,6 +156,9 @@
       <workItem from="1754982460234" duration="10781000" />
       <workItem from="1755160325858" duration="614000" />
       <workItem from="1755161178372" duration="27445000" />
+      <workItem from="1755429421999" duration="813000" />
+      <workItem from="1755430651787" duration="17821000" />
+      <workItem from="1755498809073" duration="3031000" />
     </task>
     <task id="LOCAL-00001" summary="Update MainMenu.unity.meta: change GUID for asset tracking">
       <option name="closed" value="true" />
@@ -326,7 +320,39 @@
       <option name="project" value="LOCAL" />
       <updated>1755345652571</updated>
     </task>
-    <option name="localTasksCounter" value="21" />
+    <task id="LOCAL-00021" summary="fix bug">
+      <option name="closed" value="true" />
+      <created>1755352211122</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1755352211122</updated>
+    </task>
+    <task id="LOCAL-00022" summary="random số lượng quái suất hiện mỗi wave">
+      <option name="closed" value="true" />
+      <created>1755357781272</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1755357781272</updated>
+    </task>
+    <task id="LOCAL-00023" summary="đi ngủ phát">
+      <option name="closed" value="true" />
+      <created>1755362039112</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1755362039112</updated>
+    </task>
+    <task id="LOCAL-00024" summary="xem lai loading scene va gan FirebaseManager.cs">
+      <option name="closed" value="true" />
+      <created>1755451888988</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1755451888988</updated>
+    </task>
+    <option name="localTasksCounter" value="25" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -370,7 +396,11 @@
     <MESSAGE value="fix bug Spell BoD ko gây dmg cho player&#10;fix bug ko chuyển wave" />
     <MESSAGE value="Add Axion" />
     <MESSAGE value="Archer adjust" />
-    <option name="LAST_COMMIT_MESSAGE" value="Archer adjust" />
+    <MESSAGE value="fix bug" />
+    <MESSAGE value="random số lượng quái suất hiện mỗi wave" />
+    <MESSAGE value="đi ngủ phát" />
+    <MESSAGE value="xem lai loading scene va gan FirebaseManager.cs" />
+    <option name="LAST_COMMIT_MESSAGE" value="xem lai loading scene va gan FirebaseManager.cs" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

@@ -48,7 +48,7 @@ public class EnemyBase : CombatController
         rb = GetComponent<Rigidbody2D>();
     }
 
-    public void Setup(Transform playerTransform)
+    public virtual void Setup(Transform playerTransform)
     {
         player = playerTransform;
         if (player != null)
@@ -256,6 +256,10 @@ public class EnemyBase : CombatController
         if (roomManager != null)
         {
             roomManager.OnMonsterDefeated(this.gameObject);
+        }
+        if (RunManager.Instance != null && stats != null)
+        {
+            RunManager.Instance.AddReward(stats.scoreValue, stats.goldValue);
         }
         Destroy(gameObject, 2f);
     }
