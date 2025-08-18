@@ -15,8 +15,9 @@ public class CharacterStats : ScriptableObject
     public int baseAttackDamage = 10;
 
     [Header("Rewards")]
-    [Tooltip("Lượng Vàng nhận được khi hạ gục")]
-    public int goldValue = 10;
-    [Tooltip("Lượng Điểm nhận được khi hạ gục")]
-    public int scoreValue = 50;
+    [Tooltip("Lượng điểm nhận được khi hạ gục")]
+    public int scoreValue = 10;
+
+    [Tooltip("Lượng vàng nhận được khi hạ gục")]
+    public int goldValue = 5;
 }

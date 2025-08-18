@@ -264,7 +264,6 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     protected override void HandleDeath()
     {
         base.HandleDeath();
-        GameManager.Instance.EndRun(false);
         movement.enabled = false;
         // Phương pháp 1: Đổi Tag
         this.gameObject.tag = "Untagged"; 

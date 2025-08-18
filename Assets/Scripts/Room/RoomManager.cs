@@ -155,6 +155,5 @@ public class RoomManager : MonoBehaviour
         isRoomActive = false;
         Debug.Log($"<color=yellow>PHÒNG HOÀN THÀNH!</color>");
         OnRoomCompleted?.Invoke();
-        GameManager.Instance.EndRun(true);
     }
 }

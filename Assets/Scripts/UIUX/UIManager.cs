@@ -22,6 +22,9 @@ public class UIManager : MonoBehaviour
     public GameObject panelAchievements;
 
     public GameObject panelAccount;
+    
+    public GameObject panelCharacterSelection; // <<< THÊM DÒNG NÀY
+
 
     [Header("Settings Sub-Panels")]
 
@@ -181,6 +184,13 @@ public class UIManager : MonoBehaviour
         activeSettingsPanel = panelControls;
 
     }
+    
+    // ĐỔI TÊN HÀM NÀY ĐỂ RÕ NGHĨA HƠN
+    public void ShowCharacterSelection()
+    {
+        AnimatePanel(panelMainMenu, false);
+        AnimatePanel(panelCharacterSelection, true);
+    }
 
 
 
@@ -195,6 +205,8 @@ public class UIManager : MonoBehaviour
         AnimatePanel(panelAchievements, false);
 
         AnimatePanel(panelAccount, false);
+        
+        AnimatePanel(panelCharacterSelection, false); // <<< THÊM DÒNG NÀY
 
         AnimatePanel(panelMainMenu, true);
 
@@ -312,21 +324,9 @@ public class UIManager : MonoBehaviour
     }
 
     public void StartNewGame()
-
     {
-
-
-
-        PlayerPrefs.SetString("SceneToLoad", "Player");
-
-        PlayerPrefs.SetInt("LoadSceneWaitForInput", 1);
-
-
-
-        // Giả sử scene màn hình tải của bạn tên là "LoadingScene"
-
-        SceneManager.LoadScene("LoadScene");
-
+        // Thay vì tải scene, giờ nó sẽ mở màn hình chọn nhân vật
+        ShowCharacterSelection();
     }
     public void OnApplySettingsClicked()
     {

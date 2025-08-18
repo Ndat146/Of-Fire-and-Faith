@@ -259,7 +259,8 @@ public class EnemyBase : CombatController
         }
         if (RunManager.Instance != null && stats != null)
         {
-            RunManager.Instance.AddReward(stats.scoreValue, stats.goldValue);
+            // Nó sẽ tự động lấy scoreValue và goldValue từ SO của quái
+            RunManager.Instance.AddReward(stats.scoreValue, stats.goldValue); 
         }
         Destroy(gameObject, 2f);
     }

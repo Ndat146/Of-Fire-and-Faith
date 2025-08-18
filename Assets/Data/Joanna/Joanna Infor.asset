@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6e88858ede84a99a361aa2890f0ddc1, type: 3}
+  m_Name: Joanna Infor
+  m_EditorClassIdentifier: 
+  CharacterID: jeanne_d_arc
+  CharacterName: Jeanne D'Arc
+  CharacterPortrait: {fileID: -3653993294886338857, guid: 28211ec569767654091686b17ad06128, type: 3}
+  IsDefaultCharacter: 1
+  BaseStatsData: {fileID: 11400000, guid: 91dfa1f839731aa4aa8b07a494381d03, type: 2}
+  ProgressionData: {fileID: 11400000, guid: 03dfd7e056f49d24bad1de87582e3214, type: 2}
