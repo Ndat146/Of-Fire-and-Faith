@@ -138,7 +138,7 @@ public class RoomManager : MonoBehaviour
         yield return new WaitForSeconds(3f);
 
         // Dừng âm thanh kèn hiệu để tránh bị lọt vào wave sau
-        AudioManager.Instance?.Stop("WaveStartHorn");
+        // AudioManager.Instance?.Stop("WaveStartHorn");
 
         // Dọn dẹp: Đảm bảo text đã tắt sau khi hiệu ứng kết thúc
         if (announcer != null)

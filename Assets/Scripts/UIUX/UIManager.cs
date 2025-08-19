@@ -315,13 +315,13 @@ public class UIManager : MonoBehaviour
 
     }
 
-    public void PlayClickSound()
-
-    {
-
-        AudioManager.Instance.Play_UIClick();
-
-    }
+    // public void PlayClickSound()
+    //
+    // {
+    //
+    //     AudioManager.Instance.Play_UIClick();
+    //
+    // }
 
     public void StartNewGame()
     {

@@ -56,7 +56,7 @@ public class Login : MonoBehaviour
         auth = FirebaseAuth.DefaultInstance;
 
         buttonRegister.onClick.AddListener(RegisterAccountWithFirebase);
-        buttonLogin.onClick.AddListener(SignInAccountWithFirebase);
+        buttonLogin.onClick.AddListener(SignInAndLoadData);
         buttonMoveToRegister.onClick.AddListener(SwitchToRegisterForm);
         buttonMoveToSignIn.onClick.AddListener(SwitchToLoginForm);
         buttonResendVerification.onClick.AddListener(ResendVerificationEmail);
@@ -103,41 +103,54 @@ public class Login : MonoBehaviour
     }
     // Trong Login.cs
     // Thay đổi chữ ký hàm để có "async void"
-    public async void SignInAccountWithFirebase()
+    public async void SignInAndLoadData()
     {
         string email = ipLoginEmail.text;
         string password = ipLoginPassword.text;
 
+        Debug.Log("[Login] Bắt đầu quá trình đăng nhập...");
+        if (verificationStatusText != null) verificationStatusText.text = "Đang đăng nhập...";
+
         try
         {
+            // 1. ĐỢI ĐĂNG NHẬP THÀNH CÔNG
             var authResult = await auth.SignInWithEmailAndPasswordAsync(email, password);
             FirebaseUser user = authResult.User;
+            
+            Debug.Log($"[Login] Đăng nhập thành công với user: {user.Email}");
 
             if (user.IsEmailVerified)
             {
-                Debug.Log("Đăng nhập thành công, chuyển đến Main Menu.");
-                if (verificationStatusText != null)
-                    verificationStatusText.text = "Đăng nhập thành công!";
+                // 2. KHỞI TẠO & LẤY USER ID
+                FirebaseDataManager.Instance.Initialize();
+                Debug.Log("[Login] FirebaseDataManager đã được khởi tạo.");
+                
+                // 3. TẢI DỮ LIỆU NGƯỜI CHƠI
+                if (verificationStatusText != null) verificationStatusText.text = "Đang tải dữ liệu...";
+                bool loadSuccess = await FirebaseDataManager.Instance.LoadPlayerData();
 
-                // <<< THAY ĐỔI: KHÔNG TẢI DỮ LIỆU Ở ĐÂY NỮA >>>
-                // Chỉ cần chuyển đến MainMenu, PlayerDataLoader sẽ lo phần còn lại.
-                PlayerPrefs.SetString("SceneToLoad", mainMenuSceneName);
-                PlayerPrefs.SetInt("LoadSceneWaitForInput", 0);
-                PlayerPrefs.Save();
-                SceneManager.LoadScene(loadingSceneName);
+                if (loadSuccess)
+                {
+                    // 4. CHUYỂN SCENE KHI MỌI THỨ HOÀN TẤT
+                    Debug.Log("[Login] Tải dữ liệu thành công! Chuyển sang MainMenu.");
+                    SceneManager.LoadScene(mainMenuSceneName);
+                }
+                else
+                {
+                    Debug.LogError("[Login] Tải dữ liệu thất bại sau khi đăng nhập.");
+                    if (verificationStatusText != null) verificationStatusText.text = "Lỗi: Không thể tải dữ liệu.";
+                }
             }
             else
             {
-                Debug.Log("Email chưa được xác minh.");
-                if (verificationStatusText != null)
-                    verificationStatusText.text = "Vui lòng xác minh email trước khi đăng nhập.";
+                Debug.LogWarning("[Login] Đăng nhập thành công nhưng email chưa được xác minh.");
+                if (verificationStatusText != null) verificationStatusText.text = "Vui lòng xác minh email của bạn.";
             }
         }
         catch (System.Exception ex)
         {
-            Debug.LogError("Đăng nhập thất bại: " + ex.Message);
-            if (verificationStatusText != null)
-                verificationStatusText.text = "Đăng nhập thất bại: " + ex.Message;
+            Debug.LogError($"[Login] Đăng nhập thất bại: {ex.Message}");
+            if (verificationStatusText != null) verificationStatusText.text = "Đăng nhập thất bại. Vui lòng thử lại.";
         }
     }
 

@@ -17,11 +17,11 @@ public class LevelManager : MonoBehaviour
 
     void Start()
     {
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.Stop("Background Main Menu");
-            AudioManager.Instance.Play("Background Gameplay");
-        }
+        // if (AudioManager.Instance != null)
+        // {
+        //     AudioManager.Instance.Stop("Background Main Menu");
+        //     AudioManager.Instance.Play("Background Gameplay");
+        // }
         RoomManager.OnRoomCompleted += GoToNextRoom;
         // Bắt đầu với phòng đầu tiên
         GoToNextRoom();

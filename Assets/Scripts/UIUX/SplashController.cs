@@ -5,6 +5,8 @@ using System;
 using System.Collections;
 using Firebase;
 using Firebase.Auth;
+using System.Threading.Tasks; // <<< Thêm dòng này
+
 
 public class SplashController : MonoBehaviour
 {
@@ -18,38 +20,46 @@ public class SplashController : MonoBehaviour
     private FirebaseAuth auth;
     private bool isAuthReady = false; // Biến cờ để kiểm soát
 
-    IEnumerator Start()
+    async void Start()
     {
-        float startTime = Time.time;
-
-        // Bắt đầu kiểm tra Firebase
-        var dependencyTask = FirebaseApp.CheckAndFixDependenciesAsync();
-        yield return new WaitUntil(() => dependencyTask.IsCompleted);
-
-        var dependencyStatus = dependencyTask.Result;
+        // Đợi Firebase sẵn sàng
+        var dependencyStatus = await FirebaseApp.CheckAndFixDependenciesAsync();
         if (dependencyStatus == DependencyStatus.Available)
         {
-            InitializeFirebaseAndListen();
+            FirebaseAuth auth = FirebaseAuth.DefaultInstance;
+
+            // Kiểm tra xem đã có người dùng đăng nhập từ phiên trước chưa
+            if (auth.CurrentUser != null)
+            {
+                Debug.Log($"[Splash] Người dùng {auth.CurrentUser.Email} đã đăng nhập. Tải dữ liệu...");
+                
+                // Nếu đã đăng nhập, tiến hành Initialize và Load Data ngay tại đây
+                FirebaseDataManager.Instance.Initialize();
+                bool loadSuccess = await FirebaseDataManager.Instance.LoadPlayerData();
+
+                if (loadSuccess)
+                {
+                    Debug.Log("[Splash] Tải dữ liệu thành công, vào thẳng MainMenu.");
+                    SceneManager.LoadScene(mainMenuSceneName);
+                }
+                else
+                {
+                    Debug.LogError("[Splash] Đã đăng nhập nhưng không tải được dữ liệu. Chuyển về Login.");
+                    SceneManager.LoadScene(loginSceneName);
+                }
+            }
+            else
+            {
+                // Nếu chưa có ai đăng nhập, chuyển đến scene Login
+                Debug.Log("[Splash] Chưa có người dùng. Chuyển đến Login Scene.");
+                SceneManager.LoadScene(loginSceneName);
+            }
         }
         else
         {
             Debug.LogError($"Could not resolve all Firebase dependencies: {dependencyStatus}");
-            // Nếu Firebase lỗi, vào thẳng Login
-            PrepareAndLoadDirectly(loginSceneName);
-            yield break; // Dừng coroutine ở đây
+            // Xử lý lỗi Firebase không khởi tạo được
         }
-
-        // Chờ cho đến khi sự kiện AuthStateChanged được kích hoạt lần đầu
-        yield return new WaitUntil(() => isAuthReady);
-
-        // Đảm bảo màn hình splash hiển thị đủ lâu
-        float elapsedTime = Time.time - startTime;
-        if (elapsedTime < delayBeforeLoad)
-        {
-            yield return new WaitForSeconds(delayBeforeLoad - elapsedTime);
-        }
-
-        // Lệnh chuyển cảnh đã được gọi bên trong AuthStateChanged, coroutine chỉ cần kết thúc
     }
 
     // Hàm này giờ chỉ đăng ký lắng nghe sự kiện

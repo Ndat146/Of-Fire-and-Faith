@@ -1,60 +1,101 @@
-﻿// File: CharacterButtonUI.cs
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
-using TMPro; // Nếu bạn có hiển thị tên nhân vật
 
+[RequireComponent(typeof(Button), typeof(CanvasGroup))]
 public class CharacterButtonUI : MonoBehaviour
 {
     [Header("UI References")]
+    [Tooltip("Image để hiển thị ảnh đại diện nhân vật")]
     public Image characterPortrait;
+    [Tooltip("GameObject chứa icon ổ khóa")]
     public GameObject lockIcon;
-    public Button selectButton;
-    public CanvasGroup canvasGroup; // <<< Thêm dòng này và kéo Canvas Group vào Inspector
 
-    private CharacterInfo assignedCharacter;
-
+    // Các component sẽ được lấy tự động
+    private Button selectButton;
+    private CanvasGroup canvasGroup;
     
-    // Hàm này sẽ được gọi bởi CharacterSelectionUI
-    public void Setup(CharacterInfo characterInfo)
+    // Dữ liệu được truyền vào từ CharacterSelectionUI
+    private CharacterInfo assignedCharacter;
+    private GameObject characterHubPanel;
+
+    private void Awake()
     {
-        if (characterPortrait == null || lockIcon == null || selectButton == null || canvasGroup == null)
-        {
-            Debug.LogError($"Lỗi Setup trên Prefab '{this.gameObject.name}': Vui lòng gán đầy đủ các UI References trong Inspector!", this.gameObject);
-            return; // Dừng hàm lại để không bị crash
-        }
+        // Tự động lấy các component trên chính GameObject này
+        selectButton = GetComponent<Button>();
+        canvasGroup = GetComponent<CanvasGroup>();
+    }
+
+    /// <summary>
+    /// Thiết lập trạng thái và hành động cho nút.
+    /// </summary>
+    /// <param name="characterInfo">Dữ liệu của nhân vật mà nút này đại diện</param>
+    /// <param name="hubPanel">Panel sẽ được mở khi nút này được bấm</param>
+    public void Setup(CharacterInfo characterInfo, GameObject hubPanel)
+    {
         this.assignedCharacter = characterInfo;
+        this.characterHubPanel = hubPanel;
+
+        // 1. Cập nhật thông tin cơ bản
+        if (characterPortrait != null)
+            characterPortrait.sprite = characterInfo.CharacterPortrait;
         
-        // Cập nhật thông tin cơ bản
-        characterPortrait.sprite = characterInfo.CharacterPortrait;
-        // characterNameText.text = characterInfo.CharacterName;
-
-        // Lấy dữ liệu người chơi hiện tại
+        // 2. Kiểm tra dữ liệu người chơi
         var playerData = FirebaseDataManager.Instance.LocalPlayerData;
+        if (playerData == null || playerData.characters == null)
+        {
+            Debug.LogError("Không thể kiểm tra nhân vật đã mở khóa vì PlayerData là null.");
+            SetLockedState(); // Mặc định khóa lại nếu có lỗi
+            return;
+        }
 
-        // Kiểm tra xem nhân vật này đã được mở khóa chưa
+        // 3. Kiểm tra xem nhân vật này đã được mở khóa chưa
         bool isUnlocked = playerData.characters.ContainsKey(characterInfo.CharacterID);
         
-        // Cập nhật giao diện dựa trên trạng thái khóa/mở
+        // 4. Cập nhật giao diện dựa trên trạng thái
         if (isUnlocked)
         {
-            lockIcon.SetActive(false);
-            selectButton.interactable = true;
-            GetComponent<CanvasGroup>().alpha = 1f; // Hiển thị rõ
-
-            // Gán sự kiện OnClick để bắt đầu game
-            selectButton.onClick.RemoveAllListeners(); // Xóa listener cũ
-            selectButton.onClick.AddListener(() => {
-                // Gọi thẳng đến CharacterManager để chọn và bắt đầu game
-                // (Logic này sẽ được chuyển từ CharacterSelectionUI sang đây)
-                FindObjectOfType<CharacterSelectionUI>().ConfirmCharacterAndStartGame(assignedCharacter.CharacterID);
-            });
+            SetUnlockedState();
         }
         else
         {
-            lockIcon.SetActive(true);
-            selectButton.interactable = false;
-            GetComponent<CanvasGroup>().alpha = 0.5f; // Làm mờ đi
+            SetLockedState();
         }
     }
-    
+
+    private void SetLockedState()
+    {
+        if (lockIcon != null) lockIcon.SetActive(true);
+        if (selectButton != null) selectButton.interactable = false;
+        if (canvasGroup != null) canvasGroup.alpha = 0.5f;
+    }
+
+    private void SetUnlockedState()
+    {
+        if (lockIcon != null) lockIcon.SetActive(false);
+        if (selectButton != null) selectButton.interactable = true;
+        if (canvasGroup != null) canvasGroup.alpha = 1f;
+
+        // Gán hành động cho nút khi nó ở trạng thái mở khóa
+        selectButton.onClick.RemoveAllListeners();
+        selectButton.onClick.AddListener(OnButtonClick);
+    }
+
+    /// <summary>
+    /// Hành động được thực thi khi người chơi bấm vào nút này.
+    /// </summary>
+    private void OnButtonClick()
+    {
+        // Chọn nhân vật này làm nhân vật active
+        CharacterManager.Instance.SelectCharacter(assignedCharacter.CharacterID);
+
+        // Mở Hub nhân vật
+        if (characterHubPanel != null)
+            characterHubPanel.SetActive(true);
+
+        // Tắt panel chọn nhân vật đi
+        // FindObjectOfType tìm kiếm trong scene, cần cẩn thận nếu có nhiều instance
+        var selectionUI = FindObjectOfType<CharacterSelectionUI>();
+        if(selectionUI != null)
+            selectionUI.gameObject.SetActive(false);
+    }
 }
