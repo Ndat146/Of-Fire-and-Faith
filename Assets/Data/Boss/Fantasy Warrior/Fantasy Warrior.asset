@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e89ff61ac95224792a015f410714c5, type: 3}
+  m_Name: Fantasy Warrior
+  m_EditorClassIdentifier: 
+  monsterName: 
+  monsterPrefab: {fileID: 6348463661513256381, guid: 211a19c076120244ab43e0b677abf0a8, type: 3}
+  characterData: {fileID: 11400000, guid: 68d0169f569bdd04ea03e64ff2a4feb9, type: 2}
+  isFlying: 0
+  skills:
+  - {fileID: 11400000, guid: 166e48568ae8e39428b7965e2484c808, type: 2}
+  - {fileID: 11400000, guid: adc5d4b870065324ea303b4192d03fd0, type: 2}
+  - {fileID: 11400000, guid: fe86af0111cb1fb429b7f03b558d2710, type: 2}
+  - {fileID: 11400000, guid: 0101ad8cf29fcce4ab7b83f0aa7ef880, type: 2}

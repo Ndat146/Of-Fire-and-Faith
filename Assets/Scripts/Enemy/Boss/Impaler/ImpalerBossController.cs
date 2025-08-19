@@ -134,7 +134,7 @@ public class ImpalerBossController : BossController
     protected override void HandleDeath()
     {
         base.HandleDeath();
-        anim.SetTrigger("die");
+        anim.SetTrigger("Die");
     }
 
 

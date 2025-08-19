@@ -18,7 +18,7 @@ public class Spell : MonoBehaviour
     }
     public void ActivateDamage()
     {
-        Debug.LogError("---!!! VÙNG SÁT THƯƠNG ĐÃ ĐƯỢC KÍCH HOẠT (ActivateDamage called) !!!---");
+        //Debug.LogError("---!!! VÙNG SÁT THƯƠNG ĐÃ ĐƯỢC KÍCH HOẠT (ActivateDamage called) !!!---");
 
         Debug.Log("Vùng sát thương của tia sét BẬT!");
         if (damageCollider != null)

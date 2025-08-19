@@ -1647,11 +1647,11 @@ GameObject:
   - component: {fileID: 5609344175332292716}
   m_Layer: 7
   m_Name: Impaler
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5265853607102984923
 Transform:
   m_ObjectHideFlags: 0
@@ -1811,7 +1811,7 @@ MonoBehaviour:
   isHurt: 0
   canMove: 0
   canAttackByRange: 0
-  moveSpeed: 2
+  moveSpeed: 4
   attackRange: 2
   impalerSkills:
   - {fileID: 11400000, guid: f69e93498e06f254fbe06f76d6fcf871, type: 2}
