@@ -4,30 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="đợi ae fix bug">
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Database/CharacterHubUI.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Database/CharacterHubUI.cs.meta" afterDir="false" />
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="TAKE A NAP">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainMenu.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainMenu.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Database/CharacterButtonUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Database/CharacterButtonUI.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Database/CharacterManager.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Database/CharacterManager.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Database/CharacterSelectionUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Database/CharacterSelectionUI.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Database/FirebaseDataManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Database/FirebaseDataManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Database/FirebaseDataManager.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Database/FirebaseDataManager.cs.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HUD/GameplayManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HUD/GameplayManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Room/LevelManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Room/LevelManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Room/RoomManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Room/RoomManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ScriptsLogin/Login.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ScriptsLogin/Login.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ScriptsLogin/PlayerDataLoader.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ScriptsLogin/PlayerDataLoader.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UIUX/AccountManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UIUX/AccountManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UIUX/AudioManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UIUX/AudioManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UIUX/SplashController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UIUX/SplashController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UIUX/UIManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UIUX/UIManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Packages/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Packages/packages-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/packages-lock.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -185,7 +166,8 @@
       <workItem from="1755429421999" duration="813000" />
       <workItem from="1755430651787" duration="17821000" />
       <workItem from="1755498809073" duration="3031000" />
-      <workItem from="1755586490806" duration="14483000" />
+      <workItem from="1755586490806" duration="14501000" />
+      <workItem from="1755638460018" duration="2165000" />
     </task>
     <task id="LOCAL-00001" summary="Update MainMenu.unity.meta: change GUID for asset tracking">
       <option name="closed" value="true" />
@@ -395,7 +377,15 @@
       <option name="project" value="LOCAL" />
       <updated>1755586569919</updated>
     </task>
-    <option name="localTasksCounter" value="27" />
+    <task id="LOCAL-00027" summary="TAKE A NAP">
+      <option name="closed" value="true" />
+      <created>1755632363929</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1755632363929</updated>
+    </task>
+    <option name="localTasksCounter" value="28" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -444,7 +434,8 @@
     <MESSAGE value="đi ngủ phát" />
     <MESSAGE value="xem lai loading scene va gan FirebaseManager.cs" />
     <MESSAGE value="đợi ae fix bug" />
-    <option name="LAST_COMMIT_MESSAGE" value="đợi ae fix bug" />
+    <MESSAGE value="TAKE A NAP" />
+    <option name="LAST_COMMIT_MESSAGE" value="TAKE A NAP" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
