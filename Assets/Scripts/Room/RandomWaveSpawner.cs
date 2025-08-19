@@ -51,11 +51,20 @@ public class RandomWaveSpawner : MonoBehaviour
 
     private IEnumerator SpawnWaveCoroutine(WaveData wave)
     {
-        // 1. Tạo một "bể" chứa tất cả quái vật cần spawn
         List<MonsterData> spawnPool = new List<MonsterData>();
         foreach (var monsterInfo in wave.monstersInWave)
         {
-            for (int i = 0; i < monsterInfo.count; i++)
+            // ✨ Bắt đầu logic mới
+
+            // Đảm bảo min không lớn hơn max một cách an toàn
+            int min = monsterInfo.minCount;
+            int max = Mathf.Max(monsterInfo.minCount, monsterInfo.maxCount);
+
+            // Quyết định một số lượng ngẫu nhiên trong khoảng min-max
+            int randomCount = Random.Range(min, max + 1);
+
+            // Thêm quái vật vào bể với số lượng vừa được quyết định
+            for (int i = 0; i < randomCount; i++)
             {
                 spawnPool.Add(monsterInfo.monsterData);
             }

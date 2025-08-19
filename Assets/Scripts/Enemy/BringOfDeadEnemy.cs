@@ -4,12 +4,14 @@ public class BringOfDeadEnemy : EnemyBase
 {
     private Transform playerLightningTarget;
 
-    // Sửa lại hàm Awake (hoặc Start) để tìm điểm nhắm này
-    protected override void Awake()
+    public override void Setup(Transform playerTransform)
     {
-        base.Awake(); // Gọi hàm Awake của lớp cha
+        // QUAN TRỌNG: Gọi hàm Setup() của lớp cha trước tiên.
+        // Việc này để đảm bảo biến "player" được gán giá trị.
+        base.Setup(playerTransform);
 
-        // Sau khi đã tìm thấy player, hãy tìm object con "LightningTargetPoint"
+        // Bây giờ, "player" chắc chắn đã có giá trị (nếu không null).
+        // Chúng ta có thể thực hiện logic tìm kiếm một cách an toàn.
         if (player != null)
         {
             playerLightningTarget = player.Find("LightningTargetPoint");
@@ -18,17 +20,17 @@ public class BringOfDeadEnemy : EnemyBase
         // Thêm một cảnh báo nếu không tìm thấy để dễ gỡ lỗi
         if (playerLightningTarget == null)
         {
-            Debug.LogWarning("BringOfDeadEnemy không tìm thấy 'LightningTargetPoint' trên Player!", this);
+            Debug.LogWarning("BringOfDeadEnemy không tìm thấy 'LightningTargetPoint' trên Player! Sẽ dùng vị trí gốc của Player.", this);
             // Nếu không tìm thấy, sẽ dùng vị trí của player như cũ để tránh lỗi
             playerLightningTarget = player;
         }
     }
+
     public void AnimationEvent_SummonLightning()
     {
-        // Kiểm tra xem có mục tiêu không
-        if (player == null) return;
         // Kiểm tra xem skill hiện tại có prefab để triệu hồi không
-        if (currentSkill == null || currentSkill.projectilePrefab == null) return;
+        // ✨ Thêm một lớp kiểm tra an toàn cho playerLightningTarget
+        if (currentSkill == null || currentSkill.projectilePrefab == null || playerLightningTarget == null) return;
 
         // 1. Lấy vị trí hiện tại của người chơi
         Vector3 targetPosition = playerLightningTarget.position;
@@ -44,14 +46,5 @@ public class BringOfDeadEnemy : EnemyBase
             int finalDamage = Mathf.RoundToInt(stats.baseAttackDamage * currentSkill.damageMultiplier);
             lightningBolt.damage = finalDamage;
         }
-    }
-    protected override void HandleDeath()
-    {
-        // QUAN TRỌNG: Luôn gọi hàm của lớp cha trước.
-        base.HandleDeath();
-
-        // Thêm logic chết riêng của BringOfDeadEnemy ở đây.
-        // Ví dụ: Tạo ra một vụ nổ hoặc triệu hồi một con quái nhỏ hơn.
-        Debug.Log("BringOfDeadEnemy has fallen and will rise again!");
     }
 }

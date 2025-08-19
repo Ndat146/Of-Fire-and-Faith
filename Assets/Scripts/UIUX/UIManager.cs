@@ -5,6 +5,7 @@ using DG.Tweening;
 using System;
 
 using UnityEngine.SceneManagement;
+using TMPro;
 
 
 
@@ -20,7 +21,7 @@ public class UIManager : MonoBehaviour
 
     public GameObject panelAchievements;
 
-
+    public GameObject panelAccount;
 
     [Header("Settings Sub-Panels")]
 
@@ -57,6 +58,7 @@ public class UIManager : MonoBehaviour
     public float transitionDuration = 0.35f;
 
     public Ease transitionEase = Ease.OutExpo;
+
 
 
 
@@ -192,6 +194,8 @@ public class UIManager : MonoBehaviour
 
         AnimatePanel(panelAchievements, false);
 
+        AnimatePanel(panelAccount, false);
+
         AnimatePanel(panelMainMenu, true);
 
     }
@@ -315,7 +319,7 @@ public class UIManager : MonoBehaviour
 
         PlayerPrefs.SetString("SceneToLoad", "Player");
 
-        PlayerPrefs.SetInt("LoadSceneWaitForInput", 0);
+        PlayerPrefs.SetInt("LoadSceneWaitForInput", 1);
 
 
 
@@ -341,6 +345,11 @@ public class UIManager : MonoBehaviour
         {
             notificationController.ShowNotification("Save successfully");
         }
+    }
+    public void OpenAccountPanel()
+    {
+        AnimatePanel(panelMainMenu, false);
+        AnimatePanel(panelAccount, true);
     }
     public void QuitGame()
     {

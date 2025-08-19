@@ -84,9 +84,9 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        if (isDashing || !canMove || combat.IsDead || combat.isHurt)
+        if (MobileControlManager.IsInEditMode || isDashing || !canMove || combat.IsDead || combat.isHurt)
         {
-            moveInput = 0; // Đảm bảo dừng di chuyển
+            moveInput = 0;
         }
         else
         {
@@ -96,6 +96,8 @@ public class PlayerMovement : MonoBehaviour
             {
                 // Nếu có nhấn phím, dùng giá trị từ bàn phím
                 moveInput = keyboardInput;
+                if (moveInput > 0 && !isFacingRight) Flip();
+                else if (moveInput < 0 && isFacingRight) Flip();
             }
             // ✨ LOGIC "POLLING" MỚI CHO VIỆC DI CHUYỂN
             if (rightButton != null && rightButton.IsPressed)

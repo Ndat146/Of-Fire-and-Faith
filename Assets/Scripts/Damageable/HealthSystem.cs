@@ -9,6 +9,7 @@ public class HealthSystem : MonoBehaviour, IDamageable
     public event Action<int, int> OnHealthChanged;
     public event Action OnDeath;
     private CombatController combatController;
+    public event Action OnTakeDamageFeedback;
 
     public int GetMaxHealth()
     {
@@ -37,12 +38,13 @@ public class HealthSystem : MonoBehaviour, IDamageable
         if (isDead) return;
 
         // ✨ DEBUG: Ghi nhận việc hàm TakeDamage được gọi
-
+        Debug.Log($"<color=red>[HealthSystem] Đối tượng '{gameObject.name}' nhận {damage} sát thương. Máu trước đó: {currentHealth}</color>");
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
         currentHealth = Mathf.Max(0, currentHealth - damage);
         
         // ✨ DEBUG: Ghi nhận việc chuẩn bị phát tín hiệu
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
-
+        OnTakeDamageFeedback?.Invoke();
         if (currentHealth > 0 && combatController != null)
         {
             combatController.EnterHurtState();

@@ -1,7 +1,7 @@
-﻿
-using UnityEngine;
-using TMPro;        
-using DG.Tweening;  
+﻿using UnityEngine;
+using TMPro;
+using DG.Tweening;
+using System;
 
 public class GameUIManager : MonoBehaviour
 {
@@ -9,13 +9,14 @@ public class GameUIManager : MonoBehaviour
 
     [Header("UI Elements")]
     public TextMeshProUGUI timerText;
-    public TextMeshProUGUI roomText;
-    public GameObject victoryPanel; 
+    public TextMeshProUGUI levelText;
+    public GameObject victoryPanel;
 
     [Header("Game State")]
     private float elapsedTime;
-    private int currentRoom;
+    private int currentLevel;
     private bool isGameActive;
+    public TextMeshProUGUI waveAnnouncerText;
     public event System.Action<HealthSystem> OnPlayerRegistered;
     private HealthSystem playerHealthSystem;
 
@@ -48,35 +49,52 @@ public class GameUIManager : MonoBehaviour
     {
         isGameActive = true;
         elapsedTime = 0f;
-        currentRoom = 1;
+        currentLevel = 1;
 
         if (victoryPanel != null)
         {
             victoryPanel.SetActive(false);
         }
 
-        UpdateRoomUI();
+        UpdateLevelUI();
         UpdateTimerUI();
     }
-    public void AdvanceToNextRoom()
-    {
-        if (!isGameActive) return; // Không làm gì nếu game đã kết thúc
 
-        currentRoom++;
-        UpdateRoomUI();
-        AnimateRoomText();
+    public void IncreaseLevel(int amount = 1)
+    {
+        if (!isGameActive) return;
+
+        currentLevel += amount;
+        UpdateLevelUI();
+        AnimateLevelText();
+        AudioManager.Instance?.Play("LevelUpSound");
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            // Lấy component SpriteFlasher
+            SpriteFlasher flasher = player.GetComponent<SpriteFlasher>();
+
+            if (flasher != null)
+            {
+                // Kích hoạt hiệu ứng lóe sáng
+                flasher.FlashOnce();
+
+                // Kích hoạt hiệu ứng mũi tên
+                flasher.Play();
+            }
+        }
     }
 
     public void CompleteGame()
     {
-        if (!isGameActive) return; // Tránh gọi nhiều lần
+        if (!isGameActive) return;
 
-        isGameActive = false; // Dừng bộ đếm thời gian
+        isGameActive = false;
         Debug.Log($"CHIẾN THẮNG! Thời gian hoàn thành: {FormatTime(elapsedTime)}");
 
         if (victoryPanel != null)
         {
-            victoryPanel.SetActive(true); // Hiển thị bảng chiến thắng
+            victoryPanel.SetActive(true);
         }
     }
 
@@ -89,9 +107,9 @@ public class GameUIManager : MonoBehaviour
         timerText.text = $"{minutes:00}:{seconds:00}";
     }
 
-    private void UpdateRoomUI()
+    private void UpdateLevelUI()
     {
-        roomText.text = $"{currentRoom}";
+        levelText.text = $"{currentLevel}";
     }
 
     private string FormatTime(float timeInSeconds)
@@ -101,14 +119,34 @@ public class GameUIManager : MonoBehaviour
         return $"{minutes:00}:{seconds:00}";
     }
 
-    private void AnimateRoomText()
+    private void AnimateLevelText()
     {
-        // Hiệu ứng "nảy" cho chữ khi số phòng thay đổi
-        if (roomText != null)
+        if (levelText != null)
         {
-            roomText.transform.DOKill();
-            roomText.transform.DOPunchScale(Vector3.one * 0.1f, 0.3f, 1, 0.5f);
+            levelText.transform.DOKill();
+            levelText.transform.localScale = Vector3.one;
+            levelText.transform.DOPunchScale(Vector3.one * 0.2f, 0.4f, 2, 0.5f);
         }
+    }
+
+    // --- CÁC HÀM DEBUG (ĐỂ TEST) ---
+
+    /// <summary>
+    /// Hàm này được gọi bởi nút "Next level" để test.
+    /// </summary>
+    public void DEBUG_LevelUp()
+    {
+        // Gọi hàm tăng 1 level
+        IncreaseLevel(1);
+    }
+
+    /// <summary>
+    /// Hàm này được gọi bởi nút "Win" để test.
+    /// </summary>
+    public void DEBUG_WinGame()
+    {
+        // Gọi hàm hoàn thành game
+        CompleteGame();
     }
     public void RegisterPlayer(HealthSystem healthSystem)
     {

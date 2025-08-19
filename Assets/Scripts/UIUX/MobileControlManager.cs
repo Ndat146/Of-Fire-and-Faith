@@ -26,6 +26,7 @@ public class MobileControlManager : MonoBehaviour
     public CanvasGroup gameplayControlsCanvasGroup;
     [Tooltip("Kéo Panel chứa các nút Save/Reset vào đây để bật/tắt")]
     [SerializeField] private GameObject editModeUIPanel;
+    public static bool IsInEditMode = false;
 
     private const string LAYOUT_PREFS_KEY = "MobileLayout";
     private Dictionary<string, Vector2> defaultPositions = new Dictionary<string, Vector2>();
@@ -158,6 +159,7 @@ public class MobileControlManager : MonoBehaviour
     // Sửa lại hàm này
     public void EnterEditMode()
     {
+        IsInEditMode = true;
         Debug.Log("Entering Edit Mode...");
         if (settingsPopupPanel != null) settingsPopupPanel.SetActive(false);
         if (editModeUIPanel != null) editModeUIPanel.SetActive(true);
@@ -174,6 +176,7 @@ public class MobileControlManager : MonoBehaviour
     // Sửa lại hàm này để bao quát hơn
     public void CloseAllPopupsAndResume()
     {
+        IsInEditMode = false;
         if (settingsPopupPanel != null) settingsPopupPanel.SetActive(false);
         ExitEditMode(); // Hàm này đã tắt EditModePanel
         Time.timeScale = 1f;

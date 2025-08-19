@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 5207515397141835249}
   - component: {fileID: 1199843580496711217}
   - component: {fileID: -1372686190116795853}
+  - component: {fileID: 5214029936252529362}
   m_Layer: 6
   m_Name: Joanna
   m_TagString: Player
@@ -71,7 +72,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 80ee67bc9ac6e06458af1ed6a1c5f833, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -359,6 +360,30 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &5214029936252529362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163465692127405282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caacf752ca6fb3d4eb3db37cf416f493, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flashColor: {r: 1, g: 0.88335925, b: 0.6622641, a: 0.6313726}
+  flashDuration: 1
+  flashIntensity: 0.8
+  arrowSprite: {fileID: 3509797441711709955, guid: fc558aba5d4bdc6438ac4350b37ffe3a, type: 3}
+  arrowColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  startScale: 0.4
+  endScale: 0.3
+  moveUpDistance: 0.6
+  duration: 0.8
+  easeType: 6
+  spawnOffset: {x: 0, y: 0.3, z: 0}
+  delayBetweenArrows: 0.2
 --- !u!1 &1736621578394548765
 GameObject:
   m_ObjectHideFlags: 0
