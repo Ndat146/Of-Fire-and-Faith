@@ -84,7 +84,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 250
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -422,7 +422,19 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Lightning_1_512-sheet_0: 5313397131867801026
+      Lightning_1_512-sheet_1: 7600283470663696735
+      Lightning_1_512-sheet_10: 3610072431457574190
+      Lightning_1_512-sheet_11: 1095935187973992561
+      Lightning_1_512-sheet_2: 7832531876842973356
+      Lightning_1_512-sheet_3: -7728366277324761413
+      Lightning_1_512-sheet_4: -774614641659139208
+      Lightning_1_512-sheet_5: -5493199749270464854
+      Lightning_1_512-sheet_6: -2385822947733076972
+      Lightning_1_512-sheet_7: -666280488219515710
+      Lightning_1_512-sheet_8: -1399063137782823558
+      Lightning_1_512-sheet_9: -1909907903242124794
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

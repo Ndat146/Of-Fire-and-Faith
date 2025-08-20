@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class FantasyWarriorController : BossController
 {
@@ -12,6 +13,7 @@ public class FantasyWarriorController : BossController
     private float attackCooldownTimer = 0f;
     private bool waitingForCooldown = false;
     [SerializeField] public Transform shootPoint;
+    [SerializeField] private Transform frostShootPoint;
 
 
     [Header("Teleport Settings")]
@@ -20,6 +22,22 @@ public class FantasyWarriorController : BossController
     [SerializeField] private float teleportEffectLifetime = 0.2f;
     [SerializeField] private int numberOfTeleportEffects = 6;
     [SerializeField] private float teleportEffectSpawnRadius = 0.2f;
+
+    [Header("Ultimate Jump Settings")]
+    [SerializeField] private float healthThreshold = 100f;
+    [SerializeField] private float hoverDuration = 5f;
+    [SerializeField] private Vector2 lightningAreaSize = new Vector2(5f, 3f);
+    [SerializeField] private Transform lightningCenter;
+    [SerializeField] private float jumpForce = 10f;
+
+    private Coroutine lightningCoroutine;
+
+
+    private float nextJumpHealthTrigger;
+    private bool isInUltimate = false;
+    private Rigidbody2D rb;
+
+
     private int lastUsedSkillIndex = 0;
     // Thêm biến này để lưu vị trí gốc của shoot point
     private Vector2 initialShootPointPosition;
@@ -28,6 +46,9 @@ public class FantasyWarriorController : BossController
     protected override void Start()
     {
         base.Start();
+
+        rb = GetComponent<Rigidbody2D>();
+        if (rb == null) Debug.LogWarning("Rigidbody2D component missing!");
 
         canMove = true;
         canAttackByRange = true;
@@ -43,6 +64,8 @@ public class FantasyWarriorController : BossController
         }
 
         InitializeFromData();
+        nextJumpHealthTrigger = healthSystem.currentHealth - healthThreshold;
+
     }
 
     protected override void Update()
@@ -89,6 +112,24 @@ public class FantasyWarriorController : BossController
             TriggerNextAttack();
         }
 
+        if (!isInUltimate && healthSystem.currentHealth <= nextJumpHealthTrigger)
+        {
+            StartCoroutine(DoUltimateJumpAttack());
+            nextJumpHealthTrigger -= healthThreshold;
+        }
+
+        if (Input.GetKeyDown(KeyCode.K))
+        {
+            if (healthSystem != null)
+            {
+                healthSystem.TakeDamage(100);
+                Debug.Log("[TEST] Trừ 100 máu bằng phím K");
+            }
+            else
+            {
+                Debug.LogWarning("HealthSystem chưa được gán!");
+            }
+        }
 
     }
 
@@ -247,6 +288,149 @@ public class FantasyWarriorController : BossController
             }
         }
     }
+
+    public void SpawnFrostEffect()
+    {
+        if (frostShootPoint == null || currentSkill == null) return;
+
+        GameObject frostObj = ObjectPool.Instance.SpawnFromPool("Frost", frostShootPoint.position, Quaternion.identity);
+
+        if (frostObj == null)
+        {
+            Debug.LogWarning("❌ Không thể lấy Frost từ ObjectPool với tag 'Frost'");
+            return;
+        }
+
+        SmashEffect smashEffect = frostObj.GetComponent<SmashEffect>();
+        if (smashEffect != null)
+        {
+            Vector2 direction = (transform.localScale.x > 0) ? Vector2.right : Vector2.left;
+            smashEffect.Activate(this);  // Truyền 'this' làm attacker (IAttackResponder)
+        }
+        else
+        {
+            Debug.LogError("❌ Đối tượng Frost không có script Bullet!", frostObj);
+
+        }
+    }
+
+    public void SpawnLightning()
+    {
+        if (lightningCenter == null || currentSkill == null) return;
+
+        Vector2 areaCenter = lightningCenter.position;
+        int bolts = 8;
+
+        for (int i = 0; i < bolts; i++)
+        {
+            float x = Random.Range(-lightningAreaSize.x / 2, lightningAreaSize.x / 2);
+            float y = Random.Range(-lightningAreaSize.y / 2, lightningAreaSize.y / 2);
+            Vector2 spawnPos = areaCenter + new Vector2(x, y);
+
+            // 👉 Dùng ObjectPool để lấy "lightning" prefab (bạn phải đặt tag là "lightning")
+            GameObject boltObj = ObjectPool.Instance.SpawnFromPool("lightning", spawnPos, Quaternion.identity);
+            if (boltObj == null)
+            {
+                Debug.LogWarning("❌ Không thể lấy lightning từ ObjectPool với tag 'lightning'");
+                continue;
+            }
+
+            Bullet bulletScript = boltObj.GetComponent<Bullet>();
+            if (bulletScript != null)
+            {
+                bulletScript.speed = 0f; // Sét thường đứng yên
+                bulletScript.lifeTime = currentSkill.projectileLifetime;
+
+                // 👉 Dùng Fire để truyền this làm chủ sở hữu (gây damage đúng)
+                bulletScript.Fire(Vector2.zero, this);
+
+                Debug.Log($"⚡ Spawn 1 tia sét tại {spawnPos}");
+            }
+            else
+            {
+                Debug.LogError("❌ Lightning không có script Bullet!", boltObj);
+            }
+        }
+
+        Debug.Log($"[⚡] Đã triệu hồi {bolts} tia sét trong vùng AOE");
+    }
+
+
+    private IEnumerator SpawnLightningContinuously(float duration, float interval)
+    {
+        float timer = 0f;
+        while (timer < duration)
+        {
+            SpawnLightning();
+            yield return new WaitForSeconds(interval);
+            timer += interval;
+        }
+    }
+
+    private IEnumerator DoUltimateJumpAttack()
+    {
+        isInUltimate = true;
+        isAttacking = true;
+        canMove = false;
+
+        anim.SetTrigger("DoJumpAttack");
+
+        // 1. Nhảy lên
+        if (rb != null)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+        }
+
+        // 2. Chờ 0.3s cho boss bay lên (thời gian nhảy lên)
+        yield return new WaitForSeconds(0.3f);
+
+        // 3. Giữ boss đứng yên trên không trung (hover)
+        if (rb != null)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+            rb.gravityScale = 0f;  // Tắt trọng lực để đứng yên trên không
+        }
+
+        // 4. Spawn sét liên tục trong hoverDuration
+        lightningCoroutine = StartCoroutine(SpawnLightningContinuously(hoverDuration, 0.5f));
+        yield return new WaitForSeconds(hoverDuration);
+
+        // Dừng spawn sét
+        if (lightningCoroutine != null)
+        {
+            StopCoroutine(lightningCoroutine);
+            lightningCoroutine = null;
+        }
+
+        // 5. Bật lại trọng lực cho boss rơi xuống
+        if (rb != null)
+        {
+            rb.gravityScale = 1f; // hoặc giá trị gravity bình thường của bạn
+        }
+
+        anim.SetBool("IsFalling", true);
+
+        // 6. Chờ boss chạm đất (dựa vào animation bool)
+        yield return new WaitUntil(() => anim.GetBool("IsGrounded"));
+
+        anim.SetBool("IsFalling", false);
+
+        EndUltimateAttack();
+
+        Debug.Log("[⚡] Ultimate Jump Attack kết thúc!");
+    }
+
+    public void EndUltimateAttack()
+    {
+        isInUltimate = false;
+        isAttacking = false;
+        canMove = true;
+        anim.SetBool("IsFalling", false);
+        anim.SetBool("IsGrounded", true);  // đảm bảo animation chuyển về idle
+        Debug.Log("[🔁] Ultimate attack kết thúc - Boss có thể di chuyển lại.");
+    }
+
+
     public void EndAttack()
     {
         isAttacking = false;
@@ -275,6 +459,15 @@ public class FantasyWarriorController : BossController
 
         }
     }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            anim.SetBool("IsGrounded", true); // Fall → Idle
+            anim.SetBool("IsFalling", false); // Reset
+        }
+    }
+
 
 
 }

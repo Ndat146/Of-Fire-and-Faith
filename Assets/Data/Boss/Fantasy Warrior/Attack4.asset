@@ -21,8 +21,8 @@ MonoBehaviour:
   knockbackAngle: 45
   effectPrefab: {fileID: 0}
   projectilePrefab: {fileID: 7412819911883933533, guid: 85bec52e107e19f469f924d2ed8f8ef2, type: 3}
-  projectileSpeed: 5
-  projectileLifetime: 2
+  projectileSpeed: 3
+  projectileLifetime: 6
   behaviour: 0
   healAmount: 0
   attackBuffMultiplier: 0

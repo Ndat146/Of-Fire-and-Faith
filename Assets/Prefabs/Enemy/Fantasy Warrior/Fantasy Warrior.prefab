@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2566605371833629535
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8896419355599813725}
+  m_Layer: 0
+  m_Name: 'Frost Spawn point '
+  m_TagString: Untagged
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8896419355599813725
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2566605371833629535}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.2, y: -0.031, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1922658314886047770}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3671751820621400258
 GameObject:
   m_ObjectHideFlags: 0
@@ -241,7 +272,7 @@ GameObject:
   m_Icon: {fileID: 8418204508859773708, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &4452459019304034682
 Transform:
   m_ObjectHideFlags: 0
@@ -608,6 +639,8 @@ Transform:
   - {fileID: 791925125604922198}
   - {fileID: 4486594113314866351}
   - {fileID: 4452459019304034682}
+  - {fileID: 8896419355599813725}
+  - {fileID: 8184371069311290904}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8150138375094097136
@@ -700,6 +733,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
+  expReward: 20
 --- !u!114 &6512610313454980678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -728,13 +762,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: adc5d4b870065324ea303b4192d03fd0, type: 2}
   - {fileID: 11400000, guid: fe86af0111cb1fb429b7f03b558d2710, type: 2}
   - {fileID: 11400000, guid: 0101ad8cf29fcce4ab7b83f0aa7ef880, type: 2}
+  - {fileID: 11400000, guid: c7afdb47754b6404596c0d6e499aafe1, type: 2}
   attackCooldownAfterTrigger: 3
   shootPoint: {fileID: 4452459019304034682}
+  frostShootPoint: {fileID: 8896419355599813725}
   teleportOffset: {x: 0.2, y: 2}
   teleportEffectPrefab: {fileID: 6231062482642510815, guid: 775188d47c97f704d8c404b4beed7e04, type: 3}
   teleportEffectLifetime: 0.2
   numberOfTeleportEffects: 6
   teleportEffectSpawnRadius: 0.2
+  healthThreshold: 100
+  hoverDuration: 5
+  lightningAreaSize: {x: 30, y: 10}
+  lightningCenter: {fileID: 8184371069311290904}
+  jumpForce: 20
 --- !u!50 &1117704149796914464
 Rigidbody2D:
   serializedVersion: 5
@@ -808,3 +849,34 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.19919235, y: 0.47}
   m_EdgeRadius: 0
+--- !u!1 &8445532352895205894
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8184371069311290904}
+  m_Layer: 0
+  m_Name: Lightning center
+  m_TagString: Untagged
+  m_Icon: {fileID: 4162164826716764455, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8184371069311290904
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8445532352895205894}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.44, y: 0.68, z: 0}
+  m_LocalScale: {x: 0.83333325, y: 0.83333325, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1922658314886047770}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
