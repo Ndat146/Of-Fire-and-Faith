@@ -3575,7 +3575,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 502dda86dbbebeb4680747c81f09be9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  delay: 0.2
 --- !u!1 &814430169
 GameObject:
   m_ObjectHideFlags: 0
