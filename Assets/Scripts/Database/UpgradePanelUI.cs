@@ -25,6 +25,21 @@ public class UpgradePanelUI : MonoBehaviour
     {
         CharacterManager.OnCharacterSelected -= UpdateCharacterUI;
     }
+    
+    private void OnEnable()
+    {
+        // Chủ động kiểm tra xem đã có nhân vật nào được chọn trong CharacterManager chưa
+        if (CharacterManager.Instance != null && CharacterManager.Instance.SelectedCharacter != null)
+        {
+            // Nếu có, hãy cập nhật UI ngay lập tức với thông tin đó
+            UpdateCharacterUI(CharacterManager.Instance.SelectedCharacter);
+        }
+        else
+        {
+            Debug.LogWarning("UpgradePanelUI được kích hoạt nhưng không có nhân vật nào được chọn trong CharacterManager.");
+        }
+    }
+
 
     // Hàm này sẽ tự động được gọi mỗi khi người chơi chọn một nhân vật mới
     private void UpdateCharacterUI(CharacterInfo selectedCharacter)
@@ -65,10 +80,20 @@ public class UpgradePanelUI : MonoBehaviour
         spdCostText.text = progression.GetStatUpgradeCost(progression.spdBaseCost, currentCharacterData.statLevels.spd).ToString();
         atkCostText.text = progression.GetStatUpgradeCost(progression.atkBaseCost, currentCharacterData.statLevels.atk).ToString();
     }
-
+    private bool IsDataReady()
+    {
+        if (currentCharacterInfo == null || currentCharacterData == null || playerData == null)
+        {
+            Debug.LogError("UpgradePanelUI chưa sẵn sàng! Dữ liệu nhân vật là NULL. Lỗi luồng hoạt động!");
+            return false;
+        }
+        return true;
+    }
     // Gán hàm này cho nút nâng cấp HP
     public void OnUpgradeHPClicked()
     {
+        if (!IsDataReady()) return; // <<< Lưới an toàn
+
         var progression = currentCharacterInfo.ProgressionData;
         int cost = progression.GetStatUpgradeCost(progression.hpBaseCost, currentCharacterData.statLevels.hp);
         if (playerData.currency.gold >= cost)
@@ -82,6 +107,8 @@ public class UpgradePanelUI : MonoBehaviour
     // Tương tự cho OnUpgradeATKClicked() và OnUpgradeSPDClicked()
     public void OnUpgradeATKClicked()
     {
+        if (!IsDataReady()) return; // <<< Lưới an toàn
+
         var progression = currentCharacterInfo.ProgressionData;
         int cost = progression.GetStatUpgradeCost(progression.atkBaseCost, currentCharacterData.statLevels.atk);
         if (playerData.currency.gold >= cost)
@@ -95,6 +122,8 @@ public class UpgradePanelUI : MonoBehaviour
 
     public void OnUpgradeSPDClicked()
     {
+        if (!IsDataReady()) return; // <<< Lưới an toàn
+
         var progression = currentCharacterInfo.ProgressionData;
         int cost = progression.GetStatUpgradeCost(progression.spdBaseCost, currentCharacterData.statLevels.spd);
         if (playerData.currency.gold >= cost)

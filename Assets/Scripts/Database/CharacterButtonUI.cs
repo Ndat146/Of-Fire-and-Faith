@@ -8,7 +8,8 @@ public class CharacterButtonUI : MonoBehaviour
     public Image characterPortrait;
     public GameObject lockIcon;
 
-    private Button selectButton;
+    [Tooltip("Kéo Component 'Button' của chính Prefab này vào đây")]
+    public Button selectButton;     
     private CanvasGroup canvasGroup;
     private CharacterInfo assignedCharacter;
     private GameObject characterHubPanel;
@@ -36,6 +37,12 @@ public class CharacterButtonUI : MonoBehaviour
         {
             Debug.LogError("[ButtonUI] LỖI: PlayerData hoặc danh sách nhân vật là NULL khi setup nút!");
             SetLockedState();
+            return;
+        }
+        
+        if (selectButton == null || canvasGroup == null /*...*/)
+        {
+            Debug.LogError("Lỗi Setup: Vui lòng gán đầy đủ UI References, đặc biệt là 'Select Button'!", this.gameObject);
             return;
         }
 

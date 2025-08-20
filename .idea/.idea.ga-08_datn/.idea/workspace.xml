@@ -4,11 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="TAKE A NAP">
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="đi ngủ">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/CharacterButton.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/CharacterButton.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainMenu.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainMenu.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Database/CharacterButtonUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Database/CharacterButtonUI.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Database/CharacterSelectionUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Database/CharacterSelectionUI.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Database/SkillNodeUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Database/SkillNodeUI.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Database/SkillTreeUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Database/SkillTreeUI.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Database/UpgradePanelUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Database/UpgradePanelUI.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UIUX/UIManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UIUX/UIManager.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,6 +59,7 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Database/CharacterSelectionUI.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Database/FirebaseDataManager.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Database/PlayerDataModels.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Database/SimpleButtonTester.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Database/SkillNodeUI.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Database/SkillTreeUI.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Database/UpgradePanelUI.cs" root0="FORCE_HIGHLIGHTING" />
@@ -167,7 +172,7 @@
       <workItem from="1755430651787" duration="17821000" />
       <workItem from="1755498809073" duration="3031000" />
       <workItem from="1755586490806" duration="14501000" />
-      <workItem from="1755638460018" duration="2165000" />
+      <workItem from="1755638460018" duration="6126000" />
     </task>
     <task id="LOCAL-00001" summary="Update MainMenu.unity.meta: change GUID for asset tracking">
       <option name="closed" value="true" />
@@ -385,7 +390,15 @@
       <option name="project" value="LOCAL" />
       <updated>1755632363929</updated>
     </task>
-    <option name="localTasksCounter" value="28" />
+    <task id="LOCAL-00028" summary="đi ngủ">
+      <option name="closed" value="true" />
+      <created>1755645134234</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1755645134234</updated>
+    </task>
+    <option name="localTasksCounter" value="29" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -435,7 +448,8 @@
     <MESSAGE value="xem lai loading scene va gan FirebaseManager.cs" />
     <MESSAGE value="đợi ae fix bug" />
     <MESSAGE value="TAKE A NAP" />
-    <option name="LAST_COMMIT_MESSAGE" value="TAKE A NAP" />
+    <MESSAGE value="đi ngủ" />
+    <option name="LAST_COMMIT_MESSAGE" value="đi ngủ" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

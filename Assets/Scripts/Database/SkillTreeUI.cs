@@ -1,6 +1,4 @@
-﻿// File: SkillTreeUI.cs
-using UnityEngine;
-using System.Collections.Generic;
+﻿using UnityEngine;
 
 public class SkillTreeUI : MonoBehaviour
 {
@@ -9,51 +7,69 @@ public class SkillTreeUI : MonoBehaviour
     public Transform container;
     
     [Header("Data")]
-    public List<SkillTreeNodeData> skillNodes; // Kéo tất cả SO của skill vào đây
+    public System.Collections.Generic.List<SkillTreeNodeData> skillNodes;
 
-    void OnEnable()
+    // Đăng ký và hủy đăng ký sự kiện
+    private void Awake()
     {
-        GenerateTree();
+        CharacterManager.OnCharacterSelected += HandleCharacterSelection;
     }
 
-    public void GenerateTree()
+    private void OnDestroy()
     {
-        // Xóa các node cũ trước khi tạo mới
-        foreach (Transform child in container)
+        CharacterManager.OnCharacterSelected -= HandleCharacterSelection;
+    }
+    private void OnEnable()
+    {
+        // Chủ động kiểm tra nhân vật đã chọn khi panel được bật
+        if (CharacterManager.Instance != null && CharacterManager.Instance.SelectedCharacter != null)
         {
-            Destroy(child.gameObject);
+            // Nếu có, vẽ cây kỹ năng ngay lập tức
+            GenerateTree(CharacterManager.Instance.SelectedCharacter);
         }
+    }
+    // Xóa hàm OnEnable() cũ đi, chúng ta không cần nó nữa
 
-        // Tạo UI cho từng node
+    // Hàm này sẽ được gọi mỗi khi có nhân vật mới được chọn
+    private void HandleCharacterSelection(CharacterInfo selectedCharacter)
+    {
+        // Khi có tín hiệu, bắt đầu vẽ lại cây kỹ năng
+        GenerateTree(selectedCharacter);
+    }
+
+    // Nâng cấp hàm GenerateTree để nhận vào thông tin nhân vật
+    public void GenerateTree(CharacterInfo currentCharacter)
+    {
+        if (container == null) return;
+        
+        foreach (Transform child in container)
+            Destroy(child.gameObject);
+
         foreach (var nodeData in skillNodes)
         {
             GameObject nodeGO = Instantiate(nodePrefab, container);
             SkillNodeUI nodeUI = nodeGO.GetComponent<SkillNodeUI>();
-            // Truyền dữ liệu và hàm callback để xử lý khi nút được bấm
-            nodeUI.Setup(nodeData, OnSkillNodeClicked);
+            // Truyền cả dữ liệu nhân vật hiện tại vào hàm Setup
+            nodeUI.Setup(nodeData, OnSkillNodeClicked, currentCharacter);
         }
     }
 
-    // Hàm này được gọi bởi SkillNodeUI khi người chơi bấm vào một node
-    private void OnSkillNodeClicked(SkillNodeUI clickedNode)
+    // Nâng cấp hàm OnSkillNodeClicked để không bị hardcode
+    private void OnSkillNodeClicked(SkillNodeUI clickedNode, CharacterInfo currentCharacter)
     {
+        string characterId = currentCharacter.CharacterID;
         PlayerData playerData = FirebaseDataManager.Instance.LocalPlayerData;
-        CharacterData character = playerData.characters["Character_Knight"];
+        CharacterData characterData = playerData.characters[characterId];
         
-        // Kiểm tra đủ điểm kỹ năng
-        if (character.skillPoints >= clickedNode.nodeData.skillPointCost)
+        if (characterData.skillPoints >= clickedNode.nodeData.skillPointCost)
         {
-            character.skillPoints -= clickedNode.nodeData.skillPointCost;
-            // Đánh dấu kỹ năng đã được mở khóa
-            playerData.characters["Character_Knight"].unlockedSkills[clickedNode.nodeData.nodeId] = true;
+            characterData.skillPoints -= clickedNode.nodeData.skillPointCost;
+            playerData.characters[characterId].unlockedSkills[clickedNode.nodeData.nodeId] = true;
 
-            Debug.Log($"Unlocked skill: {clickedNode.nodeData.nodeId}");
-
-            // Lưu lại dữ liệu lên server
             _ = FirebaseDataManager.Instance.SavePlayerData();
             
-            // Tạo lại cây kỹ năng để cập nhật trạng thái các node khác
-            GenerateTree();
+            // Vẽ lại cây kỹ năng để cập nhật trạng thái
+            GenerateTree(currentCharacter);
         }
         else
         {

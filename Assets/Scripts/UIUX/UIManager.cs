@@ -322,7 +322,15 @@ public class UIManager : MonoBehaviour
     //     AudioManager.Instance.Play_UIClick();
     //
     // }
-
+    public void StartGameplayScene()
+    {
+        // Giả sử scene gameplay của bạn tên là "Player"
+        // và bạn muốn đi qua màn hình loading
+        PlayerPrefs.SetString("SceneToLoad", "Player"); 
+        PlayerPrefs.SetInt("LoadSceneWaitForInput", 1);
+        PlayerPrefs.Save();
+        SceneManager.LoadScene("LoadScene");
+    }
     public void StartNewGame()
     {
         // Thay vì tải scene, giờ nó sẽ mở màn hình chọn nhân vật

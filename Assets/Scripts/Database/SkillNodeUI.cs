@@ -1,8 +1,7 @@
-﻿// File: SkillNodeUI.cs
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
+using System;
 using TMPro;
-using System; // Cần cho Action
 
 public class SkillNodeUI : MonoBehaviour
 {
@@ -10,7 +9,7 @@ public class SkillNodeUI : MonoBehaviour
     public Image icon;
     public TextMeshProUGUI skillNameText;
     public Button unlockButton;
-    public Image border; // Viền để biểu thị trạng thái
+    public Image border;
 
     [Header("State Colors")]
     public Color lockedColor = Color.gray;
@@ -19,16 +18,20 @@ public class SkillNodeUI : MonoBehaviour
 
     [HideInInspector]
     public SkillTreeNodeData nodeData;
-    private Action<SkillNodeUI> onClickAction;
+    private Action<SkillNodeUI, CharacterInfo> onClickAction;
+    private CharacterInfo currentCharacter;
 
-    public void Setup(SkillTreeNodeData data, Action<SkillNodeUI> onClick)
+    // Nâng cấp hàm Setup
+    public void Setup(SkillTreeNodeData data, Action<SkillNodeUI, CharacterInfo> onClick, CharacterInfo characterInfo)
     {
         this.nodeData = data;
         this.onClickAction = onClick;
+        this.currentCharacter = characterInfo;
 
         icon.sprite = data.icon;
         skillNameText.text = data.skillName;
         
+        unlockButton.onClick.RemoveAllListeners();
         unlockButton.onClick.AddListener(HandleClick);
         
         UpdateState();
@@ -36,8 +39,10 @@ public class SkillNodeUI : MonoBehaviour
 
     private void UpdateState()
     {
-        CharacterData character = FirebaseDataManager.Instance.LocalPlayerData.characters["Character_Knight"];
-        bool isUnlocked = character.unlockedSkills.ContainsKey(nodeData.nodeId);
+        // Lấy ID từ nhân vật hiện tại, không còn hardcode "Character_Knight"
+        string characterId = currentCharacter.CharacterID;
+        CharacterData characterData = FirebaseDataManager.Instance.LocalPlayerData.characters[characterId];
+        bool isUnlocked = characterData.unlockedSkills.ContainsKey(nodeData.nodeId);
 
         if (isUnlocked)
         {
@@ -46,18 +51,17 @@ public class SkillNodeUI : MonoBehaviour
         }
         else
         {
-            // Kiểm tra các điều kiện để mở khóa
             bool dependenciesMet = true;
             foreach (var dep in nodeData.dependencies)
             {
-                if (!character.unlockedSkills.ContainsKey(dep.nodeId))
+                if (!characterData.unlockedSkills.ContainsKey(dep.nodeId))
                 {
                     dependenciesMet = false;
                     break;
                 }
             }
 
-            bool levelMet = character.level >= nodeData.requiredCharacterLevel;
+            bool levelMet = characterData.level >= nodeData.requiredCharacterLevel;
 
             if (dependenciesMet && levelMet)
             {
@@ -74,6 +78,6 @@ public class SkillNodeUI : MonoBehaviour
 
     private void HandleClick()
     {
-        onClickAction?.Invoke(this);
+        onClickAction?.Invoke(this, currentCharacter);
     }
 }
