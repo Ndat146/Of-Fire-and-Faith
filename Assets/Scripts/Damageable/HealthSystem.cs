@@ -11,6 +11,8 @@ public class HealthSystem : MonoBehaviour, IDamageable
     private CombatController combatController;
     public event Action OnTakeDamageFeedback;
 
+    public int expReward = 20; // EXP khi giết enemy
+
     public int GetMaxHealth()
     {
         return maxHealth;
@@ -61,6 +63,15 @@ public class HealthSystem : MonoBehaviour, IDamageable
         if (isDead) return;
         isDead = true;
         OnDeath?.Invoke();
+
+        // Tìm Player và cộng EXP
+        PlayerExperience playerExp = FindObjectOfType<PlayerExperience>();
+        if (playerExp != null)
+        {
+            playerExp.AddExperience(expReward);
+        }
+
+        Destroy(gameObject); // Xóa enemy
     }
 
     public void Heal(int amount)
