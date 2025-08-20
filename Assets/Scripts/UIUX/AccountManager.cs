@@ -4,6 +4,8 @@ using UnityEngine.SceneManagement;
 using TMPro;
 using Firebase.Auth;
 using System; // Cần thiết để dùng DateTimeOffset
+using System.Threading.Tasks; // <<< THÊM DÒNG NÀY
+
 
 public class AccountManager : MonoBehaviour
 {
@@ -48,14 +50,22 @@ public class AccountManager : MonoBehaviour
     }
 
     // Hàm này sẽ được gọi bởi nút Đăng xuất
-    public void Logout()
+    public async void Logout()
     {
-        // Đăng xuất khỏi Firebase
+        // 1. LƯU DỮ LIỆU TRƯỚC TIÊN
+        Debug.Log("[Logout] Bắt đầu quá trình đăng xuất. Lưu dữ liệu trước...");
+        if (FirebaseDataManager.Instance != null)
+        {
+            // Đợi cho đến khi quá trình lưu hoàn tất
+            await FirebaseDataManager.Instance.SavePlayerData();
+        }
+        
+        // 2. ĐĂNG XUẤT KHỎI FIREBASE
         FirebaseAuth.DefaultInstance.SignOut();
+        Debug.Log("[Logout] Người dùng đã đăng xuất khỏi Firebase.");
 
-        // Quay trở lại màn hình đăng nhập
-        // Hãy chắc chắn bạn thay "LoginScene" bằng tên scene đăng nhập thực tế của bạn
-        Debug.Log("Người dùng đã đăng xuất. Quay về màn hình Login.");
-        SceneManager.LoadScene("Login"); // <<< THAY TÊN SCENE CỦA BẠN VÀO ĐÂY
+        // 3. QUAY VỀ MÀN HÌNH ĐĂNG NHẬP
+        // Thay "Login" bằng tên scene đăng nhập của bạn
+        SceneManager.LoadScene("Login"); 
     }
 }

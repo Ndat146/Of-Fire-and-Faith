@@ -56,7 +56,7 @@ public class Login : MonoBehaviour
         auth = FirebaseAuth.DefaultInstance;
 
         buttonRegister.onClick.AddListener(RegisterAccountWithFirebase);
-        buttonLogin.onClick.AddListener(SignInAccountWithFirebase);
+        buttonLogin.onClick.AddListener(SignInAndLoadData);
         buttonMoveToRegister.onClick.AddListener(SwitchToRegisterForm);
         buttonMoveToSignIn.onClick.AddListener(SwitchToLoginForm);
         buttonResendVerification.onClick.AddListener(ResendVerificationEmail);
@@ -101,53 +101,59 @@ public class Login : MonoBehaviour
                 }
             });
     }
-    public void SignInAccountWithFirebase()
+    // Trong Login.cs
+    // Thay đổi chữ ký hàm để có "async void"
+    public async void SignInAndLoadData()
     {
         string email = ipLoginEmail.text;
         string password = ipLoginPassword.text;
 
-        auth.SignInWithEmailAndPasswordAsync(email, password)
-            .ContinueWithOnMainThread(task =>
+        Debug.Log("[Login] Bắt đầu quá trình đăng nhập...");
+        if (verificationStatusText != null) verificationStatusText.text = "Đang đăng nhập...";
+
+        try
+        {
+            // 1. ĐỢI ĐĂNG NHẬP THÀNH CÔNG
+            var authResult = await auth.SignInWithEmailAndPasswordAsync(email, password);
+            FirebaseUser user = authResult.User;
+            
+            Debug.Log($"[Login] Đăng nhập thành công với user: {user.Email}");
+
+            if (user.IsEmailVerified)
             {
-                if (task.IsCanceled)
-                {
-                    Debug.Log("Đăng nhập bị hủy");
-                    if (verificationStatusText != null)
-                        verificationStatusText.text = "Đăng nhập bị hủy.";
-                    return;
-                }
-                if (task.IsFaulted)
-                {
-                    Debug.LogError("Đăng nhập thất bại: " + task.Exception.Message);
-                    if (verificationStatusText != null)
-                        verificationStatusText.text = "Đăng nhập thất bại: " + task.Exception.Message;
-                    return;
-                }
-                if (task.IsCompleted)
-                {
-                    FirebaseUser user = task.Result.User;
-                    if (user.IsEmailVerified)
-                    {
-                        Debug.Log("Đăng nhập thành công, chuyển đến Main Menu qua Loading Screen.");
+                // 2. KHỞI TẠO & LẤY USER ID
+                FirebaseDataManager.Instance.Initialize();
+                Debug.Log("[Login] FirebaseDataManager đã được khởi tạo.");
+                
+                // 3. TẢI DỮ LIỆU NGƯỜI CHƠI
+                if (verificationStatusText != null) verificationStatusText.text = "Đang tải dữ liệu...";
+                bool loadSuccess = await FirebaseDataManager.Instance.LoadPlayerData();
 
-                        // <<< LOGIC MỚI: GỬI "BƯU KIỆN" ĐẾN LOADING SCENE >>>
-                        PlayerPrefs.SetString("SceneToLoad", mainMenuSceneName);
-                        PlayerPrefs.SetInt("LoadSceneWaitForInput", 1); // 0 = không cần chờ nhấn nút
-                        PlayerPrefs.Save();
-
-                        // Tải Loading Scene
-                        SceneManager.LoadScene(loadingSceneName);
-                    }
-                    else
-                    {
-                        Debug.Log("Email chưa được xác minh. Vui lòng xác minh email trước khi đăng nhập.");
-                        if (verificationStatusText != null)
-                            verificationStatusText.text = "Vui lòng xác minh email trước khi đăng nhập.";
-                    }
+                if (loadSuccess)
+                {
+                    // 4. CHUYỂN SCENE KHI MỌI THỨ HOÀN TẤT
+                    Debug.Log("[Login] Tải dữ liệu thành công! Chuyển sang MainMenu.");
+                    SceneManager.LoadScene(mainMenuSceneName);
                 }
-            });
+                else
+                {
+                    Debug.LogError("[Login] Tải dữ liệu thất bại sau khi đăng nhập.");
+                    if (verificationStatusText != null) verificationStatusText.text = "Lỗi: Không thể tải dữ liệu.";
+                }
+            }
+            else
+            {
+                Debug.LogWarning("[Login] Đăng nhập thành công nhưng email chưa được xác minh.");
+                if (verificationStatusText != null) verificationStatusText.text = "Vui lòng xác minh email của bạn.";
+            }
+        }
+        catch (System.Exception ex)
+        {
+            Debug.LogError($"[Login] Đăng nhập thất bại: {ex.Message}");
+            if (verificationStatusText != null) verificationStatusText.text = "Đăng nhập thất bại. Vui lòng thử lại.";
+        }
     }
-    
+
     private void SendVerificationEmail(FirebaseUser user)
     {
         if (user != null)

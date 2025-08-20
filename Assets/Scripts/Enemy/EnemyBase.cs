@@ -28,6 +28,9 @@ public class EnemyBase : CombatController
     [Header("Enemy Skills")]
     [SerializeField] protected SkillData[] skills;
     
+    [HideInInspector] public int scoreToGive;
+    [HideInInspector] public int goldToGive;
+    
     // Components
     protected Transform player;
     protected HealthSystem playerHealthSystem;
@@ -257,9 +260,10 @@ public class EnemyBase : CombatController
         {
             roomManager.OnMonsterDefeated(this.gameObject);
         }
-        if (RunManager.Instance != null && stats != null)
+        if (RunManager.Instance != null)
         {
-            RunManager.Instance.AddReward(stats.scoreValue, stats.goldValue);
+            // <<< THAY ĐỔI: Lấy giá trị từ chính nó, không phải từ stats >>>
+            RunManager.Instance.AddReward(scoreToGive, goldToGive);
         }
         Destroy(gameObject, 2f);
     }
