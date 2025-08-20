@@ -20,6 +20,7 @@ public class FantasyWarriorController : BossController
     [SerializeField] private float teleportEffectLifetime = 0.2f;
     [SerializeField] private int numberOfTeleportEffects = 6;
     [SerializeField] private float teleportEffectSpawnRadius = 0.2f;
+    private int lastUsedSkillIndex = 0;
     // Thêm biến này để lưu vị trí gốc của shoot point
     private Vector2 initialShootPointPosition;
 
@@ -99,17 +100,15 @@ public class FantasyWarriorController : BossController
             return;
         }
 
+        lastUsedSkillIndex = currentSkillIndex;
+        currentSkill = fantasySkills[lastUsedSkillIndex];
 
-        currentSkill = fantasySkills[currentSkillIndex];
-
-        // 👉 Teleport trước khi thực hiện đòn đánh
         anim.SetTrigger("DoTeleport");
 
-        // Cập nhật index cho lần sau
         currentSkillIndex = (currentSkillIndex + 1) % fantasySkills.Length;
     }
 
-    
+
 
 
     /// <summary>
@@ -138,7 +137,7 @@ public class FantasyWarriorController : BossController
         );
 
         // 👉 Gọi trigger kỹ năng sau khi dịch chuyển
-        anim.SetTrigger(GetAttackTrigger(currentSkillIndex));
+        anim.SetTrigger(GetAttackTrigger(lastUsedSkillIndex));
 
         StartCoroutine(ResetAttackRangeAfterDelay(attackCooldownAfterTrigger));
     }
@@ -200,7 +199,7 @@ public class FantasyWarriorController : BossController
     public void AdjustBulletPositionForAttack2()
     {
         // Chỉnh thấp vị trí của shootPoint cho Attack 2 (giảm trục Y)
-        shootPoint.position = new Vector2(shootPoint.position.x, shootPoint.position.y - 0.5f);
+        shootPoint.position = new Vector2(shootPoint.position.x, shootPoint.position.y - 0.2f);
 
         SpawnAttackEffect(5);  // Giả sử Attack 2 bắn 5 đạn
     }
@@ -248,6 +247,35 @@ public class FantasyWarriorController : BossController
             }
         }
     }
+    public void EndAttack()
+    {
+        isAttacking = false;
+        Debug.Log("[🔁] isAttacking = false → sẵn sàng dùng chiêu mới");
+    }
+
+    public void ResetAttackTriggers()
+    {
+        foreach (var param in anim.parameters)
+        {
+            if (param.type == AnimatorControllerParameterType.Trigger &&
+                (param.name.StartsWith("Attack") || param.name == "DoTeleport"))
+            {
+                anim.ResetTrigger(param.name);
+            }
+        }
+    }
+    public void ForceMinimalDamage()
+    {
+        if (healthSystem != null)
+        {
+            Debug.LogWarning("[🛠] Force boss nhận sát thương nhỏ để reset trạng thái");
+            healthSystem.TakeDamage(1);
+            healthSystem.Heal(1);
+            Debug.Log("Boss heal");
+
+        }
+    }
+
 
 }
 

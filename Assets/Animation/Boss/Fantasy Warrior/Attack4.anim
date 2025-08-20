@@ -96,10 +96,24 @@ AnimationClip:
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
+    intParameter: 1
+    messageOptions: 0
+  - time: 0.5833333
+    functionName: AnimationEvent_EnableHitbox
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 1.0166667
-    functionName: AnimationEvent_ActionFinished
+  - time: 0.73333335
+    functionName: AnimationEvent_DisableAllHitboxes
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 1
+    functionName: ForceMinimalDamage
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

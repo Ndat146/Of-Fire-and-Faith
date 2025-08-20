@@ -12581,48 +12581,27 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4452459019304034682, guid: 211a19c076120244ab43e0b677abf0a8, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.161
-      objectReference: {fileID: 0}
-    - target: {fileID: 4452459019304034682, guid: 211a19c076120244ab43e0b677abf0a8, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.089
-      objectReference: {fileID: 0}
     - target: {fileID: 5554094819942058389, guid: 211a19c076120244ab43e0b677abf0a8, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 0.41
+      value: 1.31
       objectReference: {fileID: 0}
     - target: {fileID: 5554094819942058389, guid: 211a19c076120244ab43e0b677abf0a8, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 0.47
+      value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 5962227160820309878, guid: 211a19c076120244ab43e0b677abf0a8, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: 847865d37acbcc948aae6fb6819ad50f, type: 2}
+    - target: {fileID: 5663196146450926269, guid: 211a19c076120244ab43e0b677abf0a8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6348463661513256381, guid: 211a19c076120244ab43e0b677abf0a8, type: 3}
       propertyPath: m_Name
       value: Fantasy Warrior
-      objectReference: {fileID: 0}
-    - target: {fileID: 6512610313454980678, guid: 211a19c076120244ab43e0b677abf0a8, type: 3}
-      propertyPath: shootPoint
-      value: 
-      objectReference: {fileID: 5681909254332084332}
-    - target: {fileID: 6512610313454980678, guid: 211a19c076120244ab43e0b677abf0a8, type: 3}
-      propertyPath: attackRange
-      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 211a19c076120244ab43e0b677abf0a8, type: 3}
---- !u!4 &5681909254332084332 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4452459019304034682, guid: 211a19c076120244ab43e0b677abf0a8, type: 3}
-  m_PrefabInstance: {fileID: 5681909254332084331}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
