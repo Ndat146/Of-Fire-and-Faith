@@ -1370,6 +1370,10 @@ PrefabInstance:
       propertyPath: m_Text
       value: Of Fire and Faith
       objectReference: {fileID: 0}
+    - target: {fileID: 8647383827757059220, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
+      propertyPath: m_Text
+      value: Of Fire and Faith
+      objectReference: {fileID: 0}
     - target: {fileID: 9198322692002466082, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
       propertyPath: m_Color.b
       value: 1
@@ -1383,8 +1387,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 8147588630431041332, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
+    m_RemovedGameObjects: [{fileID: 8147588630431041332, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}]
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1540397640563575175, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
       insertIndex: -1

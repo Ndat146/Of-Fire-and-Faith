@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 1199843580496711217}
   - component: {fileID: -1372686190116795853}
   - component: {fileID: 5214029936252529362}
+  - component: {fileID: -7251304756211296773}
   m_Layer: 6
   m_Name: Joanna
   m_TagString: Player
@@ -226,6 +227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
+  expReward: 20
 --- !u!70 &1199843580496711217
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -384,6 +386,23 @@ MonoBehaviour:
   easeType: 6
   spawnOffset: {x: 0, y: 0.3, z: 0}
   delayBetweenArrows: 0.2
+--- !u!114 &-7251304756211296773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163465692127405282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecf084ec74391814185391b7df0e1d35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentExp: 0
+  level: 1
+  expToNextLevel: 100
+  expBar: {fileID: 0}
+  levelText: {fileID: 0}
 --- !u!1 &1736621578394548765
 GameObject:
   m_ObjectHideFlags: 0
