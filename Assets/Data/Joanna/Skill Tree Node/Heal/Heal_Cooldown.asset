@@ -10,15 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: defec01cad3c4c90886a4bb4f6f3ae0a, type: 3}
-  m_Name: SKILL_Heal_IncreaseAmount_1
+  m_Name: Heal_Cooldown
   m_EditorClassIdentifier: 
-  nodeId: heal_amount_1
+  nodeId: heal_cooldown
   skillName: "n\xE2ng c\u1EA5p B\u1ED1 m\xE0y h\u1ED3i m\xE1u"
   description: "T\u0103ng 15% l\u01B0\u1EE3ng m\xE1u h\u1ED3i t\u1EEB k\u1EF9 n\u0103ng."
   icon: {fileID: 0}
   requiredCharacterLevel: 5
   skillPointCost: 1
+  maxLevel: 5
   dependencies:
-  - {fileID: 0}
-  upgradeType: 4
-  upgradeValue: 1.15
+  - {fileID: 11400000, guid: 3fd08cd7f0ac80d42a28a90d096d3d5e, type: 2}
+  upgradeType: 2
+  upgradeValue: 1
+  targetSkillData: {fileID: 11400000, guid: c3fb8bfb404c71e4f8271ca8ee5bc784, type: 2}

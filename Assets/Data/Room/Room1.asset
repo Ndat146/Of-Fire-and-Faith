@@ -17,30 +17,5 @@ MonoBehaviour:
   - waveName: "Circle K l\xE0 Oke"
     monstersInWave:
     - monsterData: {fileID: 11400000, guid: 9a5d729a7c096d7438ccbb1f69e2796d, type: 2}
-      minCount: 1
-      maxCount: 10
-  - waveName: Oge
-    monstersInWave:
-    - monsterData: {fileID: 11400000, guid: b0ca86a4e9af44540a1d681849fc3f6f, type: 2}
-      minCount: 1
-      maxCount: 10
-  - waveName: "Circle K l\xE0 Oke"
-    monstersInWave:
-    - monsterData: {fileID: 11400000, guid: cf20f8dd5cefdad458a56059edc6db31, type: 2}
-      minCount: 1
-      maxCount: 10
-  - waveName: "Circle K l\xE0 Oke"
-    monstersInWave:
-    - monsterData: {fileID: 11400000, guid: 20a6a7c18fed4194eb174166ddb79eb7, type: 2}
-      minCount: 1
-      maxCount: 10
-  - waveName: "Circle K l\xE0 Oke"
-    monstersInWave:
-    - monsterData: {fileID: 11400000, guid: 4fdd3a2e90335df41a084161ac4ec451, type: 2}
-      minCount: 1
-      maxCount: 10
-  - waveName: "Circle K l\xE0 Oke"
-    monstersInWave:
-    - monsterData: {fileID: 11400000, guid: 657964ac794547949b6d81bfdfed5230, type: 2}
-      minCount: 1
+      minCount: 5
       maxCount: 10

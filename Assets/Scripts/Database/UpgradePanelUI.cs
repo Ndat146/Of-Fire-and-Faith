@@ -100,6 +100,8 @@ public class UpgradePanelUI : MonoBehaviour
         {
             playerData.currency.gold -= cost;
             currentCharacterData.statLevels.hp++;
+            FirebaseDataManager.Instance.MarkDataAsDirty();
+
             RefreshUI();
             _ = FirebaseDataManager.Instance.SavePlayerData();
         }
@@ -115,6 +117,8 @@ public class UpgradePanelUI : MonoBehaviour
         {
             playerData.currency.gold -= cost;
             currentCharacterData.statLevels.atk++;
+            FirebaseDataManager.Instance.MarkDataAsDirty();
+
             RefreshUI();
             _ = FirebaseDataManager.Instance.SavePlayerData();
         }
@@ -130,6 +134,8 @@ public class UpgradePanelUI : MonoBehaviour
         {
             playerData.currency.gold -= cost;
             currentCharacterData.statLevels.spd++;
+            FirebaseDataManager.Instance.MarkDataAsDirty();
+
             RefreshUI();
             _ = FirebaseDataManager.Instance.SavePlayerData();
         }

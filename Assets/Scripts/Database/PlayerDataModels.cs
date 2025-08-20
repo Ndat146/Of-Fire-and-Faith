@@ -17,12 +17,14 @@ public class CharacterData
     public int skillPoints = 0;
     public StatLevels statLevels = new StatLevels();
     public Dictionary<string, bool> unlockedSkills = new Dictionary<string, bool>();
+    public Dictionary<string, int> skillLevels = new Dictionary<string, int>(); 
+
 }
 
 [System.Serializable]
 public class PlayerCurrency
 {
-    public int gold = 0;
+    public long gold = 0;
 }
 
 [System.Serializable]

@@ -6,6 +6,10 @@ using UnityEngine;
 
 public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatController
 {
+    [Header("Base Skill Assets")]
+    [Tooltip("Kéo TẤT CẢ các file SkillData gốc của nhân vật vào đây")]
+    public SkillData[] baseSkills;
+    
     [Header("Player Skills")]
     [SerializeField] private SkillData groundLightAttack1;
     [SerializeField] private SkillData groundLightAttack2;
@@ -68,7 +72,53 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
         PlayerInputManager.OnSkill3Pressed -= UseBuffSkill;
         PlayerInputManager.OnSkill4Pressed -= UseHolySlashSkill; // ✨ Thêm sự kiện cho Holy Slash
     }
-    
+    public void SetRuntimeSkills(Dictionary<SkillData, SkillData> runtimeSkills)
+    {
+        Debug.Log("PlayerCombat nhận và áp dụng các kỹ năng đã nâng cấp.");
+        
+        // Duyệt qua tất cả các kỹ năng gốc và tìm phiên bản runtime tương ứng
+        foreach (var baseSkillSO in baseSkills)
+        {
+            if (runtimeSkills.TryGetValue(baseSkillSO, out SkillData upgradedSkill))
+            {
+                // Gán phiên bản đã nâng cấp vào các biến kỹ năng tương ứng
+                // Dựa vào tên file asset của SkillData gốc
+                switch (baseSkillSO.name)
+                {
+                    case "GroundLightAttack1_Data": // Tên file asset của bạn
+                        groundLightAttack1 = upgradedSkill;
+                        break;
+                    case "GroundLightAttack2_Data":
+                        groundLightAttack2 = upgradedSkill;
+                        break;
+                    case "GroundComboFinisher_Data":
+                        groundComboFinisher = upgradedSkill;
+                        break;
+                    case "AirLightAttack_Data":
+                        airLightAttack = upgradedSkill;
+                        break;
+                    case "GroundHeavyAttack_Data":
+                        groundHeavyAttack = upgradedSkill;
+                        break;
+                    case "AirHeavyAttack_Data":
+                        airHeavyAttack = upgradedSkill;
+                        break;
+                    case "LightCut_Data":
+                        projectileSkill = upgradedSkill;
+                        break;
+                    case "Heal_Data":
+                        healSkill = upgradedSkill;
+                        break;
+                    case "AttackBuff_Data":
+                        buffSkill = upgradedSkill;
+                        break;
+                    case "HolySlash_Data":
+                        holySlashSkill = upgradedSkill;
+                        break;
+                }
+            }
+        }
+    }
     // ♻️ Sửa đổi OnHitboxCollision để chỉ gây sát thương lên "Enemy"
     public override void OnHitboxCollision(Hurtbox hurtbox)
     {
@@ -264,6 +314,11 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     protected override void HandleDeath()
     {
         base.HandleDeath();
+        if (RunManager.Instance != null)
+        {
+            // Gọi hàm EndRun và truyền vào "false" để báo hiệu đây là một thất bại
+            RunManager.Instance.EndRun(false); 
+        }
         movement.enabled = false;
         // Phương pháp 1: Đổi Tag
         this.gameObject.tag = "Untagged"; 

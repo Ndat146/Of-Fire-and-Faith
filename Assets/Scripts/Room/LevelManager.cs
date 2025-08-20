@@ -71,7 +71,11 @@ public class LevelManager : MonoBehaviour
     {
         Debug.Log("CHÚC MỪNG! BẠN ĐÃ HOÀN THÀNH MÀN CHƠI!");
         // Ở đây bạn có thể gọi màn hình chiến thắng, v.v.
-        
+        if (RunManager.Instance != null)
+        {
+            // Gọi hàm EndRun của RunManager và truyền vào "true" để báo hiệu đây là một chiến thắng
+            RunManager.Instance.EndRun(true); 
+        }
         // Tắt event đi để tránh lỗi khi restart
         RoomManager.OnRoomCompleted -= GoToNextRoom;
     }

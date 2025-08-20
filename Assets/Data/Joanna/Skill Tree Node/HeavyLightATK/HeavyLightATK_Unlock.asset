@@ -10,14 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: defec01cad3c4c90886a4bb4f6f3ae0a, type: 3}
-  m_Name: SKILL_Heal_Unlock
+  m_Name: HeavyLightATK_Unlock
   m_EditorClassIdentifier: 
-  nodeId: heal_unlock_1
-  skillName: "B\u1ED1 m\xE0y h\u1ED3i m\xE1u "
-  description: "T\u0103ng 15% l\u01B0\u1EE3ng m\xE1u h\u1ED3i t\u1EEB k\u1EF9 n\u0103ng."
+  nodeId: heavy_light_atk
+  skillName: Heavy Light Attack
+  description: "ch\xE9mmmmm"
   icon: {fileID: 0}
-  requiredCharacterLevel: 3
+  requiredCharacterLevel: 0
   skillPointCost: 1
+  maxLevel: 1
   dependencies: []
   upgradeType: 0
   upgradeValue: 0
+  targetSkillData: {fileID: 0}
