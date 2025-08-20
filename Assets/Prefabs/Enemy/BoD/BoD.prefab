@@ -304,7 +304,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0.054, y: 0.37}
   m_SizeDelta: {x: 2.57, y: 2.57}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &805802396182548419
@@ -606,8 +606,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0.00007554889, y: 0}
-  m_SizeDelta: {x: 0.0001502, y: 0}
+  m_AnchoredPosition: {x: 0.002460003, y: 0}
+  m_SizeDelta: {x: -0.00462, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7673297314747883275
 CanvasRenderer:
@@ -637,11 +637,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: -5185649437945853404, guid: a29cce108e6354e4cacaa5fbe243ba4d, type: 3}
+  m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
-  m_FillMethod: 4
+  m_FillMethod: 0
   m_FillAmount: 1
   m_FillClockwise: 1
   m_FillOrigin: 0
@@ -681,8 +681,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0.0039000213, y: -0.0012999997}
+  m_SizeDelta: {x: 0.0078, y: 0.018}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1041793559420193271
 CanvasRenderer:
@@ -712,7 +712,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 1385329366819478976, guid: 9ecb9abd0d8fc8544aee3c1a8b20db42, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -757,8 +757,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0.309}
-  m_SizeDelta: {x: 0.2128, y: 0.042}
+  m_AnchoredPosition: {x: -0.055, y: 0.002}
+  m_SizeDelta: {x: 0.4, y: 0.1017}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6783099876160295993
 MonoBehaviour:
