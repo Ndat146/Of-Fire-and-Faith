@@ -8,6 +8,8 @@ TagManager:
   - DeadPlayer
   - WaveAnnouncer
   - PlayerHurtbox
+  - Horse
+  - Ground
   layers:
   - Default
   - TransparentFX
