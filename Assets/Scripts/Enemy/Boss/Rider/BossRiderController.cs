@@ -6,6 +6,10 @@ public class BossRiderController : BossController
     [Header("Skill Rider")]
     [SerializeField] private SkillData[] riderSkills;
 
+    [Header("Thiết lập bắn")]
+    public GameObject bulletPrefab;
+    public Transform shootPoint;
+
     [Header("Tấn công")]
     [SerializeField] private float attackInterval = 5f;
     private float attackTimer = 0f;
@@ -23,8 +27,6 @@ public class BossRiderController : BossController
     {
         base.Start();
 
-        // GÁN kỹ năng vào biến `skills` của lớp cha để hệ thống tính damage hoạt động
-        riderSkills = monsterData.skills;
 
         if (riderSkills == null || riderSkills.Length == 0)
         {
@@ -53,7 +55,6 @@ public class BossRiderController : BossController
 
         if (attackTimer >= attackInterval)
         {
-            currentSkill = riderSkills[attackIndex];
             if (attackIndex == 0)
             {
                 currentSkill = riderSkills[0]; // Charge
@@ -74,8 +75,6 @@ public class BossRiderController : BossController
     {
         base.InitializeFromData(); // Gọi nếu có stats ở trên
 
-        // Gán kỹ năng từ MonsterData cho rider
-        riderSkills = monsterData.skills;
 
         if (riderSkills == null || riderSkills.Length == 0)
         {

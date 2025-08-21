@@ -15,10 +15,6 @@ public class BossWalkerController : BossController
     [Header("Spawn Horse")]
     [SerializeField] private Transform[] horseSpawnPoints; // Con của Boss trong Prefab
 
-    [Header("Tọa độ spawn trên trục X")]
-    [SerializeField] private float leftSpawnX = -10f;  // Tùy chỉnh trong Inspector
-    [SerializeField] private float rightSpawnX = 10f;  // Tùy chỉnh trong Inspector
-
     private Vector3[] horseSpawnPositions;
     private int currentSpawnIndex = 0;
     private bool spawnPointsInitialized = false;
