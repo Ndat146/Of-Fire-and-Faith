@@ -448,6 +448,20 @@ MonoBehaviour:
   settingsPopupPanel: {fileID: 1250537372}
   gameplayControlsCanvasGroup: {fileID: 474356566}
   editModeUIPanel: {fileID: 1656453342}
+  panelAudio: {fileID: 0}
+  panelGraphics: {fileID: 0}
+  panelCustom: {fileID: 0}
+  pausePanel: {fileID: 0}
+  settingsPanel: {fileID: 0}
+  canvasSetting: {fileID: 0}
+  notificationController: {fileID: 0}
+  mainMenuSceneName: MainMenu
+  loadingSceneName: LoadScene
+  panelConfirmation: {fileID: 0}
+  graphicsSettings: {fileID: 0}
+  audioSettings: {fileID: 0}
+  transitionDuration: 0.35
+  transitionEase: 18
 --- !u!4 &94897259
 Transform:
   m_ObjectHideFlags: 0
@@ -4211,21 +4225,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &970009553
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 970009552}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78fff39b4ed3f1647b9d4c89b0e47d60, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  timerText: {fileID: 1579867084}
-  roomText: {fileID: 0}
-  victoryPanel: {fileID: 0}
 --- !u!4 &970009554
 Transform:
   m_ObjectHideFlags: 0
@@ -12545,6 +12544,7 @@ Transform:
   - {fileID: 970009554}
   - {fileID: 517242921}
   - {fileID: 1440737969}
+  - {fileID: 1915801828}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1839548170
@@ -12680,6 +12680,69 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1839548170}
   m_CullTransparentMesh: 1
+--- !u!1 &1915801827
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1915801828}
+  - component: {fileID: 1915801829}
+  m_Layer: 0
+  m_Name: Obj pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1915801828
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915801827}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1822011007}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1915801829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915801827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9f64be8510ee0347ae2164350ac3465, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pools:
+  - tag: Bullet
+    prefab: {fileID: 1895039654995322317, guid: 573205ae9a6fc6a46a9989d078680c89, type: 3}
+    size: 50
+  - tag: earthquake
+    prefab: {fileID: 4635761256403002412, guid: 86bb4890f7f320c48b826b2a6774d812, type: 3}
+    size: 50
+  - tag: Frost
+    prefab: {fileID: 7412819911883933533, guid: 85bec52e107e19f469f924d2ed8f8ef2, type: 3}
+    size: 1
+  - tag: lightning
+    prefab: {fileID: 5549447237511061444, guid: 4f6700dff816110468f28b0ae89df0e7, type: 3}
+    size: 100
+  - tag: projectile
+    prefab: {fileID: 3961980929007645529, guid: c54825f6178a27e4189b32679e85b0f6, type: 3}
+    size: 50
+  - tag: Horse
+    prefab: {fileID: 5906965920778137457, guid: 990d6571c6cda6142b1e84ddad58d7d2, type: 3}
+    size: 2
 --- !u!1 &1943493100
 GameObject:
   m_ObjectHideFlags: 0
