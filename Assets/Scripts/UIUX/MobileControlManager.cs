@@ -1,6 +1,9 @@
 ﻿// File: MobileControlManager.cs
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Collections.Generic;
+using DG.Tweening; // <<< THÊM THƯ VIỆN DOTWEEN
+using System;
 
 public class MobileControlManager : MonoBehaviour
 {
@@ -27,7 +30,31 @@ public class MobileControlManager : MonoBehaviour
     [Tooltip("Kéo Panel chứa các nút Save/Reset vào đây để bật/tắt")]
     [SerializeField] private GameObject editModeUIPanel;
     public static bool IsInEditMode = false;
+    
 
+    [Header("Sub-Panels")]
+    public GameObject panelAudio;
+    public GameObject panelGraphics;
+    public GameObject panelCustom;
+    public GameObject pausePanel;
+    public GameObject settingsPanel;
+    public GameObject canvasSetting;
+    public NotificationController notificationController;
+
+    public string mainMenuSceneName = "MainMenu";
+    public string loadingSceneName = "LoadScene";
+
+    public GameObject panelConfirmation; // <<< THÊM VÀO
+
+    [Header("Settings Scripts")]
+    public GraphicsSettings graphicsSettings; // <<< THÊM VÀO
+    public AudioSettings audioSettings;       // <<< THÊM VÀO
+
+    [Header("Animation Settings")]
+    public float transitionDuration = 0.35f; // <<< THÊM VÀO
+    public Ease transitionEase = Ease.OutExpo;
+    private GameObject activeSettingsPanel;
+    private Action onConfirmAction;
     private const string LAYOUT_PREFS_KEY = "MobileLayout";
     private Dictionary<string, Vector2> defaultPositions = new Dictionary<string, Vector2>();
 
@@ -42,7 +69,23 @@ public class MobileControlManager : MonoBehaviour
             }
         }
     }
+    public void ResumeGame()
+    {
+        pausePanel.SetActive(false);
+        Time.timeScale = 1f;
+        PlayerInputManager.isInputEnabled = true;
 
+        // <<< SỬA LỖI NẰM Ở ĐÂY: KÍCH HOẠT LẠI CÁC NÚT GAMEPLAY >>>
+        SetGameplayControlsInteractable(true);
+    }
+    private void SetGameplayControlsInteractable(bool interactable)
+    {
+        if (gameplayControlsCanvasGroup != null)
+        {
+            gameplayControlsCanvasGroup.interactable = interactable;
+            gameplayControlsCanvasGroup.blocksRaycasts = interactable;
+        }
+    }
     private void Start()
     {
         if (editModeUIPanel != null) editModeUIPanel.SetActive(false);
@@ -56,7 +99,11 @@ public class MobileControlManager : MonoBehaviour
         if (editModeUIPanel != null) editModeUIPanel.SetActive(false);
         SetButtonsDraggable(false);
     }
-
+    public void OpenSettingsPanel()
+    {
+        pausePanel.SetActive(false);
+        settingsPanel.SetActive(true);
+    }
     public void SaveLayout()
     {
         LayoutData layoutData = new LayoutData();
@@ -76,9 +123,42 @@ public class MobileControlManager : MonoBehaviour
         Debug.Log("Layout Saved!");
 
         // Sau khi lưu, đóng tất cả và quay lại game
-        CloseAllPopupsAndResume(); // << THAY HÀM ExitEditMode() BẰNG HÀM NÀY
+        ExitEditModeAndReturnToSettings(); // << THAY HÀM ExitEditMode() BẰNG HÀM NÀY
     }
+    public void ExitEditModeAndReturnToSettings()
+    {
+        IsInEditMode = false;
+        editModeUIPanel.SetActive(false);
+        SetButtonsDraggable(false);
+        SetGameplayControlsInteractable(false); // Tắt đi vì đang ở trong menu
+        settingsPanel.SetActive(true); // Quay lại panel setting
+    }
+    private void AnimatePanel(GameObject panel, bool show)
+    {
+        if (panel == null) return;
+        CanvasGroup cg = panel.GetComponent<CanvasGroup>();
+        if (cg == null) { panel.SetActive(show); return; }
 
+        cg.DOKill();
+        panel.transform.DOKill();
+
+        if (show)
+        {
+            panel.SetActive(true);
+            cg.alpha = 0;
+            panel.transform.localScale = Vector3.one * 0.95f;
+
+            // Thêm .SetUpdate(true) vào cuối
+            cg.DOFade(1, transitionDuration).SetEase(Ease.Linear).SetUpdate(true);
+            panel.transform.DOScale(1, transitionDuration).SetEase(transitionEase).SetUpdate(true);
+        }
+        else
+        {
+            // Thêm .SetUpdate(true) vào cuối
+            cg.DOFade(0, transitionDuration).SetEase(Ease.Linear).SetUpdate(true)
+              .OnComplete(() => panel.SetActive(false));
+        }
+    }
     public void LoadLayout()
     {
         if (PlayerPrefs.HasKey(LAYOUT_PREFS_KEY))
@@ -126,42 +206,122 @@ public class MobileControlManager : MonoBehaviour
     }
     public void ToggleSettingsPopup()
     {
-        if (settingsPopupPanel.activeSelf)
-        {
-            // TẮT POPUP, QUAY LẠI GAME
-            settingsPopupPanel.SetActive(false);
-            Time.timeScale = 1f;
-            PlayerInputManager.isInputEnabled = true;
+        bool isOpening = !settingsPopupPanel.activeSelf;
+        AnimatePanel(settingsPopupPanel, isOpening);
 
-            if (gameplayControlsCanvasGroup != null)
-            {
-                gameplayControlsCanvasGroup.interactable = true;
-                gameplayControlsCanvasGroup.blocksRaycasts = true; // <<< QUAN TRỌNG
-            }
+        if (isOpening)
+        {
+            // Khi mở panel, luôn đảm bảo các panel con bị tắt
+            if (panelAudio != null) panelAudio.SetActive(false);
+            if (panelGraphics != null) panelGraphics.SetActive(false);
+        }
+
+        Time.timeScale = isOpening ? 0f : 1f;
+        PlayerInputManager.isInputEnabled = !isOpening;
+    }
+    public void ShowAudioSettings()
+    {
+        AnimatePanel(settingsPopupPanel, false);
+        AnimatePanel(panelAudio, true);
+        activeSettingsPanel = panelAudio;
+    }
+
+    // Hàm mở panel Graphics
+    public void ShowGraphicsSettings()
+    {
+        AnimatePanel(settingsPopupPanel, false);
+        AnimatePanel(panelGraphics, true);
+        activeSettingsPanel = panelGraphics;
+    }
+    public void BackToMainSettingsPanel()
+    {
+        bool needsConfirmation = false;
+        if (activeSettingsPanel == panelGraphics && graphicsSettings != null && graphicsSettings.IsDirty())
+        {
+            onConfirmAction = () => { graphicsSettings.SaveSettings(); GoBackToSettings(); };
+            needsConfirmation = true;
+        }
+        else if (activeSettingsPanel == panelAudio && audioSettings != null && audioSettings.IsDirty())
+        {
+            onConfirmAction = () => { audioSettings.SaveSettings(); GoBackToSettings(); };
+            needsConfirmation = true;
+        }
+
+        if (needsConfirmation)
+        {
+            AnimatePanel(panelConfirmation, true);
         }
         else
         {
-            // MỞ POPUP
-            settingsPopupPanel.SetActive(true);
-            Time.timeScale = 0f;
-            PlayerInputManager.isInputEnabled = false;
-
-            if (gameplayControlsCanvasGroup != null)
-            {
-                gameplayControlsCanvasGroup.interactable = false;
-                gameplayControlsCanvasGroup.blocksRaycasts = false; // <<< QUAN TRỌNG
-            }
-
-            ExitEditMode();
+            GoBackToSettings();
         }
+
+    }
+    public void BackToPausePanel()
+    {
+        settingsPanel.SetActive(false);
+        pausePanel.SetActive(true);
+    }
+    public void BackToDetailSettingsPanel()
+    {
+        // Có thể thêm logic kiểm tra "IsDirty" ở đây nếu muốn
+        if (activeSettingsPanel != null)
+        {
+            activeSettingsPanel.SetActive(false);
+        }
+        settingsPanel.SetActive(true);
+    }
+    private void GoBackToSettings()
+    {
+        AnimatePanel(activeSettingsPanel, false);
+        AnimatePanel(settingsPopupPanel, true);
+        AnimatePanel(panelConfirmation, false); // Luôn tắt bảng hỏi
+    }
+    // <<< THÊM HÀM MỚI NÀY ĐỂ XỬ LÝ NÚT "VỀ MENU CHÍNH" >>>
+    public void BackToMainMenu()
+    {
+        Time.timeScale = 1f;
+        PlayerInputManager.isInputEnabled = true;
+        PlayerPrefs.SetString("SceneToLoad", mainMenuSceneName);
+        PlayerPrefs.SetInt("LoadSceneWaitForInput", 0);
+        PlayerPrefs.Save();
+        SceneManager.LoadScene(loadingSceneName);
+    }
+    public void OnConfirmClicked()
+    {
+        onConfirmAction?.Invoke();
     }
 
+    public void OnCancelClicked()
+    {
+        if (activeSettingsPanel == panelGraphics && graphicsSettings != null)
+        {
+            graphicsSettings.RevertChanges();
+        }
+        else if (activeSettingsPanel == panelAudio && audioSettings != null)
+        {
+            audioSettings.RevertChanges();
+        }
+        GoBackToSettings();
+    }
+    public void ReturnToSettingsPanel()
+    {
+        // Tái sử dụng hàm ExitEditMode() để ẩn panel edit và tắt chức năng kéo thả
+        ExitEditMode();
+
+        // Bật lại panel setting
+        if (settingsPopupPanel != null)
+        {
+            settingsPopupPanel.SetActive(true);
+        }
+    }
     // Sửa lại hàm này
     public void EnterEditMode()
     {
         IsInEditMode = true;
         Debug.Log("Entering Edit Mode...");
         if (settingsPopupPanel != null) settingsPopupPanel.SetActive(false);
+        if (canvasSetting != null) canvasSetting.SetActive(false);
         if (editModeUIPanel != null) editModeUIPanel.SetActive(true);
         SetButtonsDraggable(true);
 
@@ -187,6 +347,31 @@ public class MobileControlManager : MonoBehaviour
         {
             gameplayControlsCanvasGroup.interactable = true;
             gameplayControlsCanvasGroup.blocksRaycasts = true;
+        }
+    }
+    //public void BackToMainSettingsPanel()
+    //{
+    //    panelAudio.SetActive(false);
+    //    panelGraphics.SetActive(false);
+    //    panelCustom.SetActive(false);
+    //    settingsPopupPanel.SetActive(true);
+    //}
+    public void OnApplySettingsClicked()
+    {
+        // Kiểm tra xem panel nào đang hoạt động để gọi hàm lưu tương ứng
+        if (activeSettingsPanel == panelGraphics && graphicsSettings != null)
+        {
+            graphicsSettings.SaveSettings();
+        }
+        else if (activeSettingsPanel == panelAudio && audioSettings != null)
+        {
+            audioSettings.SaveSettings();
+        }
+
+        // Sau khi lưu, hiển thị thông báo
+        if (notificationController != null)
+        {
+            notificationController.ShowNotification("Save successfully");
         }
     }
 
