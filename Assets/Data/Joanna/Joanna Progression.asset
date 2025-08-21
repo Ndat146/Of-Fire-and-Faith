@@ -12,13 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60327f28ec384d818d9f6c7b2a8d9a9f, type: 3}
   m_Name: Joanna Progression
   m_EditorClassIdentifier: 
-  characterName: Joanna
-  level: 1
-  currentExp: 0
-  expToNextLevel: 100
-  totalGold: 0
-  skillPoints: 0
-  bonusHealth: 0
-  bonusMoveSpeed: 0
-  bonusAttackDamage: 0
-  unlockedSkillIDs: []
+  baseExpToLevelUp: 100
+  hpPerLevel: 15
+  hpBaseCost: 50
+  atkPerLevel: 3
+  atkBaseCost: 75
+  spdPerLevel: 0.2
+  spdBaseCost: 100
+  costMultiplier: 1.5

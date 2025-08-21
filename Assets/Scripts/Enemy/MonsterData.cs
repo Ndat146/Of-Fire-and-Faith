@@ -19,5 +19,10 @@ public class MonsterData : ScriptableObject
     [Header("Combat Settings")]
     [Tooltip("Danh sách các đòn đánh/kỹ năng mà quái vật này có thể sử dụng")]
     public SkillData[] skills;
+    [Header("Rewards")] // <<< THÊM MỚI >>>
+    [Tooltip("Lượng điểm nhận được khi hạ gục")]
+    public int scoreValue = 10;
+    [Tooltip("Lượng vàng nhận được khi hạ gục")]
+    public int goldValue = 5;
     
 }

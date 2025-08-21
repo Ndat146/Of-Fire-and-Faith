@@ -13,10 +13,4 @@ public class CharacterStats : ScriptableObject
 
     [Tooltip("Sát thương vật lý cơ bản. Đây là nền tảng cho mọi tính toán sát thương.")]
     public int baseAttackDamage = 10;
-
-    [Header("Rewards")]
-    [Tooltip("Lượng Vàng nhận được khi hạ gục")]
-    public int goldValue = 10;
-    [Tooltip("Lượng Điểm nhận được khi hạ gục")]
-    public int scoreValue = 50;
 }

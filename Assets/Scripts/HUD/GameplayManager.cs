@@ -67,7 +67,7 @@ public class GameUIManager : MonoBehaviour
         currentLevel += amount;
         UpdateLevelUI();
         AnimateLevelText();
-        AudioManager.Instance?.Play("LevelUpSound");
+        // AudioManager.Instance?.Play("LevelUpSound");
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
         {
