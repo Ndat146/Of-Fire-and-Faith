@@ -50,5 +50,9 @@ public class NotificationController : MonoBehaviour
                               // Tắt GameObject đi sau khi animation kết thúc
                               gameObject.SetActive(false);
                           });
+
+        // <<< THÊM DÒNG NÀY VÀO CUỐI CÙNG >>>
+        // Ra lệnh cho Sequence này bỏ qua Time.timeScale
+        notificationSequence.SetUpdate(true);
     }
 }

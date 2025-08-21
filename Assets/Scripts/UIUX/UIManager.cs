@@ -54,7 +54,7 @@ public class UIManager : MonoBehaviour
 
     private GameObject activeSettingsPanel;
 
-    public NotificationController notificationController;
+   public NotificationController notificationController;
 
     [Header("Animation Settings")]
 
