@@ -24,9 +24,14 @@ public class LevelManager : MonoBehaviour
         // }
         RoomManager.OnRoomCompleted += GoToNextRoom;
         // Bắt đầu với phòng đầu tiên
+        //GoToNextRoom();
+    }
+    public void StartLevel()
+    {
+        Debug.Log("<color=green>LevelManager nhận lệnh bắt đầu từ PlayerSpawner!</color>");
+        // Bắt đầu với phòng đầu tiên
         GoToNextRoom();
     }
-
 
     void OnDestroy()
     {
