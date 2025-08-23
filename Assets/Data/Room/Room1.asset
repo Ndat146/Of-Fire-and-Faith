@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   roomName: Room 1
   waves:
-  - waveName: "Circle K l\xE0 Oke"
+  - waveName: adsda
     monstersInWave:
-    - monsterData: {fileID: 11400000, guid: 9a5d729a7c096d7438ccbb1f69e2796d, type: 2}
-      minCount: 5
-      maxCount: 10
+    - monsterData: {fileID: 11400000, guid: dd20ea5d296ea7c4da12dec9fb72d655, type: 2}
+      minCount: 1
+      maxCount: 1
