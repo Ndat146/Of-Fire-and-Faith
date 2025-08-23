@@ -283,14 +283,14 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
             HandleSpecialSkillEffects(skillToUse);
         }
     }
-    // protected override void ExecuteSkill(SkillData skill)
-    // {
-    //     isAttacking = true; // <-- BẬT CỜ LÊN
-    // }
+    //protected override void ExecuteSkill(SkillData skill)
+    //{
+    //    isAttacking = true; // <-- BẬT CỜ LÊN
+    //}
 
-    
+
     #region Animation Events
-    
+
     // ✨ EVENT MỚI: Được gọi giữa animation để cho phép combo tiếp theo
     // Tên cũ là AnimationEvent_AttackFinished
     public void AnimationEvent_OpenComboWindow()
@@ -339,12 +339,12 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
 
     }
     #endregion
-    // Thêm hàm này vào bất kỳ đâu bên trong lớp PlayerCombat
-    // public void PlaySound(string soundName)
-    // {
-    //     if (AudioManager.Instance != null)
-    //     {
-    //         AudioManager.Instance.Play(soundName);
-    //     }
-    // }
+   // Thêm hàm này vào bất kỳ đâu bên trong lớp PlayerCombat
+     public void PlaySound(string soundName)
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.Play(soundName);
+        }
+    }
 }
