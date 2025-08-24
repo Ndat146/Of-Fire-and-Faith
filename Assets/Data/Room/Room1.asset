@@ -16,6 +16,11 @@ MonoBehaviour:
   waves:
   - waveName: adsda
     monstersInWave:
-    - monsterData: {fileID: 11400000, guid: dd20ea5d296ea7c4da12dec9fb72d655, type: 2}
+    - monsterData: {fileID: 11400000, guid: 9a5d729a7c096d7438ccbb1f69e2796d, type: 2}
+      minCount: 1
+      maxCount: 1
+  - waveName: boss
+    monstersInWave:
+    - monsterData: {fileID: 11400000, guid: 8f5e474406ca5c740b456d440cddb2eb, type: 2}
       minCount: 1
       maxCount: 1

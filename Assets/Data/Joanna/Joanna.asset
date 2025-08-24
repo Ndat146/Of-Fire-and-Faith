@@ -15,5 +15,3 @@ MonoBehaviour:
   maxHealth: 1000000
   moveSpeed: 5
   baseAttackDamage: 500
-  goldValue: 10
-  scoreValue: 50

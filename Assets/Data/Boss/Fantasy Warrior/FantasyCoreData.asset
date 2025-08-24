@@ -12,8 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9faef1560e38d34db3fbcdb07f65797, type: 3}
   m_Name: FantasyCoreData
   m_EditorClassIdentifier: 
-  maxHealth: 1800
-  moveSpeed: 5
+  maxHealth: 5000
+  moveSpeed: 10
   baseAttackDamage: 36
-  goldValue: 10
-  scoreValue: 50

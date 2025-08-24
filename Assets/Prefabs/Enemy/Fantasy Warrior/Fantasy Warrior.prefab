@@ -937,10 +937,11 @@ MonoBehaviour:
   numberOfTeleportEffects: 6
   teleportEffectSpawnRadius: 0.2
   healthThreshold: 100
-  hoverDuration: 5
-  lightningAreaSize: {x: 30, y: 10}
+  hoverDuration: 3
+  lightningAreaSize: {x: 30, y: 5}
   lightningCenter: {fileID: 8184371069311290904}
   jumpForce: 20
+  lightningSpawnInterval: 0.25
 --- !u!50 &1117704149796914464
 Rigidbody2D:
   serializedVersion: 5
