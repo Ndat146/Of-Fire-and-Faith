@@ -421,7 +421,6 @@ public class FantasyWarriorController : BossController
         // Đợi đến khi chạm đất
         yield return new WaitUntil(() => anim.GetBool("IsGrounded"));
 
-        anim.SetBool("IsFalling", false);
 
         EndUltimateAttack();
 
@@ -433,10 +432,6 @@ public class FantasyWarriorController : BossController
         isInUltimate = false;
         isAttacking = false;
         canMove = true;
-
-
-        anim.SetBool("IsFalling", false);
-        anim.SetBool("IsGrounded", true);  // đảm bảo animation chuyển về idle
         Debug.Log("[🔁] Ultimate attack kết thúc - Boss có thể di chuyển lại.");
     }
 
