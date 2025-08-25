@@ -133,8 +133,10 @@ public class ImpalerBossController : BossController
 
     protected override void HandleDeath()
     {
+        if (IsDead) return;
         base.HandleDeath();
         anim.SetTrigger("Die");
+        StartCoroutine(DestroyAfterDeath());
     }
 
 
