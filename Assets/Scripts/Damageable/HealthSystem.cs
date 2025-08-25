@@ -71,7 +71,7 @@ public class HealthSystem : MonoBehaviour, IDamageable
             playerExp.AddExperience(expReward);
         }
 
-        Destroy(gameObject); // Xóa enemy
+        // Destroy(gameObject); // Xóa enemy
     }
 
     public void Heal(int amount)

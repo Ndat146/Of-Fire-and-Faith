@@ -4,6 +4,8 @@ using Firebase.Auth;
 using Firebase.Database;
 using System.Threading.Tasks;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Newtonsoft.Json; // Thư viện xử lý JSON mạnh mẽ
 
 /// <summary>
@@ -176,6 +178,65 @@ public class FirebaseDataManager : MonoBehaviour
                 Debug.LogError($"<color=red>[FDM] Lưu dữ liệu thất bại: {task.Exception}</color>");
             }
         });
+    }
+    private async Task UpdateOnlineLeaderboard(int newScore)
+    {
+        if (string.IsNullOrEmpty(userId)) return;
+
+        // Tạo đối tượng Leaderboard Entry
+        var leaderboardEntry = new Dictionary<string, object>
+        {
+            ["username"] = LocalPlayerData.username,
+            ["score"] = newScore,
+            ["date"] = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ")
+        };
+        string json = JsonConvert.SerializeObject(leaderboardEntry);
+
+        // Ghi đè lên entry của người chơi trong nhánh leaderboard
+        await dbReference.Child("leaderboard").Child("highScores").Child(userId).SetRawJsonValueAsync(json);
+        Debug.Log("<color=cyan>[FDM] Đã cập nhật điểm cao trên bảng xếp hạng.</color>");
+    }
+
+    // ✨ THÊM MỚI: Hàm công khai để lưu điểm cao
+    public async Task SaveHighScore(int score)
+    {
+        if (LocalPlayerData == null || !IsDataLoaded) return;
+
+        if (score > LocalPlayerData.highScore)
+        {
+            LocalPlayerData.highScore = score;
+            MarkDataAsDirty(); // Đánh dấu dữ liệu cá nhân cần lưu
+            await UpdateOnlineLeaderboard(score); // Cập nhật cả trên leaderboard online
+            Debug.Log($"<color=green>[FDM] ĐIỂM CAO MỚI: {score}!</color>");
+        }
+    }
+
+    // ✨ THÊM MỚI: Hàm công khai để tải bảng xếp hạng
+    public async Task<List<LeaderboardEntry>> GetLeaderboardData()
+    {
+        try
+        {
+            // Truy vấn 100 điểm cao nhất, sắp xếp theo điểm giảm dần
+            var dataSnapshot = await dbReference.Child("leaderboard").Child("highScores").OrderByChild("score").LimitToLast(100).GetValueAsync();
+            var leaderboard = new List<LeaderboardEntry>();
+
+            if (dataSnapshot != null && dataSnapshot.Exists)
+            {
+                // Lặp qua các entry và thêm vào danh sách
+                foreach (var childSnapshot in dataSnapshot.Children.Reverse<DataSnapshot>()) // Đảo ngược để có điểm cao nhất ở trên
+                {
+                    string json = childSnapshot.GetRawJsonValue();
+                    LeaderboardEntry entry = JsonConvert.DeserializeObject<LeaderboardEntry>(json);
+                    leaderboard.Add(entry);
+                }
+            }
+            return leaderboard;
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"<color=red>[FDM] Lỗi khi tải bảng xếp hạng: {ex.Message}</color>");
+            return new List<LeaderboardEntry>();
+        }
     }
 
     #region Auto-Save Logic

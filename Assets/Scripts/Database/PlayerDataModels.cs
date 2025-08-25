@@ -32,4 +32,7 @@ public class PlayerData
 {
     public PlayerCurrency currency = new PlayerCurrency();
     public Dictionary<string, CharacterData> characters = new Dictionary<string, CharacterData>();
+    
+    public int highScore = 0;
+    public string username = "Player";
 }
