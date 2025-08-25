@@ -29,11 +29,16 @@ public class FantasyWarriorController : BossController
     [SerializeField] private Vector2 lightningAreaSize = new Vector2(5f, 3f);
     [SerializeField] private Transform lightningCenter;
     [SerializeField] private float jumpForce = 10f;
+    [SerializeField] private float lightningSpawnInterval = 0.5f;
+    private float lastUltimateHealth;
+
+
+
 
     private Coroutine lightningCoroutine;
+    private Coroutine ultimateCoroutine;
 
 
-    private float nextJumpHealthTrigger;
     private bool isInUltimate = false;
     private Rigidbody2D rb;
 
@@ -64,7 +69,7 @@ public class FantasyWarriorController : BossController
         }
 
         InitializeFromData();
-        nextJumpHealthTrigger = healthSystem.currentHealth - healthThreshold;
+        lastUltimateHealth = healthSystem.currentHealth;
 
     }
 
@@ -73,6 +78,8 @@ public class FantasyWarriorController : BossController
         base.Update();
 
         if (IsDead || player == null) return;
+
+        if (isInUltimate) return;
 
         // Nếu không đang tấn công
         if (!isAttacking)
@@ -112,26 +119,30 @@ public class FantasyWarriorController : BossController
             TriggerNextAttack();
         }
 
-        if (!isInUltimate && healthSystem.currentHealth <= nextJumpHealthTrigger)
-        {
-            StartCoroutine(DoUltimateJumpAttack());
-            nextJumpHealthTrigger -= healthThreshold;
-        }
-
-        if (Input.GetKeyDown(KeyCode.K))
-        {
-            if (healthSystem != null)
-            {
-                healthSystem.TakeDamage(100);
-                Debug.Log("[TEST] Trừ 100 máu bằng phím K");
-            }
-            else
-            {
-                Debug.LogWarning("HealthSystem chưa được gán!");
-            }
-        }
+        TryTriggerUltimate();      
 
     }
+
+
+    private void TryTriggerUltimate()
+    {
+        if (isInUltimate) return;
+
+        if (lastUltimateHealth - healthSystem.currentHealth >= healthThreshold)
+        {
+            lastUltimateHealth = healthSystem.currentHealth;
+            isInUltimate = true;
+
+            if (ultimateCoroutine != null)
+                StopCoroutine(ultimateCoroutine);
+
+            ultimateCoroutine = StartCoroutine(DoUltimateJumpAttack());
+
+            Debug.Log($"[⚡] Ultimate triggered at health {healthSystem.currentHealth}");
+        }
+    }
+
+
 
     private void TriggerNextAttack()
     {
@@ -204,8 +215,10 @@ public class FantasyWarriorController : BossController
 
     protected override void HandleDeath()
     {
+        if (IsDead) return;
         base.HandleDeath();
         anim.SetTrigger("Die");
+        StartCoroutine(DestroyAfterDeath());
     }
 
     private IEnumerator ResetAttackRangeAfterDelay(float delay)
@@ -369,11 +382,11 @@ public class FantasyWarriorController : BossController
 
     private IEnumerator DoUltimateJumpAttack()
     {
-        isInUltimate = true;
         isAttacking = true;
         canMove = false;
 
         anim.SetTrigger("DoJumpAttack");
+        anim.SetBool("IsGrounded", false);
 
         // 1. Nhảy lên
         if (rb != null)
@@ -381,39 +394,33 @@ public class FantasyWarriorController : BossController
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
 
-        // 2. Chờ 0.3s cho boss bay lên (thời gian nhảy lên)
         yield return new WaitForSeconds(0.3f);
 
-        // 3. Giữ boss đứng yên trên không trung (hover)
+        // 2. Hover
         if (rb != null)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
-            rb.gravityScale = 0f;  // Tắt trọng lực để đứng yên trên không
+            rb.linearVelocity = Vector2.zero;
+            rb.gravityScale = 0f;
         }
 
-        // 4. Spawn sét liên tục trong hoverDuration
-        lightningCoroutine = StartCoroutine(SpawnLightningContinuously(hoverDuration, 0.5f));
+        lightningCoroutine = StartCoroutine(SpawnLightningContinuously(hoverDuration, lightningSpawnInterval));
         yield return new WaitForSeconds(hoverDuration);
 
-        // Dừng spawn sét
         if (lightningCoroutine != null)
         {
             StopCoroutine(lightningCoroutine);
             lightningCoroutine = null;
         }
 
-        // 5. Bật lại trọng lực cho boss rơi xuống
+        // 3. Rơi xuống
         if (rb != null)
-        {
-            rb.gravityScale = 1f; // hoặc giá trị gravity bình thường của bạn
-        }
+            rb.gravityScale = 1f;
 
         anim.SetBool("IsFalling", true);
 
-        // 6. Chờ boss chạm đất (dựa vào animation bool)
+        // Đợi đến khi chạm đất
         yield return new WaitUntil(() => anim.GetBool("IsGrounded"));
 
-        anim.SetBool("IsFalling", false);
 
         EndUltimateAttack();
 
@@ -425,8 +432,6 @@ public class FantasyWarriorController : BossController
         isInUltimate = false;
         isAttacking = false;
         canMove = true;
-        anim.SetBool("IsFalling", false);
-        anim.SetBool("IsGrounded", true);  // đảm bảo animation chuyển về idle
         Debug.Log("[🔁] Ultimate attack kết thúc - Boss có thể di chuyển lại.");
     }
 
@@ -465,9 +470,18 @@ public class FantasyWarriorController : BossController
         {
             anim.SetBool("IsGrounded", true); // Fall → Idle
             anim.SetBool("IsFalling", false); // Reset
+            Debug.Log("Boss đã chạm đất");
         }
     }
 
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            anim.SetBool("IsGrounded", false);
+            Debug.Log("Boss rời khỏi mặt đất");
+        }
+    }
 
 
 }

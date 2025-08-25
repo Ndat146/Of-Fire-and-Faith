@@ -1,4 +1,5 @@
 ﻿// File: BossController.cs
+using System.Collections;
 using UnityEngine;
 
 public class BossController : CombatController
@@ -119,6 +120,13 @@ public class BossController : CombatController
             Debug.LogWarning($"⚠️ Skill index {index} không hợp lệ trong BossController của {gameObject.name}");
         }
     }
+
+    protected IEnumerator DestroyAfterDeath()
+    {
+        yield return new WaitForSeconds(3f); // hoặc thời gian của animation chết
+        Destroy(gameObject); // hoặc gameObject.SetActive(false);
+    }
+
 
 
     protected virtual void OnDrawGizmosSelected()
