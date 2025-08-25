@@ -15,7 +15,7 @@ MonoBehaviour:
   skillName: 
   animationTrigger: Attack1
   cooldown: 1
-  damageMultiplier: 1
+  damageMultiplier: 360
   hitboxIndex: 0
   knockbackForce: 0
   knockbackAngle: 45

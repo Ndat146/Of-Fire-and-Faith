@@ -12,6 +12,7 @@ public class HealthSystem : MonoBehaviour, IDamageable
     public event Action OnTakeDamageFeedback;
 
     public int expReward = 20; // EXP khi giết enemy
+    private bool suppressPopup = false;
 
     public int GetMaxHealth()
     {
@@ -47,6 +48,11 @@ public class HealthSystem : MonoBehaviour, IDamageable
         // ✨ DEBUG: Ghi nhận việc chuẩn bị phát tín hiệu
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
         OnTakeDamageFeedback?.Invoke();
+
+        if (!suppressPopup)
+        {
+            Popup.Create(damage, transform.position, transform, PopupType.Damage);
+        }
         if (currentHealth > 0 && combatController != null)
         {
             combatController.EnterHurtState();
@@ -57,6 +63,21 @@ public class HealthSystem : MonoBehaviour, IDamageable
             Die();
         }
     }
+
+    public void TakeDamageSilent(int damage)
+    {
+        suppressPopup = true;
+        TakeDamage(damage);
+        suppressPopup = false;
+    }
+
+    public void HealSilent(int amount)
+    {
+        suppressPopup = true;
+        Heal(amount);
+        suppressPopup = false;
+    }
+
 
     private void Die()
     {
@@ -80,5 +101,9 @@ public class HealthSystem : MonoBehaviour, IDamageable
         currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
         
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        if (!suppressPopup)
+        {
+            Popup.Create(amount, transform.position, transform, PopupType.Heal);
+        }
     }
 }

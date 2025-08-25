@@ -123,7 +123,7 @@ public class BossController : CombatController
 
     protected IEnumerator DestroyAfterDeath()
     {
-        yield return new WaitForSeconds(3f); // hoặc thời gian của animation chết
+        yield return new WaitForSeconds(1f); // hoặc thời gian của animation chết
         Destroy(gameObject); // hoặc gameObject.SetActive(false);
     }
 
