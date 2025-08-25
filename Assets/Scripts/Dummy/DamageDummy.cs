@@ -16,7 +16,7 @@ public class DamageDummy : MonoBehaviour
 
         GameObject popup = Instantiate(damagePopupPrefab, popupPosition, Quaternion.identity);
 
-        popup.GetComponent<DamagePopup>().Setup(damage);
+        //popup.GetComponent<DamagePopup>().Setup(damage);
     }
 
     private void OnMouseDown()

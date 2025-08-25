@@ -990,7 +990,7 @@ ScriptedImporter:
     uvTransform: {x: 2808, y: 946}
   - name: Frame_41
     originalName: 
-    pivot: {x: 0.6638418, y: -0.53205127}
+    pivot: {x: 0.7594794, y: -0.43903917}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
