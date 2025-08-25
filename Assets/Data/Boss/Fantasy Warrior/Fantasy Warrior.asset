@@ -21,3 +21,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: adc5d4b870065324ea303b4192d03fd0, type: 2}
   - {fileID: 11400000, guid: fe86af0111cb1fb429b7f03b558d2710, type: 2}
   - {fileID: 11400000, guid: 0101ad8cf29fcce4ab7b83f0aa7ef880, type: 2}
+  scoreValue: 1000
+  goldValue: 5

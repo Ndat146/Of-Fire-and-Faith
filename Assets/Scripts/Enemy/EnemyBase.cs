@@ -265,7 +265,7 @@ public class EnemyBase : CombatController
             // <<< THAY ĐỔI: Lấy giá trị từ chính nó, không phải từ stats >>>
             RunManager.Instance.AddReward(scoreToGive, goldToGive);
         }
-        Destroy(gameObject, 10f);
+        Destroy(gameObject, 1f);
     }
 
     protected virtual void OnDrawGizmosSelected()

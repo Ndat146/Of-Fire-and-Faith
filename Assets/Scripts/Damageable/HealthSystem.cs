@@ -47,6 +47,9 @@ public class HealthSystem : MonoBehaviour, IDamageable
         // ✨ DEBUG: Ghi nhận việc chuẩn bị phát tín hiệu
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
         OnTakeDamageFeedback?.Invoke();
+
+        DamagePopup.Create(damage, transform.position, transform);
+
         if (currentHealth > 0 && combatController != null)
         {
             combatController.EnterHurtState();

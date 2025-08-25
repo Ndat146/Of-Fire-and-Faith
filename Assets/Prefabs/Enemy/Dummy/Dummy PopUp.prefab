@@ -61,7 +61,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: 7772460931488948008, guid: 07e49ac475783744a8e26d4d0f34ef6e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -105,8 +105,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 07e49ac475783744a8e26d4d0f34ef6e, type: 2}
+  m_sharedMaterial: {fileID: 7772460931488948008, guid: 07e49ac475783744a8e26d4d0f34ef6e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -137,8 +137,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -189,8 +189,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc5f338cfd68bc4593391413cdbd241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveUpSpeed: 1
+  flyDistance: 0.1
+  flyUpSpeed: 0.2
+  moveDuration: 0.25
   disappearTime: 1
-  initialScale: {x: 0.1, y: 0.1, z: 1}
-  minFontSize: 5
-  maxFontSize: 15
+  initialScale: {x: 1, y: 1, z: 1}
+  minFontSize: 2
+  maxFontSize: 3.5
