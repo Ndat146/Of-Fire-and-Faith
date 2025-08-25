@@ -100,7 +100,8 @@ public class RunManager : MonoBehaviour
         
         int expGained = currentRunScore; // Tỷ lệ 1:1 từ điểm sang kinh nghiệm
         int levelsGained = CharacterProgression.AddExpAndLevelUp(character, expGained, progressionData);
-        
+        FirebaseDataManager.Instance.SaveHighScore(currentRunScore);
+
         // --- BƯỚC 3: BÁO HIỆU DỮ LIỆU ĐÃ THAY ĐỔI ---
         // Bật "cờ" để hệ thống Auto-Save biết rằng cần phải lưu lại
         FirebaseDataManager.Instance.MarkDataAsDirty();
