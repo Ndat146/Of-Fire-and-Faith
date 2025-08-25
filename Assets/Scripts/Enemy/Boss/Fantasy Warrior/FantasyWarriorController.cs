@@ -458,10 +458,11 @@ public class FantasyWarriorController : BossController
         if (healthSystem != null)
         {
             Debug.LogWarning("[🛠] Force boss nhận sát thương nhỏ để reset trạng thái");
-            healthSystem.TakeDamage(1);
-            healthSystem.Heal(1);
-            Debug.Log("Boss heal");
 
+            healthSystem.TakeDamageSilent(1);
+            healthSystem.HealSilent(1);
+
+            Debug.Log("Boss heal");
         }
     }
     private void OnCollisionEnter2D(Collision2D collision)

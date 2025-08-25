@@ -292,7 +292,7 @@ MonoBehaviour:
     pitch: 1
     loop: 0
     source: {fileID: 0}
-  - name: Background Boss1
+  - name: Background Boss
     clip: {fileID: 8300000, guid: ccea146342e688c46bf0de045a825f47, type: 3}
     volume: 1
     pitch: 1
