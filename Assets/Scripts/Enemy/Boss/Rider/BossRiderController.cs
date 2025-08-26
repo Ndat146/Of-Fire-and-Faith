@@ -82,4 +82,20 @@ public class BossRiderController : BossController
         }
     }
 
+    protected override void HandleDeath()
+    {
+        // Gọi xử lý gốc (đánh dấu chết, disable collider, animator, rigidbody,...)
+        base.HandleDeath();
+
+        // Nếu chưa từng xuống ngựa, thì gọi xuống ngựa
+        if (!hasDismounted)
+        {
+            Debug.Log("<color=red>[BossRider]</color> Boss chết — buộc xuống ngựa!");
+
+            anim.SetBool("isDismounting", true); // Trigger animation dismount
+            hasDismounted = true;
+        }
+    }
+
+
 }

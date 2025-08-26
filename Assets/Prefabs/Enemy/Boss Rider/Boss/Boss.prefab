@@ -381,7 +381,7 @@ Transform:
   m_GameObject: {fileID: 5487227576152621620}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.83958, y: -0.15733, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -389,6 +389,9 @@ Transform:
   - {fileID: 7610373343663846123}
   - {fileID: 5250095490264108498}
   - {fileID: 8675538546985191155}
+  - {fileID: 1659585656494361487}
+  - {fileID: 5932931986758670723}
+  - {fileID: 3530268522455756920}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &345207704803578267
@@ -577,10 +580,52 @@ MonoBehaviour:
   walkerSkills:
   - {fileID: 11400000, guid: 92f97500c20dbf547b03e2201ce2c6a8, type: 2}
   - {fileID: 11400000, guid: 0c80a111410fd6a4c93a5f49e5859622, type: 2}
-  attackInterval: 4
+  - {fileID: 11400000, guid: f84e33755fadcfb418f215e1ea436927, type: 2}
+  attackInterval: 3
   horseSpawnPoints:
   - {fileID: 7610373343663846123}
   - {fileID: 5250095490264108498}
+  punchEffectPoint: {fileID: 1659585656494361487}
+  auraEffectPoint: {fileID: 5932931986758670723}
+  PunchPoint: {fileID: 3530268522455756920}
+  chargeEffectPrefab: {fileID: 2459581765635562166, guid: 98db9184f4578d3479ea43e990d688ef, type: 3}
+  auraEffectPrefab: {fileID: 9166722376771623090, guid: 2ed551520c2170c409899ca0f8220be0, type: 3}
+  firePunchPrefab: {fileID: 722265540891285158, guid: 7bcfa7bfd85211e468f1aca9ad97e9aa, type: 3}
+  stepDistance: 1.5
+  punchSpeed: 10
+  isSmashLanding: 0
+  isInSmashJump: 0
+--- !u!1 &5601761345159859375
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3530268522455756920}
+  m_Layer: 0
+  m_Name: Fire Punch Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3530268522455756920
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5601761345159859375}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.167, y: 0.134, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7205402545646725806}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6143143422843363878
 GameObject:
   m_ObjectHideFlags: 0
@@ -697,6 +742,68 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -7, y: 0, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7205402545646725806}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7566961888510980933
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1659585656494361487}
+  m_Layer: 0
+  m_Name: Fire Hand Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 2488908585195742037, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1659585656494361487
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7566961888510980933}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.105, y: -0.039, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7205402545646725806}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7611120489599840296
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5932931986758670723}
+  m_Layer: 0
+  m_Name: Fire Aura Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5932931986758670723
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7611120489599840296}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.023, y: -0.005, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7205402545646725806}
