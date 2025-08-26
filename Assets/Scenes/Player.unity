@@ -12794,6 +12794,9 @@ MonoBehaviour:
   - tag: HealPopup
     prefab: {fileID: 2202935689326898505, guid: c636470dbf57e1b45b006ee37b93b348, type: 3}
     size: 20
+  - tag: FireEffect
+    prefab: {fileID: 8180980058477802722, guid: 33c22c89350741244af278696001fe97, type: 3}
+    size: 1
 --- !u!1 &1943493100
 GameObject:
   m_ObjectHideFlags: 0

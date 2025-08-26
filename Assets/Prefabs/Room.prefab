@@ -537,7 +537,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   waveSpawner: {fileID: 7568355133541055992}
-  currentRoomData: {fileID: 11400000, guid: 88c4ea2e8a1081643b201f361ad3c717, type: 2}
+  currentRoomData: {fileID: 11400000, guid: 56dcfdcd7d4a13b47a812e64227aab52, type: 2}
 --- !u!114 &7568355133541055992
 MonoBehaviour:
   m_ObjectHideFlags: 0

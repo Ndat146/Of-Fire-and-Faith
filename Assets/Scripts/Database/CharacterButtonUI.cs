@@ -99,7 +99,7 @@ public class CharacterButtonUI : MonoBehaviour
         {
             characterHubPanel.SetActive(true);
             // Tắt panel chọn nhân vật đi
-            var selectionUI = FindObjectOfType<CharacterSelectionUI>();
+            var selectionUI = Object.FindFirstObjectByType<CharacterSelectionUI>();
             if(selectionUI != null)
                 selectionUI.gameObject.SetActive(false);
         }

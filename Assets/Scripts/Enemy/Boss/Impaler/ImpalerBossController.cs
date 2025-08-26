@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 
 public class ImpalerBossController : BossController
 {
@@ -9,6 +10,14 @@ public class ImpalerBossController : BossController
     [SerializeField] private float attackInterval = 4f;
     private float attackTimer = 0f;
     private int currentSkillIndex = 0;
+    private int skillUseCount = 0;
+    [SerializeField] private int skillUseBeforeRest = 7; // Cấu hình được
+    private bool isExhausted = false;
+
+
+    [Header("fx")]
+    private GameObject activeFireEffect; 
+    [SerializeField] private Transform fireEffectSpawnPoint;
 
 
     protected override void Awake()
@@ -37,7 +46,7 @@ public class ImpalerBossController : BossController
     {
         base.Update();
 
-        if (IsDead || player == null) return;
+        if (IsDead || player == null || isExhausted) return;
 
         // 👉 Nếu đang tấn công, không di chuyển
         if (!isAttacking)
@@ -74,6 +83,7 @@ public class ImpalerBossController : BossController
         if (impalerSkills == null || impalerSkills.Length == 0) return;
 
         currentSkill = impalerSkills[currentSkillIndex];
+        Debug.LogWarning($"🔢 Dùng kỹ năng index: {currentSkillIndex}, tên skill: {currentSkill.name}", this);
 
         int skillNumber = GetSkillNumberByIndex(currentSkillIndex);
 
@@ -87,7 +97,76 @@ public class ImpalerBossController : BossController
             Debug.LogWarning($"⚠️ Không tìm thấy trigger tương ứng cho skill index {currentSkillIndex}");
         }
 
+        // Tăng index
         currentSkillIndex = (currentSkillIndex + 1) % impalerSkills.Length;
+    }
+
+    // Gọi từ animation event sau khi ra skill
+    public void OnSkillUsedFromAnimation()
+    {
+        skillUseCount++;
+        Debug.Log($"📊 Skill từ animation! {skillUseCount}/{skillUseBeforeRest}", this);
+
+        if (skillUseCount >= skillUseBeforeRest)
+        {
+            Debug.Log("😮 Boss mệt! Bắt đầu nghỉ và hiệu ứng lửa.", this);
+            skillUseCount = 0;
+            StartExhaustedState();
+        }
+    }
+
+
+    public void StartExhaustedState()
+    {
+        if (isExhausted) return;
+        StartCoroutine(ExhaustedCoroutine());
+    }
+
+    private IEnumerator ExhaustedCoroutine()
+    {
+        isExhausted = true;
+        // Spawn hiệu ứng lửa quanh boss
+        if (fireEffectSpawnPoint != null)
+        {
+            activeFireEffect = ObjectPool.Instance.SpawnFromPool("FireEffect", fireEffectSpawnPoint.position, Quaternion.identity);
+
+            if (activeFireEffect != null)
+            {
+                activeFireEffect.transform.SetParent(transform); // gắn theo boss
+
+                // Reset Particle nếu cần
+                ParticleSystem ps = activeFireEffect.GetComponent<ParticleSystem>();
+                if (ps != null)
+                {
+                    ps.Clear(true);
+                    ps.Play();
+                }
+            }
+            else
+            {
+                Debug.LogWarning("❌ Không thể spawn lửa từ ObjectPool!", this);
+            }
+        }
+
+        // Dừng animation đi bộ, tấn công...
+        anim.SetInteger("State", 0);
+        isAttacking = false;
+        canMove = false;
+        canAttackByRange = false;
+
+        yield return new WaitForSeconds(5f);
+
+        // Tắt hiệu ứng lửa
+        if (activeFireEffect != null)
+        {
+            activeFireEffect.SetActive(false);  
+            activeFireEffect = null;
+        }
+
+        // Cho phép tiếp tục hành động
+        isExhausted = false;
+        canMove = true;
+        canAttackByRange = true;
     }
 
     // Chuyển index mảng → trigger DoAttackX

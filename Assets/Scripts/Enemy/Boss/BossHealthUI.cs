@@ -29,7 +29,7 @@ public class BossHealthUI : MonoBehaviour
         healthBarCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
 
         // Tìm HealthSystem trong game
-        HealthSystem healthSystem = FindObjectOfType<HealthSystem>();
+        HealthSystem healthSystem = Object.FindFirstObjectByType<HealthSystem>();
         if (healthSystem != null)
         {
             Debug.Log($"<color=cyan>[UI] Thanh máu của boss đã đăng ký sự kiện OnHealthChanged.</color>");
