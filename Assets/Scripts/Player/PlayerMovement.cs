@@ -228,7 +228,7 @@ public class PlayerMovement : MonoBehaviour
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             anim.SetTrigger("Jump");
-           // AudioManager.Instance.Play("PlayerJump");
+            AudioManager.Instance.Play("PlayerJump");
 
         }
     }
@@ -249,7 +249,7 @@ public class PlayerMovement : MonoBehaviour
     {
         isDashing = true;
         anim.SetTrigger("Dash");
-        //AudioManager.Instance.Play("PlayerRoll");
+        AudioManager.Instance.Play("PlayerRoll");
         float originalGravity = rb.gravityScale;
         rb.gravityScale = 0f;
 

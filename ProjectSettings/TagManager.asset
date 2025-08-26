@@ -10,6 +10,7 @@ TagManager:
   - PlayerHurtbox
   - Horse
   - Ground
+  - EnemyHurtEffect
   layers:
   - Default
   - TransparentFX
