@@ -168,12 +168,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   runSpeed: 7
   jumpForce: 5
-  dashSpeed: 15
-  dashDuration: 0.2
-  dashCooldown: 3
-  enemyLayer:
-    serializedVersion: 2
-    m_Bits: 128
   groundCheckOffset: {x: 0, y: -0.13}
   groundCheckRadius: 0.1
   groundLayer:
@@ -202,6 +196,7 @@ MonoBehaviour:
   - {fileID: 6956798703649710252}
   - {fileID: 8712732339260861279}
   isHurt: 0
+  baseSkills: []
   groundLightAttack1: {fileID: 11400000, guid: 93ee1ff65ab4b8a4080128836959b1b7, type: 2}
   groundLightAttack2: {fileID: 11400000, guid: 0ad62af719981294691197ce377f2225, type: 2}
   groundComboFinisher: {fileID: 11400000, guid: 2686fa363c292bc45a52b0666c197d0a, type: 2}
@@ -213,6 +208,7 @@ MonoBehaviour:
   healSkill: {fileID: 11400000, guid: c3fb8bfb404c71e4f8271ca8ee5bc784, type: 2}
   buffSkill: {fileID: 11400000, guid: 40ed7033fef66a24f94680f53c7da13f, type: 2}
   projectileSpawnPoint: {fileID: 1432745348544394098}
+  dashSkillData: {fileID: 11400000, guid: 15101146b5bd7604b927420bc7f7fc08, type: 2}
   overheadSpawnPoint: {fileID: 0}
 --- !u!114 &5207515397141835249
 MonoBehaviour:
@@ -401,8 +397,6 @@ MonoBehaviour:
   currentExp: 0
   level: 1
   expToNextLevel: 100
-  expBar: {fileID: 0}
-  levelText: {fileID: 0}
 --- !u!1 &1736621578394548765
 GameObject:
   m_ObjectHideFlags: 0

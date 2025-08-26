@@ -55,4 +55,10 @@ public class SkillData : ScriptableObject
     public float slowMultiplier = 1f; // Mặc định là 1 (không làm chậm)
     [Tooltip("Thời gian hiệu lực của debuff làm chậm (tính bằng giây).")]
     public float slowDuration = 0f;
+    [Header("Movement / Dash")] // ✨ THÊM HEADER MỚI
+    [Tooltip("Tốc độ của cú lướt. Đặt là 0 nếu không phải skill lướt.")]
+    public float dashSpeed = 0f;
+
+    [Tooltip("Thời gian lướt (tính bằng giây).")]
+    public float dashDuration = 0f;
 }

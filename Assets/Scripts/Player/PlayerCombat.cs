@@ -28,6 +28,9 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     [SerializeField] private SkillData buffSkill;
     [Header("Skill Specifics")]
     [SerializeField] private Transform projectileSpawnPoint;
+    [Header("Movement Skills")]
+    [Tooltip("Kéo asset SkillData của Dash vào đây")]
+    public SkillData dashSkillData; // Nơi để chứa asset DashSkill
     
     public Transform overheadSpawnPoint;
 
@@ -60,7 +63,8 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
         PlayerInputManager.OnSkill1Pressed += UseProjectileSkill;
         PlayerInputManager.OnSkill2Pressed += UseHealSkill;
         PlayerInputManager.OnSkill3Pressed += UseBuffSkill;
-        PlayerInputManager.OnSkill4Pressed += UseHolySlashSkill; // ✨ Thêm sự kiện cho Holy Slash
+        PlayerInputManager.OnDashPressed += HandleDashInput;
+
     }
 
     private void OnDisable()
@@ -70,8 +74,26 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
         PlayerInputManager.OnSkill1Pressed -= UseProjectileSkill;
         PlayerInputManager.OnSkill2Pressed -= UseHealSkill;
         PlayerInputManager.OnSkill3Pressed -= UseBuffSkill;
-        PlayerInputManager.OnSkill4Pressed -= UseHolySlashSkill; // ✨ Thêm sự kiện cho Holy Slash
+        PlayerInputManager.OnDashPressed -= HandleDashInput;
+
     }
+    private void HandleDashInput()
+    {
+        if (IsDead || isAttacking || isHurt || dashSkillData == null || movement == null) return;
+
+        // Dùng hệ thống cooldown có sẵn của CombatController
+        if (IsSkillOnCooldown(dashSkillData))
+        {
+            return; // Skill đang hồi, không làm gì cả
+        }
+        
+        // Đặt skill vào thời gian hồi chiêu
+        skillCooldowns[dashSkillData] = Time.time + dashSkillData.cooldown;
+        
+        // Ra lệnh cho PlayerMovement thực hiện hành động
+        movement.PerformDash(dashSkillData);
+    }
+
     public void SetRuntimeSkills(Dictionary<SkillData, SkillData> runtimeSkills)
     {
         Debug.Log("PlayerCombat nhận và áp dụng các kỹ năng đã nâng cấp.");
