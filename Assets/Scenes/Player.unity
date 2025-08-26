@@ -12223,11 +12223,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pools:
   - tag: Bullet
-    prefab: {fileID: 1895039654995322317, guid: 573205ae9a6fc6a46a9989d078680c89, type: 3}
+    prefab: {fileID: 3562361123769866075, guid: dc4ef6c6eb5ca0d4286a1f55ff43837d, type: 3}
     size: 50
-  - tag: earthquake
-    prefab: {fileID: 4635761256403002412, guid: 86bb4890f7f320c48b826b2a6774d812, type: 3}
-    size: 10
   - tag: earthquake
     prefab: {fileID: 4635761256403002412, guid: 86bb4890f7f320c48b826b2a6774d812, type: 3}
     size: 10
@@ -12243,18 +12240,12 @@ MonoBehaviour:
   - tag: Horse
     prefab: {fileID: 5906965920778137457, guid: 990d6571c6cda6142b1e84ddad58d7d2, type: 3}
     size: 2
-  - tag: DamagePopup
-    prefab: {fileID: 2202935689326898505, guid: e3154a443878ff1409d729947f016459, type: 3}
-    size: 50
   - tag: HealPopup
     prefab: {fileID: 2202935689326898505, guid: c636470dbf57e1b45b006ee37b93b348, type: 3}
     size: 20
   - tag: DamagePopup
     prefab: {fileID: 2202935689326898505, guid: e3154a443878ff1409d729947f016459, type: 3}
     size: 50
-  - tag: HealPopup
-    prefab: {fileID: 2202935689326898505, guid: c636470dbf57e1b45b006ee37b93b348, type: 3}
-    size: 20
   - tag: FireEffect
     prefab: {fileID: 8180980058477802722, guid: 33c22c89350741244af278696001fe97, type: 3}
     size: 1
@@ -12263,6 +12254,9 @@ MonoBehaviour:
     size: 10
   - tag: EnemyHurtEffect
     prefab: {fileID: 4836405060394992276, guid: 0395437c496c63d4eb4152047fa881e0, type: 3}
+    size: 10
+  - tag: FirePunch
+    prefab: {fileID: 722265540891285158, guid: 7bcfa7bfd85211e468f1aca9ad97e9aa, type: 3}
     size: 10
 --- !u!1 &1943493100
 GameObject:

@@ -15,9 +15,25 @@ public class BossWalkerController : BossController
     [Header("Spawn Horse")]
     [SerializeField] private Transform[] horseSpawnPoints; // Con của Boss trong Prefab
 
+    [Header("Punch Attack")]
+    public Transform punchEffectPoint; // Gắn ở tay
+    public Transform auraEffectPoint;  // Gắn gần thân
+    public Transform PunchPoint;  
+    public GameObject chargeEffectPrefab;
+    public GameObject auraEffectPrefab;
+    public GameObject firePunchPrefab; // Cú đấm lửa
+    private GameObject activeChargeEffect;
+    private GameObject activeAuraEffect;
+
+    public float stepDistance = 1.5f;
+    public float punchSpeed = 1f;
+
+
     private Vector3[] horseSpawnPositions;
     private int currentSpawnIndex = 0;
     private bool spawnPointsInitialized = false;
+    private bool hasSpawnedSmash = false;
+
 
     protected override void Start()
     {
@@ -45,29 +61,132 @@ public class BossWalkerController : BossController
         if (attackTimer >= attackInterval)
         {
             currentSkill = walkerSkills[attackIndex];
+
             if (attackIndex == 0)
             {
+                // Chiêu 1: Gọi ngựa
                 currentSkill = walkerSkills[0];
                 SpawnHorse();
             }
             else if (attackIndex == 1)
             {
+                // Chiêu 2: Jump Smash
                 currentSkill = walkerSkills[1];
                 anim.SetTrigger("JumpSmash");
             }
+            else if (attackIndex == 2)
+            {
+                // Chiêu 3: Fire Punch (gồng đấm)
+                currentSkill = walkerSkills[2];
+                anim.SetTrigger("DoPunch");
+            }
 
-
-            attackIndex = (attackIndex + 1) % skills.Length;  // Nếu muốn vòng lại
+            attackIndex = (attackIndex + 1) % walkerSkills.Length; // Vòng lại sau 3 chiêu
             attackTimer = 0f;
+        }
+
+    }
+
+    // ✊ Boss bước lên phía trước (gọi ở đầu animation)
+    public void StepForward()
+    {
+        Vector3 direction = (player.position.x > transform.position.x) ? Vector3.right : Vector3.left;
+        transform.position += direction * stepDistance;
+    }
+
+    // 💥 Sinh hiệu ứng gồng (tay)
+    public void SpawnChargeEffect()
+    {
+        if (chargeEffectPrefab != null && punchEffectPoint != null)
+        {
+            if (activeChargeEffect != null)
+            {
+                Destroy(activeChargeEffect);
+            }
+
+            activeChargeEffect = Instantiate(chargeEffectPrefab, punchEffectPoint.position, Quaternion.identity, punchEffectPoint);
+        }
+    }
+
+    // 🔥 Sinh hiệu ứng aura (quanh người)
+    public void SpawnAuraEffect()
+    {
+        if (auraEffectPrefab != null && auraEffectPoint != null)
+        {
+            if (activeAuraEffect != null)
+            {
+                Destroy(activeAuraEffect);
+            }
+
+            //Quaternion rotation = Quaternion.Euler(0, 0, 270f);
+            activeAuraEffect = Instantiate(auraEffectPrefab, auraEffectPoint.position, Quaternion.identity, auraEffectPoint);
+
+            // Tắt hiệu ứng charge ở tay
+            if (activeChargeEffect != null)
+            {
+                Destroy(activeChargeEffect);
+                activeChargeEffect = null;
+            }
+        }
+    }
+
+    // 🚀 Bắn cú đấm lửa
+    public void ShootFirePunch()
+    {
+        if (firePunchPrefab == null || punchEffectPoint == null) return;
+
+        Vector2 dir = (player.position.x > transform.position.x) ? Vector2.right : Vector2.left;
+
+        // Quay quả cầu lửa theo hướng
+        Quaternion rotation = (dir == Vector2.right) ? Quaternion.identity : Quaternion.Euler(0, 180f, 0);
+
+        GameObject punch = ObjectPool.Instance.SpawnFromPool("FirePunch", PunchPoint.position, rotation);
+
+        SmashEffect smash = punch.GetComponent<SmashEffect>();
+        if (smash != null)
+        {
+            smash.Activate(this); // Gán owner là boss
+        }
+        else
+        {
+            Debug.LogWarning("❗ FirePunch thiếu component SmashEffect!");
+        }
+
+        Rigidbody2D rb = punch.GetComponent<Rigidbody2D>();
+        if (rb != null)
+        {
+            rb.linearVelocity = dir * punchSpeed;
+        }
+
+        // Tắt aura sau 1 giây
+        StartCoroutine(DisableAuraAfterDelay(1f));
+    }
+
+    private IEnumerator DisableAuraAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        if (activeAuraEffect != null)
+        {
+            Destroy(activeAuraEffect);
+            activeAuraEffect = null;
         }
     }
 
     public void OnSmashLand()
     {
-        Vector2 centerPos = player.position; // hoặc bossTransform.position nếu cần
+        if (hasSpawnedSmash) return; 
+        hasSpawnedSmash = true;
+
+        Vector2 centerPos = new Vector2(transform.position.x, transform.position.y);
         float spacing = 0.5f;
 
-        SpawnSmashEffectsArea(centerPos, spacing, this); // Gọi hàm chính
+        SpawnSmashEffectsArea(centerPos, spacing, this);
+    }
+
+    public void ResetSmashSpawn()
+    {
+        hasSpawnedSmash = false;
     }
 
 
@@ -193,4 +312,27 @@ public class BossWalkerController : BossController
             smashEffect.Activate(owner);
         }
     }
+
+    public bool isSmashLanding = false;
+    public bool isInSmashJump = false;
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        Debug.Log($"Collision with: {collision.collider.name} ({collision.collider.gameObject.layer}), tag: {collision.collider.tag}");
+
+        // Chỉ xử lý khi đang thực hiện SmashJump
+        if (!isSmashLanding || !isInSmashJump) return;
+
+        if (collision.collider.CompareTag("Ground"))
+        {
+            isSmashLanding = false;
+            isInSmashJump = false;
+
+            Debug.Log("✅ Boss đã chạm đất — giờ mới spawn Earthquake!");
+
+            OnSmashLand(); // Gọi đúng lúc tiếp đất
+            anim.SetTrigger("SmashDone");
+        }
+    }
+
 }

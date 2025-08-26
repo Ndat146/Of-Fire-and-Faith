@@ -358,7 +358,7 @@ MonoBehaviour:
   bulletPrefab: {fileID: 1895039654995322317, guid: 573205ae9a6fc6a46a9989d078680c89, type: 3}
   shootPoint: {fileID: 3399332499712759448}
   attackInterval: 3
-  dismountHealthThreshold: 0.5
+  dismountHealthThreshold: 0.2
 --- !u!1 &5514143235045660766
 GameObject:
   m_ObjectHideFlags: 0
