@@ -12776,6 +12776,9 @@ MonoBehaviour:
   - tag: earthquake
     prefab: {fileID: 4635761256403002412, guid: 86bb4890f7f320c48b826b2a6774d812, type: 3}
     size: 10
+  - tag: earthquake
+    prefab: {fileID: 4635761256403002412, guid: 86bb4890f7f320c48b826b2a6774d812, type: 3}
+    size: 10
   - tag: Frost
     prefab: {fileID: 7412819911883933533, guid: 85bec52e107e19f469f924d2ed8f8ef2, type: 3}
     size: 1
@@ -12788,6 +12791,12 @@ MonoBehaviour:
   - tag: Horse
     prefab: {fileID: 5906965920778137457, guid: 990d6571c6cda6142b1e84ddad58d7d2, type: 3}
     size: 2
+  - tag: DamagePopup
+    prefab: {fileID: 2202935689326898505, guid: e3154a443878ff1409d729947f016459, type: 3}
+    size: 50
+  - tag: HealPopup
+    prefab: {fileID: 2202935689326898505, guid: c636470dbf57e1b45b006ee37b93b348, type: 3}
+    size: 20
   - tag: DamagePopup
     prefab: {fileID: 2202935689326898505, guid: e3154a443878ff1409d729947f016459, type: 3}
     size: 50
