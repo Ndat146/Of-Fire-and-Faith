@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using UnityEditor.EditorTools;
+using UnityEngine;
 
 public class BossDismount : StateMachineBehaviour
 {
@@ -19,6 +20,25 @@ public class BossDismount : StateMachineBehaviour
         // 1. Spawn Boss mới
         GameObject boss = GameObject.Instantiate(bossPrefab, spawnPos, Quaternion.identity);
 
+        var bossController = boss.GetComponent<BossController>();
+        if (bossController != null)
+        {
+            var roomManager = GameObject.FindFirstObjectByType<RoomManager>();
+            bossController.SetRoomManager(roomManager);
+
+            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+            if (playerObj != null)
+            {
+                bossController.Setup(playerObj.transform);
+            }
+
+            roomManager?.RegisterMonster(boss); // 🔥 Rất quan trọng
+        }
+        else
+        {
+            Debug.LogWarning("❌ Boss phase 2 không có BossController!");
+        }
+      
         // ❌ Ngay lập tức disable hành động của boss mới
         var phase2Ctrl = boss.GetComponent<BossWalkerController>();
         if (phase2Ctrl != null)
@@ -40,9 +60,10 @@ public class BossDismount : StateMachineBehaviour
             horseScript.Launch(Vector2.right, null); // null vì chưa cần gây sát thương
         }
 
-
+        var Manager = GameObject.FindFirstObjectByType<RoomManager>();
         // 4. Ẩn Rider
-        riderTransform.gameObject.SetActive(false);
+        Manager?.UnregisterMonster(riderTransform.gameObject); // 👈 Xoá Rider khỏi danh sách
+        riderTransform.gameObject.SetActive(false); 
 
         Debug.Log("✅ Boss và ngựa đã được spawn, chờ chuyển phase...");
     }

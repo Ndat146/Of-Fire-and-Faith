@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.EditorTools;
 using UnityEngine;
 
 public class BossWalkerController : BossController
@@ -334,5 +335,17 @@ public class BossWalkerController : BossController
             anim.SetTrigger("SmashDone");
         }
     }
+    protected override void HandleDeath()
+    {
+        if (IsDead) return;
+        base.HandleDeath();
+        base.HandleDeath();
 
+        if (roomManager != null)
+        {
+            roomManager.OnMonsterDefeated(gameObject);
+            Debug.Log("✅ Boss phase 2 đã chết, báo RoomManager");
+        }
+        StartCoroutine(DestroyAfterDeath());
+    }
 }

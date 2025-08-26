@@ -352,6 +352,10 @@ MonoBehaviour:
   canAttackByRange: 0
   moveSpeed: 2
   attackRange: 2
+  roomManager: {fileID: 0}
+  scoreToGive: 0
+  goldToGive: 0
+  registerToRoomManager: 0
   riderSkills:
   - {fileID: 11400000, guid: f561d169a8e3e2a429839020e59bd1c6, type: 2}
   - {fileID: 11400000, guid: d2d83234c2198014db30e99767fcd5cf, type: 2}

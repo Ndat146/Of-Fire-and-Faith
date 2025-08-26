@@ -16,16 +16,21 @@ MonoBehaviour:
   waves:
   - waveName: axion
     monstersInWave:
+    - monsterData: {fileID: 11400000, guid: 4fdd3a2e90335df41a084161ac4ec451, type: 2}
+      minCount: 1
+      maxCount: 1
+  - waveName: axion
+    monstersInWave:
+    - monsterData: {fileID: 11400000, guid: dd20ea5d296ea7c4da12dec9fb72d655, type: 2}
+      minCount: 1
+      maxCount: 1
+  - waveName: axion
+    monstersInWave:
     - monsterData: {fileID: 11400000, guid: d2f1f005e6434154b8a8aa221b1c4868, type: 2}
       minCount: 1
       maxCount: 1
   - waveName: axion
     monstersInWave:
     - monsterData: {fileID: 11400000, guid: 8f5e474406ca5c740b456d440cddb2eb, type: 2}
-      minCount: 1
-      maxCount: 1
-  - waveName: axion
-    monstersInWave:
-    - monsterData: {fileID: 11400000, guid: 4fdd3a2e90335df41a084161ac4ec451, type: 2}
       minCount: 1
       maxCount: 1

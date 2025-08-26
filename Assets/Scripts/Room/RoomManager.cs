@@ -22,6 +22,10 @@ public class RoomManager : MonoBehaviour
     private bool isRoomActive = false;
     private int currentWaveIndex = -1;
     private RoomManager roomManager; // Thêm biến này
+    private bool isWaveRunning = false;
+    private bool isTransitioningWave = false;
+    private bool isFinalWave = false;
+
 
 
     public static event System.Action OnRoomCompleted;
@@ -54,31 +58,37 @@ public class RoomManager : MonoBehaviour
 
     private void StartNextWave()
     {
+        if (isWaveRunning || isTransitioningWave) return;
+
         currentWaveIndex++;
 
         if (currentWaveIndex >= currentRoomData.waves.Count)
         {
-            // Đã hết các wave, hoàn thành phòng
-            // Chúng ta sẽ kiểm tra lại ở OnMonsterDefeated
+            CompleteRoom(); // <- Thêm dòng này để xử lý wave cuối đúng
             return;
         }
 
-        WaveData currentWave = currentRoomData.waves[currentWaveIndex];
-        Debug.Log($"Bắt đầu Wave {currentWaveIndex + 1}/{currentRoomData.waves.Count} của phòng '{currentRoomData.name}'");
+        isWaveRunning = true;
+        isFinalWave = (currentWaveIndex == currentRoomData.waves.Count - 1); // ✅ Xác định wave cuối
 
-        // ✨ THAY ĐỔI 2: Chỉ cần một dòng để ra lệnh cho Spawner
+        WaveData currentWave = currentRoomData.waves[currentWaveIndex];
+        activeMonsters.Clear();
         waveSpawner.StartSpawningWave(currentWave);
     }
 
     // Hàm này được gọi bởi EnemyBase khi nó chết
     public void OnMonsterDefeated(GameObject monster)
     {
-        if (!isRoomActive) return;
+        if (!isRoomActive || !isWaveRunning) return;
         if (activeMonsters.Contains(monster))
         {
             activeMonsters.Remove(monster);
             Debug.Log($"<color=orange>Một quái vật đã bị tiêu diệt! Số quái còn lại: {activeMonsters.Count}</color>");
 
+        }
+        else
+        {
+            Debug.LogWarning($"⚠️ Monster {monster.name} không có trong danh sách đang hoạt động!");
         }
 
         // Luôn kiểm tra xem có nên bắt đầu wave mới hoặc kết thúc phòng không
@@ -93,19 +103,29 @@ public class RoomManager : MonoBehaviour
             activeMonsters.Add(monster);
         }
     }
+    public void UnregisterMonster(GameObject monster)
+    {
+        if (activeMonsters.Contains(monster))
+        {
+            activeMonsters.Remove(monster);
+            Debug.Log($"⚠️ Đã hủy đăng ký quái: {monster.name}. Quái còn lại: {activeMonsters.Count}");
+        }
+    }
+
 
     private void CheckRoomCompletion()
     {
-        // Nếu không còn quái vật nào trong phòng
-        if (activeMonsters.Count == 0)
+        if (activeMonsters.Count == 0 && isWaveRunning)
         {
-            // Và đã spawn hết các wave
-            if (currentWaveIndex >= currentRoomData.waves.Count - 1)
+            isWaveRunning = false;
+
+            if (isFinalWave)
             {
-                CompleteRoom();
+                CompleteRoom(); // ✅ Gọi ngay nếu là wave cuối
             }
             else
             {
+                isTransitioningWave = true;
                 Debug.Log("<color=cyan>WAVE HIỆN TẠI HOÀN THÀNH! Chuẩn bị cho wave tiếp theo...</color>");
                 StartCoroutine(WaveTransitionCoroutine());
             }
@@ -147,6 +167,7 @@ public class RoomManager : MonoBehaviour
         }
 
         // Bắt đầu wave tiếp theo
+        isTransitioningWave = false;
         StartNextWave();
     }
     private void CompleteRoom()
