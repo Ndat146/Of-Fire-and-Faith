@@ -12776,6 +12776,9 @@ MonoBehaviour:
   - tag: earthquake
     prefab: {fileID: 4635761256403002412, guid: 86bb4890f7f320c48b826b2a6774d812, type: 3}
     size: 10
+  - tag: earthquake
+    prefab: {fileID: 4635761256403002412, guid: 86bb4890f7f320c48b826b2a6774d812, type: 3}
+    size: 10
   - tag: Frost
     prefab: {fileID: 7412819911883933533, guid: 85bec52e107e19f469f924d2ed8f8ef2, type: 3}
     size: 1
@@ -12794,6 +12797,15 @@ MonoBehaviour:
   - tag: HealPopup
     prefab: {fileID: 2202935689326898505, guid: c636470dbf57e1b45b006ee37b93b348, type: 3}
     size: 20
+  - tag: DamagePopup
+    prefab: {fileID: 2202935689326898505, guid: e3154a443878ff1409d729947f016459, type: 3}
+    size: 50
+  - tag: HealPopup
+    prefab: {fileID: 2202935689326898505, guid: c636470dbf57e1b45b006ee37b93b348, type: 3}
+    size: 20
+  - tag: FireEffect
+    prefab: {fileID: 8180980058477802722, guid: 33c22c89350741244af278696001fe97, type: 3}
+    size: 1
 --- !u!1 &1943493100
 GameObject:
   m_ObjectHideFlags: 0

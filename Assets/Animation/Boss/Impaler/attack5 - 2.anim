@@ -142,6 +142,13 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
+  - time: 1.67
+    functionName: OnSkillUsedFromAnimation
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
   - time: 1.69
     functionName: AnimationEvent_ActionFinished
     data: 

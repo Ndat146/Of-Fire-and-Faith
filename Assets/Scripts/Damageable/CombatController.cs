@@ -190,8 +190,6 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     {
         if (IsDead || currentSkill == null) return;
 
-        Debug.Log($"[⚔️ EnableHitbox] Skill: {currentSkill.skillName}, hitboxIndex: {currentSkill.hitboxIndex}");
-
         int index = currentSkill.hitboxIndex;
         if (attackHitboxes != null && index >= 0 && index < attackHitboxes.Length)
         {
