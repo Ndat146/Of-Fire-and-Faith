@@ -78,7 +78,7 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
         Debug.Log($"<color=red>[FINAL DAMAGE]</color> Sát thương cuối cùng được tính là: {finalDamage}. Gây sát thương cho '{hurtbox.healthSystem.gameObject.name}'.");
 
         // Gây sát thương
-        hurtbox.healthSystem.TakeDamage(finalDamage);
+        hurtbox.healthSystem.TakeDamage(finalDamage, this.gameObject);
         if (currentSkill.knockbackForce > 0)
         {
             Rigidbody2D targetRb = hurtbox.GetComponentInParent<Rigidbody2D>();
@@ -107,6 +107,15 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
                 playerMovement.ApplySpeedDebuff(currentSkill.slowMultiplier, currentSkill.slowDuration);
             }
         }
+        if (this.gameObject.CompareTag("Player"))
+        {
+            // Vị trí va chạm là vị trí của hurtbox (của kẻ địch)
+            Vector3 impactPosition = hurtbox.transform.position;
+
+            // Gọi hiệu ứng từ Object Pool
+            ObjectPool.Instance.SpawnFromPool("PlayerImpactEffect", impactPosition, Quaternion.identity);
+        }
+       
         // Tắt hitbox ngay sau khi đánh trúng để tránh gây sát thương nhiều lần trong một đòn
         DisableAllHitboxes();
     }
