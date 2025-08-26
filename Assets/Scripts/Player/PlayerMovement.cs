@@ -13,12 +13,6 @@ public class PlayerMovement : MonoBehaviour
     public float runSpeed = 6f; 
     public float jumpForce = 12f;
 
-    [Header("Dash Settings")] // ✨ MỚI: Gom nhóm cài đặt Dash
-    public float dashSpeed = 20f;
-    public float dashDuration = 0.2f;
-    public float dashCooldown = 1f;
-    public LayerMask enemyLayer; // ✨ MỚI: Thêm LayerMask cho Enemy
-
     [Header("Ground Check")]
     public Vector2 groundCheckOffset = new Vector2(0f, -0.5f);
     public float groundCheckRadius = 0.2f;
@@ -33,7 +27,6 @@ public class PlayerMovement : MonoBehaviour
     public bool isGrounded; 
     private bool isDashing = false;
     private bool canMove = true; 
-    private float lastDashTime = -1f; 
     private bool isSpawning = false;
 
     // ✨ MỚI: Biến để lưu chỉ số layer của Player và Enemy
@@ -60,7 +53,6 @@ public class PlayerMovement : MonoBehaviour
         
         playerLayer = gameObject.layer;
         // Chuyển đổi LayerMask thành một chỉ số layer đơn lẻ
-        enemyLayerIndex = (int)Mathf.Log(enemyLayer.value, 2);
         foreach (var hurtbox in GetComponentsInChildren<Hurtbox>())
         {
             hurtboxColliders.Add(hurtbox.GetComponent<Collider2D>());
@@ -191,14 +183,12 @@ public class PlayerMovement : MonoBehaviour
     {
         // Khi Player được bật lên (hoặc được tạo ra), nó bắt đầu lắng nghe
         PlayerInputManager.OnJumpPressed += StartJump;
-        PlayerInputManager.OnDashPressed += StartDash;
     }
 
     private void OnDisable()
     {
         // Khi Player bị tắt (hoặc bị hủy), nó ngừng lắng nghe để tránh lỗi
         PlayerInputManager.OnJumpPressed -= StartJump;
-        PlayerInputManager.OnDashPressed -= StartDash;
     }
     public void InitiateSpawnSequence()
     {
@@ -232,47 +222,42 @@ public class PlayerMovement : MonoBehaviour
 
         }
     }
+    
 
-    public void StartDash()
+    // 👇 THAY ĐỔI: Cập nhật Coroutine của Dash
+    public void PerformDash(SkillData dashData)
     {
-        if (!PlayerInputManager.isInputEnabled) return;
-        if (combat.IsDead) return;
-        if (canMove && !isDashing && Time.time >= lastDashTime + dashCooldown)
+        if (!isDashing && canMove)
         {
-            lastDashTime = Time.time;
-            StartCoroutine(DashCoroutine());
+            // Truyền các thông số từ SkillData vào coroutine
+            StartCoroutine(DashCoroutine(dashData.dashSpeed, dashData.dashDuration));
         }
     }
 
-    // 👇 THAY ĐỔI: Cập nhật Coroutine của Dash
-    private IEnumerator DashCoroutine()
+// ✨ SỬA LẠI HÀM NÀY ĐỂ NHẬN THAM SỐ
+    private IEnumerator DashCoroutine(float speed, float duration)
     {
         isDashing = true;
         anim.SetTrigger("Dash");
-        AudioManager.Instance.Play("PlayerRoll");
+        //AudioManager.Instance.Play("PlayerRoll");
         float originalGravity = rb.gravityScale;
         rb.gravityScale = 0f;
 
-        // ✨ LOGIC MỚI: TẠO I-FRAMES
-        // Vô hiệu hóa tất cả các hurtbox để trở nên bất tử
         foreach (var collider in hurtboxColliders)
         {
             if (collider != null) collider.enabled = false;
         }
-    
+
         try
         {
-            // Di chuyển nhân vật
-            rb.linearVelocity = new Vector2(transform.localScale.x * dashSpeed, 0f);
-            yield return new WaitForSeconds(dashDuration);
+            // Sử dụng speed và duration được truyền vào
+            rb.linearVelocity = new Vector2(transform.localScale.x * speed, 0f);
+            yield return new WaitForSeconds(duration);
         }
-        finally // ✨ Khối finally đảm bảo code bên trong LUÔN được thực thi, kể cả khi coroutine bị dừng đột ngột
+        finally
         {
-            // Khôi phục trạng thái
             rb.gravityScale = originalGravity;
             isDashing = false;
-
-            // Kích hoạt lại tất cả các hurtbox, kết thúc trạng thái bất tử
             foreach (var collider in hurtboxColliders)
             {
                 if (collider != null) collider.enabled = true;
