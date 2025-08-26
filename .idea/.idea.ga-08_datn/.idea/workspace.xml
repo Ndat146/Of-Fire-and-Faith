@@ -6,8 +6,15 @@
   <component name="ChangeListManager">
     <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="leaderboard done">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Damageable/HealthSystem.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Damageable/HealthSystem.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyBase.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/fire_column_medium_10.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/fire_column_medium_10.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/fire_column_medium_11.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/fire_column_medium_11.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Hp.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Hp.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/arrow.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/arrow.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/attack.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/attack.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Settings/UniversalRP.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Settings/UniversalRP.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,7 +24,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="Dev" />
+        <entry key="$PROJECT_DIR$" value="cuonglt-leaderboard" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -84,7 +91,7 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "cuonglt-leaderboard",
+    "git-widget-placeholder": "Dev",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
