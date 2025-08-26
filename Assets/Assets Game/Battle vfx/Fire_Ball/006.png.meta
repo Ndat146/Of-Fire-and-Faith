@@ -1,19 +1,10 @@
 fileFormatVersion: 2
-guid: b2c9cae9e2ef27342a98bee7e3de8e6e
+guid: 36100015436c41b4d9bda64246795992
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2286486106885262827
-    second: fire_column_medium_9_0
-  - first:
-      213: -1486305974263501241
-    second: fire_column_medium_9_1
-  - first:
-      213: -6853172204420401183
-    second: fire_column_medium_9_2
-  - first:
-      213: 4359629507770311613
-    second: fire_column_medium_9_3
+      213: 8569003786385872269
+    second: 006_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -60,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 50
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -122,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fire_column_medium_9_0
+      name: 006_0
       rect:
         serializedVersion: 2
-        x: 15
-        y: 52
-        width: 7
-        height: 7
+        x: 24
+        y: 14
+        width: 40
+        height: 34
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,74 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bed03c8fffa3bbf10800000000000000
-      internalID: 2286486106885262827
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fire_column_medium_9_1
-      rect:
-        serializedVersion: 2
-        x: 22
-        y: 52
-        width: 8
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 74eab7857949f5be0800000000000000
-      internalID: -1486305974263501241
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fire_column_medium_9_2
-      rect:
-        serializedVersion: 2
-        x: 23
-        y: 58
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1e7f0f29034a4e0a0800000000000000
-      internalID: -6853172204420401183
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fire_column_medium_9_3
-      rect:
-        serializedVersion: 2
-        x: 13
-        y: 9
-        width: 19
-        height: 44
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: db3e5f260f3808c30800000000000000
-      internalID: 4359629507770311613
+      spriteID: d85d18e0b873be670800000000000000
+      internalID: 8569003786385872269
       vertices: []
       indices: 
       edges: []
@@ -222,11 +147,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      fire_column_medium_9_0: 2286486106885262827
-      fire_column_medium_9_1: -1486305974263501241
-      fire_column_medium_9_2: -6853172204420401183
-      fire_column_medium_9_3: 4359629507770311613
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

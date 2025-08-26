@@ -36,7 +36,12 @@ public class Bullet : MonoBehaviour
         }
 
         this.owner = shooter;
-        rb.linearVelocity = shotDirection.normalized * speed;
+        Vector2 velocity = shotDirection.normalized * speed;
+        rb.linearVelocity = velocity;
+
+        // 👉 Xoay theo hướng bay
+        float angle = Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
     }
 
     void Update()

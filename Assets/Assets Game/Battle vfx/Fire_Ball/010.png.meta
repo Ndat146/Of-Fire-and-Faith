@@ -1,37 +1,25 @@
 fileFormatVersion: 2
-guid: 7d81b9471f7b94a4bb140942ea09e84b
+guid: e40fc53863ee5594dbf6f5e89ca1dcc6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8939318775796403735
-    second: fire_column_medium_11_0
+      213: 1882757722001119989
+    second: 010_0
   - first:
-      213: -5797235378910583510
-    second: fire_column_medium_11_1
+      213: -6245806808010572077
+    second: 010_1
   - first:
-      213: 5598406853583534363
-    second: fire_column_medium_11_2
+      213: 4038336498638383521
+    second: 010_2
   - first:
-      213: -5508932957718319228
-    second: fire_column_medium_11_3
+      213: 3559792734133936212
+    second: 010_3
   - first:
-      213: -5454703322652933506
-    second: fire_column_medium_11_4
+      213: 7682193400409543063
+    second: 010_4
   - first:
-      213: -1490713457125602422
-    second: fire_column_medium_11_5
-  - first:
-      213: -5603053234159662468
-    second: fire_column_medium_11_6
-  - first:
-      213: 1901367124884007563
-    second: fire_column_medium_11_7
-  - first:
-      213: 3809396105233752168
-    second: fire_column_medium_11_8
-  - first:
-      213: 3543755939444414081
-    second: fire_column_medium_11_9
+      213: -9123877023986498329
+    second: 010_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -140,13 +128,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fire_column_medium_11_0
+      name: 010_0
       rect:
         serializedVersion: 2
-        x: 14
-        y: 48
-        width: 7
-        height: 8
+        x: 33
+        y: 36
+        width: 6
+        height: 6
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -155,19 +143,107 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 71e03556017de0c70800000000000000
-      internalID: 8939318775796403735
+      spriteID: 5fa10024c26e02a10800000000000000
+      internalID: 1882757722001119989
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fire_column_medium_11_1
+      name: 010_1
       rect:
         serializedVersion: 2
-        x: 15
-        y: 50
-        width: 15
+        x: 37
+        y: 30
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3de30d0cccf6259a0800000000000000
+      internalID: -6245806808010572077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 010_2
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 37
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a9e5d446ad0b0830800000000000000
+      internalID: 4038336498638383521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 010_3
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 18
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 450e11091ace66130800000000000000
+      internalID: 3559792734133936212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 010_4
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 14
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 791d2471232ac9a60800000000000000
+      internalID: 7682193400409543063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 010_5
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 14
+        width: 13
         height: 17
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -177,184 +253,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a2525b053251c8fa0800000000000000
-      internalID: -5797235378910583510
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fire_column_medium_11_2
-      rect:
-        serializedVersion: 2
-        x: 20
-        y: 43
-        width: 9
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b1975f72f5981bd40800000000000000
-      internalID: 5598406853583534363
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fire_column_medium_11_3
-      rect:
-        serializedVersion: 2
-        x: 15
-        y: 31
-        width: 6
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 48fe1cb99a65c83b0800000000000000
-      internalID: -5508932957718319228
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fire_column_medium_11_4
-      rect:
-        serializedVersion: 2
-        x: 18
-        y: 38
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e7201227a300d44b0800000000000000
-      internalID: -5454703322652933506
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fire_column_medium_11_5
-      rect:
-        serializedVersion: 2
-        x: 23
-        y: 33
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a8b4226420cef4be0800000000000000
-      internalID: -1490713457125602422
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fire_column_medium_11_6
-      rect:
-        serializedVersion: 2
-        x: 16
-        y: 24
-        width: 6
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c7a4f4015c4fd32b0800000000000000
-      internalID: -5603053234159662468
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fire_column_medium_11_7
-      rect:
-        serializedVersion: 2
-        x: 21
-        y: 26
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b8a21528353036a10800000000000000
-      internalID: 1901367124884007563
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fire_column_medium_11_8
-      rect:
-        serializedVersion: 2
-        x: 23
-        y: 21
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 860e63d1391bdd430800000000000000
-      internalID: 3809396105233752168
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fire_column_medium_11_9
-      rect:
-        serializedVersion: 2
-        x: 18
-        y: 16
-        width: 6
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 186d3455043fd2130800000000000000
-      internalID: 3543755939444414081
+      spriteID: 7e4cfe2ef2a716180800000000000000
+      internalID: -9123877023986498329
       vertices: []
       indices: 
       edges: []
