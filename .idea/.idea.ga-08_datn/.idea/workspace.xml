@@ -4,16 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="leaderboard done">
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="leaderboard scrollview">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/fire_column_medium_10.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/fire_column_medium_10.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/fire_column_medium_11.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/fire_column_medium_11.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Hp.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Hp.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/arrow.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/arrow.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/attack.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/attack.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Settings/UniversalRP.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Settings/UniversalRP.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Login.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Login.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ScriptsLogin/Login.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ScriptsLogin/Login.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -24,7 +19,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="cuonglt-leaderboard" />
+        <entry key="$PROJECT_DIR$" value="Dev" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -91,7 +86,7 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "Dev",
+    "git-widget-placeholder": "cuonglt-build-fixbuglogin",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
@@ -422,7 +417,15 @@
       <option name="project" value="LOCAL" />
       <updated>1756058327315</updated>
     </task>
-    <option name="localTasksCounter" value="31" />
+    <task id="LOCAL-00031" summary="leaderboard scrollview">
+      <option name="closed" value="true" />
+      <created>1756204132636</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1756204132637</updated>
+    </task>
+    <option name="localTasksCounter" value="32" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -448,7 +451,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Refactor combat system: Introduce CharacterStats and SkillData, update PlayerCombat and CombatController for improved attack handling" />
     <MESSAGE value="Hurt State" />
     <MESSAGE value="BoD: Cast, Spell, Pivot," />
     <MESSAGE value="4 Skill đã hoạt động nhưng chưa hoạt động" />
@@ -473,7 +475,8 @@
     <MESSAGE value="đi ngủ" />
     <MESSAGE value="Skill Tree &amp; Upgrade Stats &#10;DONE" />
     <MESSAGE value="leaderboard done" />
-    <option name="LAST_COMMIT_MESSAGE" value="leaderboard done" />
+    <MESSAGE value="leaderboard scrollview" />
+    <option name="LAST_COMMIT_MESSAGE" value="leaderboard scrollview" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

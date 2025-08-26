@@ -150,7 +150,11 @@ public class Login : MonoBehaviour
         catch (System.Exception ex)
         {
             Debug.LogError($"[Login] Đăng nhập thất bại: {ex.Message}");
-            if (verificationStatusText != null) verificationStatusText.text = "Đăng nhập thất bại. Vui lòng thử lại.";
+            if (verificationStatusText != null)
+            {
+                // Hiển thị chi tiết lỗi ra màn hình để bạn có thể đọc khi build
+                verificationStatusText.text = $"Lỗi: {ex.Message}";
+            }
         }
     }
 
