@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7947068019987439772}
   - component: {fileID: 590364685302263529}
   m_Layer: 0
-  m_Name: Dummy PopUp
+  m_Name: DamagePopup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
