@@ -128,10 +128,28 @@ public class FirebaseDataManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Đánh dấu rằng dữ liệu đã bị thay đổi và cần được lưu.
-    /// Các script khác (UpgradePanel, RunManager...) sẽ gọi hàm này.
-    /// </summary>
+    public async Task UpdateUsername(string newName)
+    {
+        if (LocalPlayerData == null || string.IsNullOrEmpty(userId)) return;
+
+        // Cập nhật tên trong dữ liệu local
+        LocalPlayerData.username = newName;
+    
+        // Đánh dấu để lưu lại toàn bộ PlayerData (bao gồm cả tên mới)
+        MarkDataAsDirty();
+        await SavePlayerData();
+
+        Debug.Log($"<color=cyan>Đã cập nhật tên người dùng thành: {newName}</color>");
+
+        // Đồng thời cập nhật tên trên bảng xếp hạng nếu đã tồn tại
+        var leaderboardEntryRef = dbReference.Child("leaderboard").Child("highScores").Child(userId);
+        var snapshot = await leaderboardEntryRef.GetValueAsync();
+        if (snapshot.Exists)
+        {
+            await leaderboardEntryRef.Child("username").SetValueAsync(newName);
+            Debug.Log("Đã đồng bộ tên mới lên bảng xếp hạng.");
+        }
+    }
     public void MarkDataAsDirty()
     {
         if(IsDataLoaded) // Chỉ cho phép đánh dấu sau khi dữ liệu đã tải xong
