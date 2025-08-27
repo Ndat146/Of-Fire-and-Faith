@@ -3,13 +3,13 @@ using UnityEngine;
 
 public class UIInputBridge : MonoBehaviour
 {
-    [Header("Movement Buttons")]
-    [Tooltip("Kéo đối tượng UI chứa nút di chuyển TRÁI vào đây")]
-    public UIMovementButton leftButton;
-
-    [Tooltip("Kéo đối tượng UI chứa nút di chuyển PHẢI vào đây")]
-    public UIMovementButton rightButton;
-    // Các hàm này sẽ được gọi bởi sự kiện OnClick() của các Button
+    // [Header("Movement Buttons")]
+    // [Tooltip("Kéo đối tượng UI chứa nút di chuyển TRÁI vào đây")]
+    // public UIMovementButton leftButton;
+    //
+    // [Tooltip("Kéo đối tượng UI chứa nút di chuyển PHẢI vào đây")]
+    // public UIMovementButton rightButton;
+    // // Các hàm này sẽ được gọi bởi sự kiện OnClick() của các Button
     public void HandleJumpButton()
     {
         PlayerInputManager.TriggerJump();
