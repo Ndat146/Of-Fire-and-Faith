@@ -13,9 +13,20 @@ public class BossController : CombatController
     public float moveSpeed = 2f;
     public float attackRange = 2f;
 
+    public RoomManager roomManager;
+    [HideInInspector] public int scoreToGive;
+    [HideInInspector] public int goldToGive;
     protected Transform player;
+    protected HealthSystem playerHealthSystem;
+
+    [SerializeField]
 
     // -------------------- Unity Lifecycle -------------------- //
+
+    public void SetRoomManager(RoomManager manager)
+    {
+        roomManager = manager;
+    }
     protected override void Awake()
     {
         base.Awake();
@@ -127,12 +138,59 @@ public class BossController : CombatController
         Destroy(gameObject); // hoặc gameObject.SetActive(false);
     }
 
+    protected override void HandleDeath()
+    {
+        base.HandleDeath();
 
+        Debug.Log($"[BossController] HandleDeath() chạy cho: {gameObject.name}");
+
+        if (roomManager != null)
+        {
+            Debug.Log($"[BossController] Gọi OnMonsterDefeated cho RoomManager từ {gameObject.name}");
+            roomManager.OnMonsterDefeated(this.gameObject);
+        }
+        else
+        {
+            Debug.LogWarning($"❌ [BossController] roomManager bị NULL trên {gameObject.name}");
+        }
+
+        if (RunManager.Instance != null)
+        {
+            RunManager.Instance.AddReward(scoreToGive, goldToGive);
+        }
+
+        StartCoroutine(DestroyAfterDeath());
+    }
 
     protected virtual void OnDrawGizmosSelected()
     {
         // Vẽ tầm tấn công của boss
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, attackRange);
+    }
+
+    public void Initialize(CharacterStats coreDataToUse, SkillData[] skillsToUse)
+    {
+        this.stats = coreDataToUse;
+        this.skills = skillsToUse;
+        if (this.stats == null)
+        {
+            Debug.LogError($"Lỗi: coreData chưa được gán cho {gameObject.name}");
+            return;
+        }
+        healthSystem.Initialize(stats.maxHealth);
+    }
+
+    public virtual void Setup(Transform playerTransform)
+    {
+        player = playerTransform;
+        if (player != null)
+        {
+            playerHealthSystem = player.GetComponent<HealthSystem>();
+        }
+        else
+        {
+            Debug.LogError($"Setup Enemy '{gameObject.name}' thất bại: playerTransform là null!");
+        }
     }
 }

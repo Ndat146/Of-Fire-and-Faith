@@ -11920,6 +11920,9 @@ MonoBehaviour:
   - tag: Bullet
     prefab: {fileID: 3562361123769866075, guid: dc4ef6c6eb5ca0d4286a1f55ff43837d, type: 3}
     size: 50
+  - tag: Bullet
+    prefab: {fileID: 3562361123769866075, guid: dc4ef6c6eb5ca0d4286a1f55ff43837d, type: 3}
+    size: 50
   - tag: earthquake
     prefab: {fileID: 4635761256403002412, guid: 86bb4890f7f320c48b826b2a6774d812, type: 3}
     size: 10
@@ -11943,6 +11946,9 @@ MonoBehaviour:
     size: 10
   - tag: EnemyHurtEffect
     prefab: {fileID: 4836405060394992276, guid: 0395437c496c63d4eb4152047fa881e0, type: 3}
+    size: 10
+  - tag: FirePunch
+    prefab: {fileID: 722265540891285158, guid: 7bcfa7bfd85211e468f1aca9ad97e9aa, type: 3}
     size: 10
   - tag: FirePunch
     prefab: {fileID: 722265540891285158, guid: 7bcfa7bfd85211e468f1aca9ad97e9aa, type: 3}

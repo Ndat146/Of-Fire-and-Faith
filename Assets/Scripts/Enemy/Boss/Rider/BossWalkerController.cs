@@ -334,5 +334,17 @@ public class BossWalkerController : BossController
             anim.SetTrigger("SmashDone");
         }
     }
+    protected override void HandleDeath()
+    {
+        if (IsDead) return;
+        base.HandleDeath();
+        base.HandleDeath();
 
+        if (roomManager != null)
+        {
+            roomManager.OnMonsterDefeated(gameObject);
+            Debug.Log("✅ Boss phase 2 đã chết, báo RoomManager");
+        }
+        StartCoroutine(DestroyAfterDeath());
+    }
 }

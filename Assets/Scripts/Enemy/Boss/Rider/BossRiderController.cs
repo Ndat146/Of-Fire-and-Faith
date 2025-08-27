@@ -82,11 +82,8 @@ public class BossRiderController : BossController
         }
     }
 
-    protected override void HandleDeath()
+    public void Death()
     {
-        // Gọi xử lý gốc (đánh dấu chết, disable collider, animator, rigidbody,...)
-        base.HandleDeath();
-
         // Nếu chưa từng xuống ngựa, thì gọi xuống ngựa
         if (!hasDismounted)
         {
@@ -95,7 +92,15 @@ public class BossRiderController : BossController
             anim.SetBool("isDismounting", true); // Trigger animation dismount
             hasDismounted = true;
         }
+
     }
+    public new void SetRoomManager(RoomManager manager)
+    {
+        base.SetRoomManager(manager); 
+
+    }
+
+
 
 
 }

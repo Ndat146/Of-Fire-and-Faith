@@ -23,3 +23,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0101ad8cf29fcce4ab7b83f0aa7ef880, type: 2}
   scoreValue: 1000
   goldValue: 5
+  isBoss: 1

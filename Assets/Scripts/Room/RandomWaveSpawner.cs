@@ -90,53 +90,63 @@ public class RandomWaveSpawner : MonoBehaviour
 
     private void SpawnMonster(MonsterData monsterData)
     {
-        // 3. Tìm một vị trí spawn hợp lệ trên mặt đất
         Vector2 spawnPosition = FindGroundPosition();
         if (spawnPosition == Vector2.zero)
         {
             Debug.LogError("Không thể tìm thấy vị trí hợp lệ trên mặt đất trong khu vực spawn!");
             return;
         }
+
         if (monsterData.isFlying)
         {
-            // ...thì cộng thêm độ cao cho vị trí spawn
             spawnPosition.y += flyingSpawnHeight;
         }
 
-
-        // 4. Tạo ra quái vật
         GameObject monsterInstance = Instantiate(monsterData.monsterPrefab, spawnPosition, Quaternion.identity);
-        EnemyBase enemyScript = monsterInstance.GetComponent<EnemyBase>();
 
-        if (enemyScript == null) return;
-        enemyScript.scoreToGive = monsterData.scoreValue;
-        enemyScript.goldToGive = monsterData.goldValue;
-        enemyScript.SetRoomManager(this.roomManager);
+        CharacterStats finalCoreData = monsterData.characterData; // mặc định
 
-        enemyScript.Setup(playerTransform);
-
-        // 5. Logic Tinh anh
-        CharacterStats finalCoreData = monsterData.characterData; // Mặc định là data gốc
-        if (Random.value < eliteChance)
+        // ✅ Nếu không phải Boss thì áp dụng logic Tinh Anh
+        if (!monsterData.isBoss && Random.value < eliteChance)
         {
-            Debug.Log($"<color=magenta>Một quái Tinh anh đã xuất hiện: {monsterData.monsterName}</color>");
-            // Tạo một bản sao của data để thay đổi, tránh ảnh hưởng đến asset gốc
+            Debug.Log($"<color=magenta>Quái Tinh Anh đã xuất hiện: {monsterData.monsterName}</color>");
+
             CharacterStats eliteData = Instantiate(monsterData.characterData);
-            
-            // Tăng chỉ số
             eliteData.maxHealth = (int)(eliteData.maxHealth * eliteHealthMultiplier);
             eliteData.baseAttackDamage = (int)(eliteData.baseAttackDamage * eliteDamageMultiplier);
-            
-            finalCoreData = eliteData; // Sử dụng data đã được chỉnh sửa
+            finalCoreData = eliteData;
 
-            // Thay đổi hình dạng
             monsterInstance.transform.localScale *= eliteScaleMultiplier;
             monsterInstance.GetComponent<SpriteRenderer>().color = eliteColor;
         }
-        
-        // 6. Khởi tạo quái vật với data cuối cùng
-        enemyScript.Initialize(finalCoreData, monsterData.skills);
-        roomManager?.RegisterMonster(monsterInstance);
+
+        // ✅ Phân biệt Boss và Enemy thường để gán đúng script
+        if (monsterData.isBoss)
+        {
+            BossController bossScript = monsterInstance.GetComponent<BossController>();
+            if (bossScript != null)
+            {
+                bossScript.scoreToGive = monsterData.scoreValue;
+                bossScript.goldToGive = monsterData.goldValue;
+                bossScript.SetRoomManager(this.roomManager);
+                bossScript.Setup(playerTransform);
+                bossScript.Initialize(finalCoreData, monsterData.skills);
+                roomManager?.RegisterMonster(monsterInstance);
+            }
+        }
+        else
+        {
+            EnemyBase enemyScript = monsterInstance.GetComponent<EnemyBase>();
+            if (enemyScript != null)
+            {
+                enemyScript.scoreToGive = monsterData.scoreValue;
+                enemyScript.goldToGive = monsterData.goldValue;
+                enemyScript.SetRoomManager(this.roomManager);
+                enemyScript.Setup(playerTransform);
+                enemyScript.Initialize(finalCoreData, monsterData.skills);
+                roomManager?.RegisterMonster(monsterInstance);
+            }
+        }
     }
 
     private Vector2 FindGroundPosition()
