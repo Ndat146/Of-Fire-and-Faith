@@ -11,4 +11,8 @@ public class RoomData : ScriptableObject
 
     [Tooltip("Danh sách các đợt tấn công trong phòng")]
     public List<WaveData> waves;
+
+    [Tooltip("Wave nào sẽ phát nhạc boss (0-based index)")]
+    public int waveIndexToTriggerBossMusic = -1;
+
 }
