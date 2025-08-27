@@ -15,7 +15,7 @@ MonoBehaviour:
   nodeId: buff
   skillName: 
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: -464493547798595997, guid: 8ed127bc8c251524cbaa4bc79ea9489c, type: 3}
   requiredCharacterLevel: 5
   skillPointCost: 1
   maxLevel: 1

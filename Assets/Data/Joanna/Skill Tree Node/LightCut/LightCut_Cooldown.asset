@@ -15,7 +15,7 @@ MonoBehaviour:
   nodeId: lightcut_cooldown
   skillName: 
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: -4295039307428948894, guid: 988096a46ca838f4d8d6d6997a0c7283, type: 3}
   requiredCharacterLevel: 5
   skillPointCost: 1
   maxLevel: 10
