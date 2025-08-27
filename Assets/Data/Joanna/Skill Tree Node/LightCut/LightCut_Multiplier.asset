@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LightCut_Multiplier
   m_EditorClassIdentifier: 
   nodeId: lightcut
-  skillName: 
+  skillName: Light Cut
   description: 
   icon: {fileID: -4295039307428948894, guid: 988096a46ca838f4d8d6d6997a0c7283, type: 3}
   requiredCharacterLevel: 5

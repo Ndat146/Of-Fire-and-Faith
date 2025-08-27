@@ -139,6 +139,10 @@ public class FirebaseDataManager : MonoBehaviour
             isDirty = true;
         }
     }
+    public void ResetInstance()
+    {
+        Instance = null;
+    }
 
     /// <summary>
     /// Lưu dữ liệu người chơi hiện tại lên Firebase, có các cổng kiểm soát an toàn.
