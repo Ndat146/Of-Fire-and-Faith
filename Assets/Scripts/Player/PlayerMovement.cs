@@ -37,13 +37,16 @@ public class PlayerMovement : MonoBehaviour
     private int enemyLayerIndex;
     private List<Collider2D> hurtboxColliders = new List<Collider2D>();
     
-    private UIMovementButton leftButton;
-    private UIMovementButton rightButton;
+    // private UIMovementButton leftButton;
+    // private UIMovementButton rightButton;
     //audio
     public AudioSource footstepSource;
     
     private float originalRunSpeed; // ✨ Lưu tốc độ gốc
     private Coroutine slowCoroutine;
+    
+    [Header("Controls")]
+    private Joystick joystick;
 
     void Awake()
     {
@@ -62,15 +65,23 @@ public class PlayerMovement : MonoBehaviour
     
     private void Start()
     {
-        UIInputBridge inputBridge = FindObjectOfType<UIInputBridge>();
-        if (inputBridge != null)
+        // ✨ KHI PLAYER ĐƯỢC SINH RA, NÓ SẼ TỰ ĐI TÌM CẦU NỐI UI
+        // UIInputBridge inputBridge = FindObjectOfType<UIInputBridge>();
+        // if (inputBridge != null)
+        // {
+        //     leftButton = inputBridge.leftButton;
+        //     rightButton = inputBridge.rightButton;
+        // }
+        // else
+        // {
+        //     Debug.LogError("Không tìm thấy UIInputBridge trong Scene! Các nút di chuyển sẽ không hoạt động.");
+        // }
+        joystick = FindObjectOfType<Joystick>();
+
+        // Kiểm tra để báo lỗi nếu không tìm thấy
+        if (joystick == null)
         {
-            leftButton = inputBridge.leftButton;
-            rightButton = inputBridge.rightButton;
-        }
-        else
-        {
-            Debug.LogError("Không tìm thấy UIInputBridge trong Scene! Các nút di chuyển sẽ không hoạt động.");
+            Debug.LogError("Không tìm thấy Joystick nào trong Scene! Hãy thêm prefab Joystick vào Canvas.");
         }
     }
 
@@ -79,6 +90,7 @@ public class PlayerMovement : MonoBehaviour
         if (MobileControlManager.IsInEditMode || isDashing || !canMove || combat.IsDead || combat.isHurt)
         {
             moveInput = 0;
+            return;
         }
         else
         {
@@ -90,20 +102,34 @@ public class PlayerMovement : MonoBehaviour
                 if (moveInput > 0 && !isFacingRight) Flip();
                 else if (moveInput < 0 && isFacingRight) Flip();
             }
-            if (rightButton != null && rightButton.IsPressed)
+            // ✨ LOGIC "POLLING" MỚI CHO VIỆC DI CHUYỂN
+            // if (rightButton != null && rightButton.IsPressed)
+            // {
+            //     moveInput = 1;
+            //     if (!isFacingRight) Flip();
+            // }
+            // else if (leftButton != null && leftButton.IsPressed)
+            // {
+            //     moveInput = -1;
+            //     if (isFacingRight) Flip();
+            // }
+            // else
+            // {
+            //     moveInput = 0;
+            // }
+            else if (joystick != null && joystick.Horizontal != 0)
             {
-                moveInput = 1;
-                if (!isFacingRight) Flip();
-            }
-            else if (leftButton != null && leftButton.IsPressed)
-            {
-                moveInput = -1;
-                if (isFacingRight) Flip();
+                // Nếu không thì dùng joystick
+                moveInput = joystick.Horizontal;
             }
             else
             {
                 moveInput = 0;
             }
+
+            // Xoay nhân vật (Flip)
+            if (moveInput > 0 && !isFacingRight) Flip();
+            else if (moveInput < 0 && isFacingRight) Flip();
         }
         HandleFootstepSounds();
         UpdateAnimatorParameters();

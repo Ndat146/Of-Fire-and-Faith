@@ -29,5 +29,5 @@ MonoBehaviour:
   buffDuration: 0
   slowMultiplier: 1
   slowDuration: 0
-  dashSpeed: 5
-  dashDuration: 1
+  dashSpeed: 10
+  dashDuration: 0.5
