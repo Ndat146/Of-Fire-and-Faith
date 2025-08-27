@@ -40,16 +40,6 @@ public class ImpalerBossController : BossController
         }
 
         InitializeFromData();
-
-        SpriteRenderer sr = GetComponent<SpriteRenderer>();
-        if (sr != null)
-        {
-            sr.color = Color.red;
-        }
-        else
-        {
-            Debug.LogWarning("❌ Không tìm thấy SpriteRenderer để đổi màu!", this);
-        }
     }
 
     protected override void Update()
