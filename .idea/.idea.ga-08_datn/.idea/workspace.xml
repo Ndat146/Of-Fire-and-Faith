@@ -4,9 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="done">
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Maps/Room Arc 1.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Maps/Room Arc 1.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Player.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Player.unity" afterDir="false" />
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="UI UX Login Scene">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/SRoll.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/SRoll.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/Skills/Dash.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Joanna/Skills/Dash.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -464,7 +466,31 @@
       <option name="project" value="LOCAL" />
       <updated>1756298718310</updated>
     </task>
-    <option name="localTasksCounter" value="37" />
+    <task id="LOCAL-00037" summary="cameraboundary">
+      <option name="closed" value="true" />
+      <created>1756309049798</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1756309049798</updated>
+    </task>
+    <task id="LOCAL-00038" summary="UI UX Login Scene">
+      <option name="closed" value="true" />
+      <created>1756309218572</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
+      <option name="project" value="LOCAL" />
+      <updated>1756309218572</updated>
+    </task>
+    <task id="LOCAL-00039" summary="UI UX Login Scene">
+      <option name="closed" value="true" />
+      <created>1756309437097</created>
+      <option name="number" value="00039" />
+      <option name="presentableId" value="LOCAL-00039" />
+      <option name="project" value="LOCAL" />
+      <updated>1756309437097</updated>
+    </task>
+    <option name="localTasksCounter" value="40" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -490,8 +516,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Knight new Attack" />
-    <MESSAGE value="Add Skull Wolf" />
     <MESSAGE value="p" />
     <MESSAGE value="Neggeromancer: Pivot, Animation" />
     <MESSAGE value="di ngu" />
@@ -515,7 +539,9 @@
     <MESSAGE value="fix dash trong build&#10;Lưu ý : chỉnh khoảng dash thấp xuống tại skilldata trong data" />
     <MESSAGE value="fix bug logout" />
     <MESSAGE value="username: user = Player khi bấm play sẽ hiện bảng đặt tên" />
-    <option name="LAST_COMMIT_MESSAGE" value="username: user = Player khi bấm play sẽ hiện bảng đặt tên" />
+    <MESSAGE value="cameraboundary" />
+    <MESSAGE value="UI UX Login Scene" />
+    <option name="LAST_COMMIT_MESSAGE" value="UI UX Login Scene" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
