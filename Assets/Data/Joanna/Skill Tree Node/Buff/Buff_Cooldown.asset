@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Buff_Cooldown
   m_EditorClassIdentifier: 
   nodeId: buff_cooldown
-  skillName: 
+  skillName: Buff
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: -464493547798595997, guid: 8ed127bc8c251524cbaa4bc79ea9489c, type: 3}
   requiredCharacterLevel: 5
   skillPointCost: 1
   maxLevel: 5

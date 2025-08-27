@@ -154,6 +154,12 @@ public class SkillNodeUI : MonoBehaviour
             case SkillUpgradeType.BuffDuration:
                 statPreviewText.text = $"Thời gian: {currentValue:F1}s → <color=green>{nextValue:F1}s</color>";
                 break;
+            case SkillUpgradeType.DashSpeedIncrease:
+                statPreviewText.text = $"Tốc độ lướt: {currentValue:F1} → <color=green>{nextValue:F1}</color>";
+                break;
+            case SkillUpgradeType.DashDurationIncrease:
+                statPreviewText.text = $"Thời gian lướt: {currentValue:F2}s → <color=green>{nextValue:F2}s</color>";
+                break;
             default:
                 statPreviewText.text = "";
                 break;

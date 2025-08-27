@@ -44,8 +44,3 @@ MonoBehaviour:
     - monsterData: {fileID: 11400000, guid: 20a6a7c18fed4194eb174166ddb79eb7, type: 2}
       minCount: 1
       maxCount: 2
-  - waveName: boss
-    monstersInWave:
-    - monsterData: {fileID: 11400000, guid: 8f5e474406ca5c740b456d440cddb2eb, type: 2}
-      minCount: 1
-      maxCount: 1

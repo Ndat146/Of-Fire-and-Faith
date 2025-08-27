@@ -78,6 +78,7 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
         Debug.Log($"<color=red>[FINAL DAMAGE]</color> Sát thương cuối cùng được tính là: {finalDamage}. Gây sát thương cho '{hurtbox.healthSystem.gameObject.name}'.");
 
         // Gây sát thương
+       
         hurtbox.healthSystem.TakeDamage(finalDamage, this.gameObject);
         if (currentSkill.knockbackForce > 0)
         {
@@ -115,7 +116,7 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
             // Gọi hiệu ứng từ Object Pool
             ObjectPool.Instance.SpawnFromPool("PlayerImpactEffect", impactPosition, Quaternion.identity);
         }
-       
+
         // Tắt hitbox ngay sau khi đánh trúng để tránh gây sát thương nhiều lần trong một đòn
         DisableAllHitboxes();
     }

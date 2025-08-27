@@ -15,11 +15,11 @@ MonoBehaviour:
   nodeId: heavy_light_atk
   skillName: Heavy Light Attack
   description: "ch\xE9mmmmm"
-  icon: {fileID: 0}
+  icon: {fileID: -148650433137643728, guid: bf059608951067b448bf5cb3d44e2c66, type: 3}
   requiredCharacterLevel: 0
   skillPointCost: 1
   maxLevel: 1
   dependencies: []
   upgradeType: 0
   upgradeValue: 0
-  targetSkillData: {fileID: 0}
+  targetSkillData: {fileID: 11400000, guid: 2686fa363c292bc45a52b0666c197d0a, type: 2}

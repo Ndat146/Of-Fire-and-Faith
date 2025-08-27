@@ -15,7 +15,7 @@ MonoBehaviour:
   nodeId: light_atk_multiplier
   skillName: Light Attack
   description: "ch\xE9mmmmm"
-  icon: {fileID: 0}
+  icon: {fileID: 1317313644812281976, guid: e90c1b1fb7d84c6448eae72a174a7837, type: 3}
   requiredCharacterLevel: 0
   skillPointCost: 1
   maxLevel: 10

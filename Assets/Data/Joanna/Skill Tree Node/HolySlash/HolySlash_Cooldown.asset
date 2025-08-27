@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: HolySlash_Cooldown
   m_EditorClassIdentifier: 
   nodeId: holyslash_cooldown
-  skillName: 
+  skillName: Holy Slash
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: -6578280660335621614, guid: a81b9220cb8a4a84590c20fb09ea3839, type: 3}
   requiredCharacterLevel: 5
   skillPointCost: 1
   maxLevel: 5

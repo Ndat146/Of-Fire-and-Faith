@@ -15,7 +15,10 @@ public class CharacterManager : MonoBehaviour
 
     // Event này sẽ được phát đi mỗi khi một nhân vật được chọn
     public static event Action<CharacterInfo> OnCharacterSelected;
-
+    public void ResetInstance()
+    {
+        Instance = null;
+    }
     void Awake()
     {
         if (Instance == null)
