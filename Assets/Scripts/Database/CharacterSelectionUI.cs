@@ -8,6 +8,9 @@ public class CharacterSelectionUI : MonoBehaviour
 
     [Header("Navigation")]
     public GameObject characterHubPanel;
+    
+    public GameObject setUsernamePanel; 
+
 
     private void Awake()
     {
@@ -30,6 +33,13 @@ public class CharacterSelectionUI : MonoBehaviour
         if (FirebaseDataManager.IsDataLoaded)
         {
             PopulateSelection();
+        }
+        if (FirebaseDataManager.Instance != null && FirebaseDataManager.IsDataLoaded)
+        {
+            if (FirebaseDataManager.Instance.LocalPlayerData.username == "Player") // "Player" là tên mặc định
+            {
+                setUsernamePanel.SetActive(true);
+            }
         }
     }
 

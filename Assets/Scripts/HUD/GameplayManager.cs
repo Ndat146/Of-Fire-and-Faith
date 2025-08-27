@@ -2,6 +2,8 @@
 using TMPro;
 using DG.Tweening;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 public class GameUIManager : MonoBehaviour
 {
@@ -11,14 +13,29 @@ public class GameUIManager : MonoBehaviour
     public TextMeshProUGUI timerText;
     public TextMeshProUGUI levelText;
     public GameObject victoryPanel;
+    public TextMeshProUGUI waveAnnouncerText;
+
+    [Header("Skill Panel")]
+    public GameObject skillSelectionPanel; // Bảng chọn skill khi lên level
+    public TMP_Text[] skillButtonsText; // 5 trường văn bản trên các nút skill (SkillButton1 đến SkillButton5)
 
     [Header("Game State")]
     private float elapsedTime;
     private int currentLevel;
     private bool isGameActive;
-    public TextMeshProUGUI waveAnnouncerText;
-    public event System.Action<HealthSystem> OnPlayerRegistered;
+
     private HealthSystem playerHealthSystem;
+    public event Action<HealthSystem> OnPlayerRegistered;
+
+    // Danh sách các kỹ năng
+    private List<Skill> skills = new List<Skill>
+    {
+        new Skill("Tăng Tốc", "Tăng tốc độ di chuyển 20%"),
+        new Skill("Hỏa Lực", "Tăng sát thương 15%"),
+        new Skill("Khiên Năng Lượng", "Tăng 100 điểm khiên"),
+        new Skill("Hồi Máu", "Hồi 50% máu"),
+        new Skill("Siêu Bắn", "Bắn 3 viên đạn cùng lúc")
+    };
 
     private void Awake()
     {
@@ -29,6 +46,17 @@ public class GameUIManager : MonoBehaviour
         else
         {
             Destroy(gameObject);
+            return;
+        }
+
+        // Kiểm tra các tham chiếu UI
+        if (timerText == null || levelText == null || victoryPanel == null || skillSelectionPanel == null)
+        {
+            Debug.LogError("Một hoặc nhiều tham chiếu UI chưa được gán trong Inspector!");
+        }
+        if (skillButtonsText == null || skillButtonsText.Length != 5)
+        {
+            Debug.LogError("Cần gán đúng 5 trường TextMeshProUGUI cho skillButtonsText trong Inspector!");
         }
     }
 
@@ -45,6 +73,8 @@ public class GameUIManager : MonoBehaviour
             UpdateTimerUI();
         }
     }
+
+    // --- BẮT ĐẦU GAME ---
     public void StartGame()
     {
         isGameActive = true;
@@ -52,14 +82,16 @@ public class GameUIManager : MonoBehaviour
         currentLevel = 1;
 
         if (victoryPanel != null)
-        {
             victoryPanel.SetActive(false);
-        }
+
+        if (skillSelectionPanel != null)
+            skillSelectionPanel.SetActive(false);
 
         UpdateLevelUI();
         UpdateTimerUI();
     }
 
+    // --- TĂNG LEVEL ---
     public void IncreaseLevel(int amount = 1)
     {
         if (!isGameActive) return;
@@ -67,24 +99,66 @@ public class GameUIManager : MonoBehaviour
         currentLevel += amount;
         UpdateLevelUI();
         AnimateLevelText();
-        // AudioManager.Instance?.Play("LevelUpSound");
+
+        // Hiệu ứng flash Player
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
         {
-            // Lấy component SpriteFlasher
             SpriteFlasher flasher = player.GetComponent<SpriteFlasher>();
-
             if (flasher != null)
             {
-                // Kích hoạt hiệu ứng lóe sáng
                 flasher.FlashOnce();
-
-                // Kích hoạt hiệu ứng mũi tên
                 flasher.Play();
             }
+            else
+            {
+                Debug.LogWarning("Không tìm thấy SpriteFlasher trên Player!");
+            }
         }
+        else
+        {
+            Debug.LogWarning("Không tìm thấy GameObject với tag 'Player'!");
+        }
+
+        // Hiển thị bảng chọn kỹ năng với 3 kỹ năng ngẫu nhiên
+        ShowSkillSelectionPanel();
     }
 
+    // --- HIỂN THỊ BẢNG CHỌN KỸ NĂNG ---
+    private void ShowSkillSelectionPanel()
+    {
+        Debug.Log("ShowSkillSelectionPanel được gọi");
+        if (skillSelectionPanel == null || skillButtonsText == null)
+        {
+            Debug.LogError("skillSelectionPanel hoặc skillButtonsText là null!");
+            return;
+        }
+
+        // Chọn ngẫu nhiên 3 kỹ năng
+        List<Skill> randomSkills = skills.OrderBy(x => UnityEngine.Random.value).Take(3).ToList();
+
+        // Ẩn tất cả các nút trước
+        foreach (var buttonText in skillButtonsText)
+        {
+            buttonText.gameObject.SetActive(false);
+        }
+
+        // Hiển thị 3 kỹ năng ngẫu nhiên trên 3 nút đầu tiên
+        for (int i = 0; i < 3; i++)
+        {
+            if (i < randomSkills.Count && skillButtonsText[i] != null)
+            {
+                skillButtonsText[i].text = $"{randomSkills[i].Name}\n{randomSkills[i].Description}";
+                skillButtonsText[i].gameObject.SetActive(true);
+            }
+        }
+
+        // PAUSE game + hiện panel chọn skill
+        Time.timeScale = 0f;
+        skillSelectionPanel.SetActive(true);
+    }
+
+    // --- HOÀN THÀNH GAME ---
     public void CompleteGame()
     {
         if (!isGameActive) return;
@@ -93,13 +167,10 @@ public class GameUIManager : MonoBehaviour
         Debug.Log($"CHIẾN THẮNG! Thời gian hoàn thành: {FormatTime(elapsedTime)}");
 
         if (victoryPanel != null)
-        {
             victoryPanel.SetActive(true);
-        }
     }
 
-    // --- CÁC HÀM HỖ TRỢ ---
-
+    // --- HỖ TRỢ ---
     private void UpdateTimerUI()
     {
         int minutes = Mathf.FloorToInt(elapsedTime / 60);
@@ -129,29 +200,46 @@ public class GameUIManager : MonoBehaviour
         }
     }
 
-    // --- CÁC HÀM DEBUG (ĐỂ TEST) ---
-
-    /// <summary>
-    /// Hàm này được gọi bởi nút "Next level" để test.
-    /// </summary>
+    // --- DEBUG ---
     public void DEBUG_LevelUp()
     {
-        // Gọi hàm tăng 1 level
         IncreaseLevel(1);
     }
 
-    /// <summary>
-    /// Hàm này được gọi bởi nút "Win" để test.
-    /// </summary>
     public void DEBUG_WinGame()
     {
-        // Gọi hàm hoàn thành game
         CompleteGame();
     }
+
+    // --- ĐĂNG KÝ PLAYER ---
     public void RegisterPlayer(HealthSystem healthSystem)
     {
         playerHealthSystem = healthSystem;
-        OnPlayerRegistered?.Invoke(playerHealthSystem); // Phát tín hiệu cho các UI khác
+        OnPlayerRegistered?.Invoke(playerHealthSystem);
         Debug.Log("<color=lightblue>[GameUIManager] Player's HealthSystem đã được đăng ký!</color>");
+    }
+
+    // --- GỌI KHI NGƯỜI CHƠI CHỌN SKILL ---
+    public void OnSkillChosen()
+    {
+        if (skillSelectionPanel != null)
+        {
+            skillSelectionPanel.SetActive(false);
+            Time.timeScale = 1f; // Resume game
+        }
+    }
+
+    // --- LỚP KỸ NĂNG ---
+    [System.Serializable]
+    public class Skill
+    {
+        public string Name;
+        public string Description;
+
+        public Skill(string name, string description)
+        {
+            Name = name;
+            Description = description;
+        }
     }
 }

@@ -40,7 +40,8 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     // State
     private int comboCounter = 0;
     private int originalAttackDamage; // Biến để lưu lại sát thương gốc
-    
+
+    public float moveSpeed { get; internal set; }
 
     protected override void Awake()
     {
