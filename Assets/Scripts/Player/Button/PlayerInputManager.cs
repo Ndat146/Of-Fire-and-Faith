@@ -15,53 +15,13 @@ public static class PlayerInputManager
     public static event Action OnSkill4Pressed; // Dành cho Holy Slash
     public static bool isInputEnabled = true;
 
-
-    public static void TriggerJump()
-    {
-        // <<< THÊM KIỂM TRA: Nếu đang ở Edit Mode hoặc input bị khóa, không làm gì cả >>>
-        if (MobileControlManager.IsInEditMode || !isInputEnabled) return;
-        OnJumpPressed?.Invoke();
-    }
-
-    public static void TriggerDash()
-    {
-        if (MobileControlManager.IsInEditMode || !isInputEnabled) return;
-        OnDashPressed?.Invoke();
-    }
-
-    public static void TriggerLightAttack()
-    {
-        if (MobileControlManager.IsInEditMode || !isInputEnabled) return;
-        OnLightAttackPressed?.Invoke();
-    }
-
-    public static void TriggerHeavyAttack()
-    {
-        if (MobileControlManager.IsInEditMode || !isInputEnabled) return;
-        OnHeavyAttackPressed?.Invoke();
-    }
-
-    public static void TriggerSkill1()
-    {
-        if (MobileControlManager.IsInEditMode || !isInputEnabled) return;
-        OnSkill1Pressed?.Invoke();
-    }
-
-    public static void TriggerSkill2()
-    {
-        if (MobileControlManager.IsInEditMode || !isInputEnabled) return;
-        OnSkill2Pressed?.Invoke();
-    }
-
-    public static void TriggerSkill3()
-    {
-        if (MobileControlManager.IsInEditMode || !isInputEnabled) return;
-        OnSkill3Pressed?.Invoke();
-    }
-
-    public static void TriggerSkill4()
-    {
-        if (MobileControlManager.IsInEditMode || !isInputEnabled) return;
-        OnSkill4Pressed?.Invoke();
-    }
+    // Các hàm để kích hoạt sự kiện từ bên ngoài (ví dụ: từ UI)
+    public static void TriggerJump() => OnJumpPressed?.Invoke();
+    public static void TriggerDash() => OnDashPressed?.Invoke();
+    public static void TriggerLightAttack() => OnLightAttackPressed?.Invoke();
+    public static void TriggerHeavyAttack() => OnHeavyAttackPressed?.Invoke();
+    public static void TriggerSkill1() => OnSkill1Pressed?.Invoke();
+    public static void TriggerSkill2() => OnSkill2Pressed?.Invoke();
+    public static void TriggerSkill3() => OnSkill3Pressed?.Invoke();
+    public static void TriggerSkill4() => OnSkill4Pressed?.Invoke();
 }
