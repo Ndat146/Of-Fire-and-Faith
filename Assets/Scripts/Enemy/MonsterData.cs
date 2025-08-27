@@ -24,5 +24,10 @@ public class MonsterData : ScriptableObject
     public int scoreValue = 10;
     [Tooltip("Lượng vàng nhận được khi hạ gục")]
     public int goldValue = 5;
-    
+
+    [Header("Special Settings")]
+    [Tooltip("Đánh dấu nếu đây là một Boss")]
+    public bool isBoss = false;
+
+
 }

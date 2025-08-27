@@ -257,6 +257,7 @@ public class EnemyBase : CombatController
     {
         base.HandleDeath();
         if (roomManager != null)
+        if (roomManager != null)
         {
             roomManager.OnMonsterDefeated(this.gameObject);
         }
