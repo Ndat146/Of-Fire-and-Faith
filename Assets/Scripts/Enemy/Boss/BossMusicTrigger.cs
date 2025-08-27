@@ -16,7 +16,7 @@ public class BossMusicTrigger : MonoBehaviour
     void Start()
     {
         // Tìm RoomManager (không cần type cụ thể)
-        roomManager = (Component)FindObjectOfType(Type.GetType("RoomManager"));
+        roomManager = (Component)FindFirstObjectByType(Type.GetType("RoomManager"));
         if (roomManager == null)
         {
             Debug.LogWarning("Không tìm thấy RoomManager!");
@@ -48,21 +48,16 @@ public class BossMusicTrigger : MonoBehaviour
         object roomData = currentRoomDataField.GetValue(roomManager);
         if (roomData == null) return;
 
-        // Lấy danh sách wave
-        var wavesField = roomData.GetType().GetField("waves");
-        if (wavesField == null) return;
+        // Lấy wave trigger từ RoomData
+        var waveTriggerField = roomData.GetType().GetField("waveIndexToTriggerBossMusic");
+        if (waveTriggerField == null) return;
 
-        var wavesList = wavesField.GetValue(roomData) as System.Collections.IList;
-        if (wavesList == null) return;
+        int waveTriggerIndex = (int)waveTriggerField.GetValue(roomData);
 
-        int totalWaves = wavesList.Count;
-
-        // Nếu đang ở wave cuối
-        if (currentWaveIndex == totalWaves - 1)
+        if (currentWaveIndex == waveTriggerIndex)
         {
-            Debug.Log("<color=red>Trigger nhạc Boss (wave cuối bắt đầu)</color>");
+            Debug.Log("<color=red>🎵 Trigger nhạc Boss ở wave chỉ định</color>");
 
-            // Gọi AudioManager.Instance.Play("Background Boss");
             object audioManagerInstance = instanceProp?.GetValue(null);
             stopMethod?.Invoke(audioManagerInstance, new object[] { "Background Main Menu" });
             playMethod?.Invoke(audioManagerInstance, new object[] { "Background Boss" });
@@ -70,4 +65,13 @@ public class BossMusicTrigger : MonoBehaviour
             hasPlayedBossMusic = true;
         }
     }
+
+    public void StopBossMusic()
+    {
+        object audioManagerInstance = instanceProp?.GetValue(null);
+        stopMethod?.Invoke(audioManagerInstance, new object[] { "Background Boss" });
+
+        Debug.Log("<color=orange>🎵 Boss music đã được tắt</color>");
+    }
+
 }
