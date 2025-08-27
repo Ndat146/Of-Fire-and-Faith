@@ -4,14 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="done">
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="fix bug logout">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/SRoll.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/SRoll.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Player/Joanna.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Player/Joanna.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Player.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Player.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Character Data/SkillData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Character Data/SkillData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/FrontHeavyAtk.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/FrontHeavyAtk.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/GreatHeal.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/GreatHeal.anim" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerMovement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerMovement.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,8 +41,11 @@
 }</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Assets/Data/Joanna/Joanna Progression.asset" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Data/Joanna/Skills/Dash.asset" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Prefabs/CharacterButton.prefab" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Prefabs/LeaderboardEntry.prefab" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Prefabs/Player/Joanna.prefab" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Prefabs/Player/Joanna.prefab" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scenes/Player.unity" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/AttackHitbox.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/HealthSystem.cs" root0="FORCE_HIGHLIGHTING" />
@@ -57,7 +57,6 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Database/CharacterManager.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Database/CharacterProgression.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Database/CharacterSelectionUI.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Scripts/Database/FirebaseDataManager.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Database/FirebaseDataManager.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Database/GameplaySkillUIController.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Database/LeaderboardEntry.cs" root0="FORCE_HIGHLIGHTING" />
@@ -82,21 +81,21 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "cuonglt-build-fixbuglogin",
-    "node.js.detected.package.eslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.build.unityPlugin",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;cuonglt-build-fixbuglogin&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.build.unityPlugin&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.1.3f1\Editor\Unity.exe" />
@@ -443,7 +442,23 @@
       <option name="project" value="LOCAL" />
       <updated>1756209143238</updated>
     </task>
-    <option name="localTasksCounter" value="34" />
+    <task id="LOCAL-00034" summary="fix dash trong build&#10;Lưu ý : chỉnh khoảng dash thấp xuống tại skilldata trong data">
+      <option name="closed" value="true" />
+      <created>1756216245660</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1756216245662</updated>
+    </task>
+    <task id="LOCAL-00035" summary="fix bug logout">
+      <option name="closed" value="true" />
+      <created>1756227459091</created>
+      <option name="number" value="00035" />
+      <option name="presentableId" value="LOCAL-00035" />
+      <option name="project" value="LOCAL" />
+      <updated>1756227459091</updated>
+    </task>
+    <option name="localTasksCounter" value="36" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -469,8 +484,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="BoD: Cast, Spell, Pivot," />
-    <MESSAGE value="4 Skill đã hoạt động nhưng chưa hoạt động" />
     <MESSAGE value="Refactor enemy spawning and wave management system" />
     <MESSAGE value="Knight new Attack" />
     <MESSAGE value="Add Skull Wolf" />
@@ -494,7 +507,9 @@
     <MESSAGE value="leaderboard done" />
     <MESSAGE value="leaderboard scrollview" />
     <MESSAGE value="done" />
-    <option name="LAST_COMMIT_MESSAGE" value="done" />
+    <MESSAGE value="fix dash trong build&#10;Lưu ý : chỉnh khoảng dash thấp xuống tại skilldata trong data" />
+    <MESSAGE value="fix bug logout" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix bug logout" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

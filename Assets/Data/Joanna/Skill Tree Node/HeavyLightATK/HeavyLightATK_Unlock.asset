@@ -22,4 +22,4 @@ MonoBehaviour:
   dependencies: []
   upgradeType: 0
   upgradeValue: 0
-  targetSkillData: {fileID: 0}
+  targetSkillData: {fileID: 11400000, guid: 2686fa363c292bc45a52b0666c197d0a, type: 2}

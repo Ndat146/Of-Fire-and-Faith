@@ -152,12 +152,25 @@ public class PlayerSpawner : MonoBehaviour
                             runtimeSkill.damageMultiplier += totalUpgradeValue;
                             break;
                         case SkillUpgradeType.CooldownReduction:
-                            runtimeSkill.cooldown = Mathf.Max(0.1f, runtimeSkill.cooldown - totalUpgradeValue);
+                            // Lưu ý: giảm hồi chiêu là phép trừ
+                            runtimeSkill.cooldown -= totalUpgradeValue;
                             break;
                         case SkillUpgradeType.HealAmount:
                             runtimeSkill.healAmount += (int)totalUpgradeValue;
                             break;
-                            // ... Thêm các case khác ...
+                        case SkillUpgradeType.BuffDuration:
+                            runtimeSkill.buffDuration += totalUpgradeValue;
+                            break;
+                        // ✨ CÁC CASE MỚI CHO DASH
+                        case SkillUpgradeType.DashSpeedIncrease:
+                            runtimeSkill.dashSpeed += totalUpgradeValue;
+                            break;
+                        case SkillUpgradeType.DashDurationIncrease:
+                            runtimeSkill.dashDuration += totalUpgradeValue;
+                            break;
+                        case SkillUpgradeType.AttackBuffMultiplier:
+                            runtimeSkill.attackBuffMultiplier += totalUpgradeValue;
+                            break;
                     }
                 }
             }

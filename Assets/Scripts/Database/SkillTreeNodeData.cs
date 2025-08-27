@@ -7,10 +7,11 @@ public enum SkillUpgradeType
     UnlockSkill,         // Chỉ dùng để mở khóa một kỹ năng mới
     DamageMultiplier,    // Tăng hệ số nhân sát thương
     CooldownReduction,   // Giảm thời gian hồi chiêu (giây)
-    KnockbackForce,      // Tăng lực đẩy lùi
     HealAmount,          // Tăng lượng máu hồi
     BuffDuration,        // Tăng thời gian hiệu lực của buff (giây)
-    AttackBuffMultiplier // Tăng hệ số nhân sức mạnh của buff tấn công
+    AttackBuffMultiplier, // Tăng hệ số nhân sức mạnh của buff tấn công
+    DashSpeedIncrease,    // Tăng tốc độ lướt
+    DashDurationIncrease  // Tăng thời gian lướt
 }
 
 [CreateAssetMenu(fileName = "NewSkillNode", menuName = "GameData/Skill Tree Node")]

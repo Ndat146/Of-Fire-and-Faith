@@ -14,12 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skillName: 
   animationTrigger: HolySlash
-  cooldown: 10
+  cooldown: 1
   damageMultiplier: 10
   hitboxIndex: 5
   knockbackForce: 10
+  knockbackAngle: 45
+  effectPrefab: {fileID: 0}
   projectilePrefab: {fileID: 0}
   projectileSpeed: 0
+  projectileLifetime: 3
+  behaviour: 0
   healAmount: 0
   attackBuffMultiplier: 0
   buffDuration: 0
+  slowMultiplier: 1
+  slowDuration: 0
+  dashSpeed: 0
+  dashDuration: 0

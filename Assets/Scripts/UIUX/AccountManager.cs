@@ -50,22 +50,35 @@ public class AccountManager : MonoBehaviour
     }
 
     // Hàm này sẽ được gọi bởi nút Đăng xuất
+    // File: AccountManager.cs
+
     public async void Logout()
     {
-        // 1. LƯU DỮ LIỆU TRƯỚC TIÊN
+        // 1. LƯU DỮ LIỆU
         Debug.Log("[Logout] Bắt đầu quá trình đăng xuất. Lưu dữ liệu trước...");
         if (FirebaseDataManager.Instance != null)
         {
-            // Đợi cho đến khi quá trình lưu hoàn tất
             await FirebaseDataManager.Instance.SavePlayerData();
         }
-        
+    
         // 2. ĐĂNG XUẤT KHỎI FIREBASE
         FirebaseAuth.DefaultInstance.SignOut();
         Debug.Log("[Logout] Người dùng đã đăng xuất khỏi Firebase.");
 
-        // 3. QUAY VỀ MÀN HÌNH ĐĂNG NHẬP
-        // Thay "Login" bằng tên scene đăng nhập của bạn
+        // ✨ 3. DỌN DẸP CÁC MANAGER CŨ
+        if (FirebaseDataManager.Instance != null)
+        {
+            Destroy(FirebaseDataManager.Instance.gameObject);
+            FirebaseDataManager.Instance.ResetInstance(); // Reset biến static
+        }
+        if (CharacterManager.Instance != null)
+        {
+            Destroy(CharacterManager.Instance.gameObject);
+            // Giả sử CharacterManager cũng có hàm ResetInstance()
+            // CharacterManager.Instance.ResetInstance(); 
+        }
+
+        // 4. QUAY VỀ MÀN HÌNH ĐĂNG NHẬP
         SceneManager.LoadScene("Login"); 
     }
 }

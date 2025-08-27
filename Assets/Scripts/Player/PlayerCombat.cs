@@ -63,6 +63,7 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
         PlayerInputManager.OnSkill1Pressed += UseProjectileSkill;
         PlayerInputManager.OnSkill2Pressed += UseHealSkill;
         PlayerInputManager.OnSkill3Pressed += UseBuffSkill;
+        PlayerInputManager.OnSkill4Pressed += HandleHolySlashInput;
         PlayerInputManager.OnDashPressed += HandleDashInput;
 
     }
@@ -74,8 +75,21 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
         PlayerInputManager.OnSkill1Pressed -= UseProjectileSkill;
         PlayerInputManager.OnSkill2Pressed -= UseHealSkill;
         PlayerInputManager.OnSkill3Pressed -= UseBuffSkill;
+        PlayerInputManager.OnSkill4Pressed -= HandleHolySlashInput;
         PlayerInputManager.OnDashPressed -= HandleDashInput;
 
+    }
+    private void HandleHolySlashInput()
+    {
+        if (holySlashSkill != null)
+        {
+            // Dùng hàm ExecuteSkill có sẵn, nó sẽ tự lo cooldown và animation
+            ExecuteSkill(holySlashSkill);
+        }
+        else
+        {
+            Debug.LogWarning("Chưa gán SkillData cho Holy Slash trong PlayerCombat!");
+        }
     }
     private void HandleDashInput()
     {
@@ -93,7 +107,15 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
         // Ra lệnh cho PlayerMovement thực hiện hành động
         movement.PerformDash(dashSkillData);
     }
-
+    public void AnimationEvent_ApplyHealEffect()
+    {
+        if (currentSkill != null && currentSkill.healAmount > 0 && healthSystem != null)
+        {
+            healthSystem.Heal(currentSkill.healAmount);
+            Debug.Log($"<color=green>Player đã hồi {currentSkill.healAmount} máu!</color>");
+            // Bạn có thể thêm hiệu ứng hồi máu ở đây
+        }
+    }
     public void SetRuntimeSkills(Dictionary<SkillData, SkillData> runtimeSkills)
     {
         Debug.Log("PlayerCombat nhận và áp dụng các kỹ năng đã nâng cấp.");
