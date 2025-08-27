@@ -69,12 +69,23 @@ public class MobileControlManager : MonoBehaviour
             }
         }
     }
+    public void OpenPausePanel()
+    {
+        pausePanel.SetActive(true);
+        canvasSetting.SetActive(false); // Đảm bảo panel setting tắt
+        editModeUIPanel.SetActive(false);
+        SetGameplayControlsInteractable(false);
+        Time.timeScale = 0f;
+        PlayerInputManager.isInputEnabled = false;
+    }
     public void ResumeGame()
     {
         pausePanel.SetActive(false);
         Time.timeScale = 1f;
-        PlayerInputManager.isInputEnabled = true;
+        PlayerInputManager.isInputEnabled = true; 
+        if (canvasSetting != null) canvasSetting.SetActive(false);
 
+       
         // <<< SỬA LỖI NẰM Ở ĐÂY: KÍCH HOẠT LẠI CÁC NÚT GAMEPLAY >>>
         SetGameplayControlsInteractable(true);
     }
@@ -102,36 +113,48 @@ public class MobileControlManager : MonoBehaviour
     public void OpenSettingsPanel()
     {
         pausePanel.SetActive(false);
-        settingsPanel.SetActive(true);
+        canvasSetting.SetActive(true); // <<< BẬT PANEL CHA
+        settingsPanel.SetActive(true); // Bật panel con
     }
-    public void SaveLayout()
+    public void SaveLayoutAndReturn()
+    {
+        // 1. Thực hiện logic lưu vị trí các nút
+        string json = JsonUtility.ToJson(CreateLayoutData());
+        PlayerPrefs.SetString("MobileLayout", json);
+        PlayerPrefs.Save();
+        Debug.Log("Layout Saved!");
+          canvasSetting.SetActive(true);
+        settingsPanel.SetActive(true);
+        // 2. Sau khi lưu, gọi hàm để quay lại panel setting
+        ExitEditModeAndReturnToSettings();
+    }
+    private LayoutData CreateLayoutData()
     {
         LayoutData layoutData = new LayoutData();
         foreach (var button in controlButtons)
         {
-            layoutData.buttonPositions.Add(new ButtonPositionData
+            if (button != null && !string.IsNullOrEmpty(button.buttonId))
             {
-                id = button.buttonId,
-                position = button.GetComponent<RectTransform>().anchoredPosition
-            });
+                layoutData.buttonPositions.Add(new ButtonPositionData
+                {
+                    id = button.buttonId,
+                    position = button.GetComponent<RectTransform>().anchoredPosition
+                });
+            }
         }
-
-        string json = JsonUtility.ToJson(layoutData);
-        PlayerPrefs.SetString(LAYOUT_PREFS_KEY, json);
-        PlayerPrefs.Save();
-
-        Debug.Log("Layout Saved!");
-
-        // Sau khi lưu, đóng tất cả và quay lại game
-        ExitEditModeAndReturnToSettings(); // << THAY HÀM ExitEditMode() BẰNG HÀM NÀY
+        return layoutData;
     }
     public void ExitEditModeAndReturnToSettings()
     {
         IsInEditMode = false;
         editModeUIPanel.SetActive(false);
         SetButtonsDraggable(false);
-        SetGameplayControlsInteractable(false); // Tắt đi vì đang ở trong menu
-        settingsPanel.SetActive(true); // Quay lại panel setting
+        SetGameplayControlsInteractable(false);
+
+        // <<< SỬA LỖI NẰM Ở ĐÂY >>>
+        // Đảm bảo cả đối tượng cha và panel con đều được bật
+        canvasSetting.SetActive(true);
+        settingsPanel.SetActive(true);
     }
     private void AnimatePanel(GameObject panel, bool show)
     {
@@ -226,6 +249,13 @@ public class MobileControlManager : MonoBehaviour
         activeSettingsPanel = panelAudio;
     }
 
+    public void PlayClickSound()
+
+    {
+
+        AudioManager.Instance.Play_UIClick();
+
+    }
     // Hàm mở panel Graphics
     public void ShowGraphicsSettings()
     {
@@ -259,7 +289,7 @@ public class MobileControlManager : MonoBehaviour
     }
     public void BackToPausePanel()
     {
-        settingsPanel.SetActive(false);
+        canvasSetting.SetActive(false); // <<< TẮT PANEL CHA
         pausePanel.SetActive(true);
     }
     public void BackToDetailSettingsPanel()
@@ -349,13 +379,7 @@ public class MobileControlManager : MonoBehaviour
             gameplayControlsCanvasGroup.blocksRaycasts = true;
         }
     }
-    //public void BackToMainSettingsPanel()
-    //{
-    //    panelAudio.SetActive(false);
-    //    panelGraphics.SetActive(false);
-    //    panelCustom.SetActive(false);
-    //    settingsPopupPanel.SetActive(true);
-    //}
+
     public void OnApplySettingsClicked()
     {
         // Kiểm tra xem panel nào đang hoạt động để gọi hàm lưu tương ứng
