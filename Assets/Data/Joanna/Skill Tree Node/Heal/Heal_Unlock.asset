@@ -15,7 +15,7 @@ MonoBehaviour:
   nodeId: heal
   skillName: "B\u1ED1 m\xE0y h\u1ED3i m\xE1u"
   description: "T\u0103ng 15% l\u01B0\u1EE3ng m\xE1u h\u1ED3i t\u1EEB k\u1EF9 n\u0103ng."
-  icon: {fileID: 0}
+  icon: {fileID: -8836685135467796054, guid: 6df40dde54872914bb103f1fb92584a5, type: 3}
   requiredCharacterLevel: 3
   skillPointCost: 1
   maxLevel: 1

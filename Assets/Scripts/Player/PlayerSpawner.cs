@@ -146,7 +146,19 @@ public class PlayerSpawner : MonoBehaviour
                 {
                     var runtimeSkill = runtimeSkills[targetBaseSkill];
                     float totalUpgradeValue = level * nodeData.upgradeValue;
-                    // ... switch case cho các loại upgrade ...
+                    switch (nodeData.upgradeType)
+                    {
+                        case SkillUpgradeType.DamageMultiplier:
+                            runtimeSkill.damageMultiplier += totalUpgradeValue;
+                            break;
+                        case SkillUpgradeType.CooldownReduction:
+                            runtimeSkill.cooldown = Mathf.Max(0.1f, runtimeSkill.cooldown - totalUpgradeValue);
+                            break;
+                        case SkillUpgradeType.HealAmount:
+                            runtimeSkill.healAmount += (int)totalUpgradeValue;
+                            break;
+                            // ... Thêm các case khác ...
+                    }
                 }
             }
         }

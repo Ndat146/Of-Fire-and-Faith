@@ -10,8 +10,15 @@ public class SplashController : MonoBehaviour
     public string loginSceneName = "Login";
     public string mainMenuSceneName = "MainMenu";
 
+    [Header("Settings")]
+    [Tooltip("Thời gian tối thiểu (tính bằng giây) mà màn hình Splash sẽ hiển thị.")]
+    [SerializeField] private float minimumSplashDuration = 3f; // Mặc định là 3 giây
+
     async void Start()
     {
+        // --- THÊM MỚI ---
+        // Ghi lại thời điểm bắt đầu
+        float startTime = Time.time;
         // 1. Đợi Firebase sẵn sàng
         var dependencyStatus = await FirebaseApp.CheckAndFixDependenciesAsync();
         if (dependencyStatus != DependencyStatus.Available)
@@ -23,7 +30,14 @@ public class SplashController : MonoBehaviour
         }
 
         FirebaseAuth auth = FirebaseAuth.DefaultInstance;
-
+        // --- THÊM MỚI ---
+        // Đảm bảo thời gian chờ tối thiểu
+        float elapsedTime = Time.time - startTime;
+        if (elapsedTime < minimumSplashDuration)
+        {
+            // Chờ thêm khoảng thời gian còn lại
+            await Task.Delay((int)((minimumSplashDuration - elapsedTime) * 1000));
+        }
         // 2. Kiểm tra xem đã có người dùng đăng nhập từ phiên trước chưa
         if (auth.CurrentUser != null)
         {

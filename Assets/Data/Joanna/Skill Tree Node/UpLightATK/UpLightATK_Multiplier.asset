@@ -15,7 +15,7 @@ MonoBehaviour:
   nodeId: up_light_atk
   skillName: Up Light Attack
   description: "ch\xE9mmmmm"
-  icon: {fileID: 0}
+  icon: {fileID: -2559011665604947912, guid: 92c00f09f7e1059479d5a7f2f0dfa9c6, type: 3}
   requiredCharacterLevel: 0
   skillPointCost: 1
   maxLevel: 10
