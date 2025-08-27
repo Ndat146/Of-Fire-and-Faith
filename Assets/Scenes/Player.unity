@@ -1823,7 +1823,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelRoomPrefabs:
-  - {fileID: 1901113806096885105, guid: 5409d0e0db124444c88839d70b8cb460, type: 3}
+  - {fileID: 8328430313940615944, guid: 50592ab9c54441b4ab7dbb115b6e11a2, type: 3}
   roomSpawnAnchor: {fileID: 1808646405}
 --- !u!4 &517242921
 Transform:
