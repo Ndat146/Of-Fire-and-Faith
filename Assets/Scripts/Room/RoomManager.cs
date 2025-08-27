@@ -174,6 +174,10 @@ public class RoomManager : MonoBehaviour
     {
         if (!isRoomActive) return;
         isRoomActive = false;
+        // 🎵 Tắt nhạc boss nếu BossMusicTrigger đang tồn tại
+        BossMusicTrigger musicTrigger = FindFirstObjectByType<BossMusicTrigger>();
+        musicTrigger?.StopBossMusic();
+
         Debug.Log($"<color=yellow>PHÒNG HOÀN THÀNH!</color>");
         OnRoomCompleted?.Invoke();
     }
