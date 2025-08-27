@@ -35,6 +35,22 @@
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Player.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Player.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ProjectSettings/AndroidResolverDependencies.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/AndroidResolverDependencies.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ProjectSettings/GvhProjectSettings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/GvhProjectSettings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Attack 1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Attack 1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Button.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Button.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Dash (2).png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Dash (2).png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Heavyatk.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Heavyatk.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Hp 1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Hp 1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Score.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Score.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Skill1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Skill1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Skill3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Skill3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Speed.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Speed.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Unlti.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Unlti.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/lightatk.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/lightatk.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/skill2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/skill2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/uplightatk.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/uplightatk.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Maps/Room Arc 1.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Maps/Room Arc 1.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Map Drawer.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Map Drawer.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Player.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Player.unity" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -114,6 +130,19 @@
     "RunOnceActivity.git.unshallow": "true",
     "dart.analysis.tool.window.visible": "false",
     "git-widget-placeholder": "Dev",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.build.unityPlugin",
+    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "dart.analysis.tool.window.visible": "false",
+    "git-widget-placeholder": "Map",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
