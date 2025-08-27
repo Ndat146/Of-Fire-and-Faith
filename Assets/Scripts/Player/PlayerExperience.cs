@@ -19,10 +19,10 @@ public class PlayerExperience : MonoBehaviour
     private Slider expBar; // Tìm động ExpBarSlider
     private TextMeshProUGUI levelText; // Tìm động Level
 
-    // Danh sách 5 skill cố định
+    // Danh sách 5 skill
     private List<string> allSkills = new List<string>
     {
-        "Quick cut (Chém nhanh)",
+        "Hyperemia (Tăng lượng máu)",
         "Heal (Hồi máu)",
         "Speed Boost (Tăng tốc độ)",
         "Increase damage (Tăng sát thương)",
@@ -45,6 +45,19 @@ public class PlayerExperience : MonoBehaviour
         // Kiểm tra các tham chiếu kéo thả
         if (playerPrefab == null) Debug.LogError("playerPrefab chưa được gán! Vui lòng kéo thả prefab Player từ Project vào trường playerPrefab trong Inspector của " + gameObject.name);
         if (skillPanel == null) Debug.LogError("skillPanel chưa được gán! Vui lòng kéo thả GameObject 'SkillPanel111' từ Scene vào trường skillPanel trong Inspector của " + gameObject.name);
+        else
+        {
+            // Đặt RectTransform cố định để đảm bảo hiển thị
+            var rectTransform = skillPanel.GetComponent<RectTransform>();
+            rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
+            rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+            rectTransform.anchoredPosition = Vector2.zero;
+            rectTransform.sizeDelta = new Vector2(400, 300);
+            rectTransform.localScale = Vector3.one;
+            Debug.Log($"SkillPanel111 ban đầu: active = {skillPanel.activeSelf}, position = {rectTransform.anchoredPosition}, scale = {rectTransform.localScale}, size = {rectTransform.sizeDelta}");
+            skillPanel.SetActive(false);
+        }
+
         if (skillButtons == null || skillButtons.Length < 3)
         {
             Debug.LogError($"skillButtons cần ít nhất 3 Button, chỉ tìm thấy {(skillButtons != null ? skillButtons.Length : 0)}! Vui lòng kéo thả 3 Button từ SkillPanel111 vào trường skillButtons trong Inspector của " + gameObject.name);
@@ -52,7 +65,6 @@ public class PlayerExperience : MonoBehaviour
         else
         {
             Debug.Log($"Tìm thấy {skillButtons.Length} Button trong skillButtons: {string.Join(", ", skillButtons.Select(b => b.name))}");
-            // Kiểm tra TextMeshProUGUI của Button
             for (int i = 0; i < skillButtons.Length; i++)
             {
                 var textComponent = skillButtons[i].GetComponentInChildren<TextMeshProUGUI>(true);
@@ -63,23 +75,15 @@ public class PlayerExperience : MonoBehaviour
             }
         }
 
-        // Kiểm tra trạng thái ban đầu của skillPanel
-        if (skillPanel != null)
-        {
-            Debug.Log($"SkillPanel ban đầu: active = {skillPanel.activeSelf}, position = {skillPanel.GetComponent<RectTransform>().anchoredPosition}, scale = {skillPanel.transform.localScale}");
-            skillPanel.SetActive(false);
-        }
-
         UpdateUI();
     }
 
     [System.Obsolete]
     private void Update()
     {
-        // Tìm instance Player nếu chưa có
         if (playerInstance == null && playerPrefab != null)
         {
-            playerInstance = FindObjectOfType<PlayerCombat>()?.gameObject; // Giả sử Player có PlayerCombat
+            playerInstance = FindObjectOfType<PlayerCombat>()?.gameObject;
             if (playerInstance == null)
             {
                 Debug.LogWarning("Không tìm thấy instance Player trong Scene! Đảm bảo Player đã được spawn từ prefab.");
@@ -111,9 +115,7 @@ public class PlayerExperience : MonoBehaviour
         expToNextLevel += 50;
         Debug.Log($"Player lên cấp {level}, currentExp = {currentExp}, expToNextLevel = {expToNextLevel}");
 
-        // Hiển thị bảng skill
         ShowSkillSelection();
-
         UpdateUI();
     }
 
@@ -121,10 +123,9 @@ public class PlayerExperience : MonoBehaviour
     {
         Debug.Log("ShowSkillSelection được gọi");
 
-        // Kiểm tra skillPanel và skillButtons
         if (skillPanel == null)
         {
-            Debug.LogError("skillPanel chưa được gán! Vui lòng kéo thả GameObject 'SkillPanel' từ Scene vào trường skillPanel trong Inspector của " + gameObject.name);
+            Debug.LogError("skillPanel chưa được gán! Vui lòng kéo thả GameObject 'SkillPanel111' từ Scene vào trường skillPanel trong Inspector của " + gameObject.name);
             return;
         }
         if (skillButtons == null || skillButtons.Length < 3)
@@ -133,34 +134,29 @@ public class PlayerExperience : MonoBehaviour
             return;
         }
 
-        // Chọn ngẫu nhiên 3 skill
         selectedSkills = GetRandomSkills(3);
         Debug.Log($"Chọn 3 skill: {string.Join(", ", selectedSkills)}");
 
-        // Hiển thị panel và cập nhật Button
         skillPanel.SetActive(true);
-        Debug.Log($"SkillPanel được bật: active = {skillPanel.activeSelf}, position = {skillPanel.GetComponent<RectTransform>().anchoredPosition}, scale = {skillPanel.transform.localScale}");
+        Debug.Log($"SkillPanel111 được bật: active = {skillPanel.activeSelf}, position = {skillPanel.GetComponent<RectTransform>().anchoredPosition}, scale = {skillPanel.transform.localScale}");
 
         for (int i = 0; i < skillButtons.Length && i < selectedSkills.Count; i++)
         {
-            int index = i; // Lưu index cho lambda
+            int index = i;
             var textComponent = skillButtons[i].GetComponentInChildren<TextMeshProUGUI>(true);
             if (textComponent != null)
             {
-                textComponent.text = selectedSkills[i]; // Cập nhật text
+                textComponent.text = selectedSkills[i];
                 Debug.Log($"Button {skillButtons[i].name} hiển thị skill: {selectedSkills[i]}, active = {skillButtons[i].gameObject.activeSelf}");
             }
             else
             {
                 Debug.LogWarning($"Button {skillButtons[i].name} không có TextMeshProUGUI! Vui lòng thêm TextMeshProUGUI vào Button.");
             }
-            skillButtons[i].onClick.RemoveAllListeners(); // Xóa listener cũ
-            skillButtons[i].onClick.AddListener(() => SelectSkill(index)); // Gắn sự kiện
+            skillButtons[i].onClick.RemoveAllListeners();
+            skillButtons[i].onClick.AddListener(() => SelectSkill(index));
             Debug.Log($"Gắn sự kiện OnClick cho Button {skillButtons[i].name}");
         }
-
-        // Tùy chọn: Dừng game
-        // Time.timeScale = 0;
     }
 
     private List<string> GetRandomSkills(int count)
@@ -175,32 +171,70 @@ public class PlayerExperience : MonoBehaviour
         string chosenSkill = selectedSkills[skillIndex];
         Debug.Log($"Chọn skill: {chosenSkill}");
 
-        // Xử lý effect của skill
+        if (playerInstance == null)
+        {
+            Debug.LogWarning("playerInstance là null! Không thể áp dụng skill. Đảm bảo Player đã được spawn.");
+            CloseSkillPanel();
+            return;
+        }
+
+        PlayerCombat combat = playerInstance.GetComponent<PlayerCombat>();
+        PlayerMovement movement = playerInstance.GetComponent<PlayerMovement>();
+        HealthSystem health = playerInstance.GetComponent<HealthSystem>();
+
+        if (combat == null)
+        {
+            Debug.LogWarning("Player không có PlayerCombat component! Một số skill sẽ không hoạt động.");
+        }
+        if (movement == null)
+        {
+            Debug.LogWarning("Player không có PlayerMovement component! Một số skill sẽ không hoạt động.");
+        }
+        if (health == null)
+        {
+            Debug.LogWarning("Player không có HealthSystem component! Skill Heal sẽ không hoạt động.");
+        }
+
         switch (chosenSkill)
         {
-            case "Quick cut (Chém nhanh)":
-                Debug.Log("TChém nhanh!");
+            case "Hyperemia (Tăng lượng máu)":
+                if (health != null)
+                {
+                    int newMaxHealth = health.GetMaxHealth() + 50; // Tăng maxHealth thêm 50
+                    health.SetMaxHealth(newMaxHealth); // Cập nhật maxHealth mà không reset currentHealth
+                    Debug.Log($"Hyperemia: Tăng maxHealth lên {newMaxHealth}, currentHealth vẫn là {health.currentHealth}");
+                }
                 break;
             case "Heal (Hồi máu)":
-                Debug.Log("Hồi 50 HP!");
+                if (health != null)
+                {
+                    health.Heal(50); // Hồi 50 HP
+                    Debug.Log("Heal: Hồi 50 HP");
+                }
                 break;
             case "Speed Boost (Tăng tốc độ)":
-                if (playerInstance != null)
+                if (movement != null)
                 {
-                    var combat = playerInstance.GetComponent<PlayerCombat>();
-                    if (combat != null) combat.moveSpeed += 2f; // Giả sử PlayerCombat có moveSpeed
-                    else Debug.LogWarning("Player không có PlayerCombat component!");
+                    movement.runSpeed += 2f; // Tăng tốc độ di chuyển
+                    Debug.Log($"Speed Boost: runSpeed tăng lên {movement.runSpeed}");
                 }
                 break;
             case "Increase damage (Tăng sát thương)":
-                Debug.Log("Tăng sát thương!");
+                if (combat != null)
+                {
+                    combat.stats.baseAttackDamage += 10; // Tăng 10 sát thương
+                    Debug.Log($"Increase damage: baseAttackDamage tăng lên {combat.stats.baseAttackDamage}");
+                }
                 break;
             case "Double Jump (Nhảy đôi)":
-                Debug.Log("Kích hoạt nhảy đôi!");
+                if (movement != null)
+                {
+                    movement.SetMaxJumpCount(2); // Cho phép nhảy đôi
+                    Debug.Log("Double Jump: Kích hoạt nhảy đôi");
+                }
                 break;
         }
 
-        // Đóng panel sau khi chọn
         CloseSkillPanel();
     }
 
@@ -209,8 +243,7 @@ public class PlayerExperience : MonoBehaviour
         if (skillPanel != null)
         {
             skillPanel.SetActive(false);
-            Debug.Log($"SkillPanel được tắt: active = {skillPanel.activeSelf}");
-            // Time.timeScale = 1; // Nếu bạn dừng time
+            Debug.Log($"SkillPanel111 được tắt: active = {skillPanel.activeSelf}");
         }
     }
 
