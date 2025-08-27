@@ -19,9 +19,9 @@ public class UsernameController : MonoBehaviour
         string username = nameInputField.text.Trim();
 
         // Kiểm tra tên hợp lệ (ví dụ: không trống và dài 3-15 ký tự)
-        if (string.IsNullOrEmpty(username) || username.Length < 3 || username.Length > 15)
+        if (string.IsNullOrEmpty(username) || username.Length < 3 || username.Length > 36)
         {
-            statusText.text = "Tên phải từ 3-15 ký tự.";
+            statusText.text = "Tên phải từ 3-18 ký tự.";
             return;
         }
 

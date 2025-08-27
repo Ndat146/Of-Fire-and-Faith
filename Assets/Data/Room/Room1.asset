@@ -19,28 +19,14 @@ MonoBehaviour:
     - monsterData: {fileID: 11400000, guid: 4fdd3a2e90335df41a084161ac4ec451, type: 2}
       minCount: 1
       maxCount: 2
-  - waveName: arcane archer
+  - waveName: axion
     monstersInWave:
-    - monsterData: {fileID: 11400000, guid: 657964ac794547949b6d81bfdfed5230, type: 2}
+    - monsterData: {fileID: 11400000, guid: d2f1f005e6434154b8a8aa221b1c4868, type: 2}
       minCount: 1
       maxCount: 2
-  - waveName: Bod
+  - waveName: axion
     monstersInWave:
-    - monsterData: {fileID: 11400000, guid: b0ca86a4e9af44540a1d681849fc3f6f, type: 2}
+    - monsterData: {fileID: 11400000, guid: 8f5e474406ca5c740b456d440cddb2eb, type: 2}
       minCount: 1
       maxCount: 2
-  - waveName: flying demon
-    monstersInWave:
-    - monsterData: {fileID: 11400000, guid: cf20f8dd5cefdad458a56059edc6db31, type: 2}
-      minCount: 1
-      maxCount: 2
-  - waveName: knight
-    monstersInWave:
-    - monsterData: {fileID: 11400000, guid: 9a5d729a7c096d7438ccbb1f69e2796d, type: 2}
-      minCount: 1
-      maxCount: 2
-  - waveName: Neggromancer
-    monstersInWave:
-    - monsterData: {fileID: 11400000, guid: 20a6a7c18fed4194eb174166ddb79eb7, type: 2}
-      minCount: 1
-      maxCount: 2
+  waveIndexToTriggerBossMusic: 1
