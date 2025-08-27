@@ -6,9 +6,35 @@
   <component name="ChangeListManager">
     <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="fix bug logout">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/FrontHeavyAtk.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/FrontHeavyAtk.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/GreatHeal.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/GreatHeal.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerCombat.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/001.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/001.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/002.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/002.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/003.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/003.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/004 1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/004 1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/005.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/005.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/006.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/006.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/007.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/007.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/008.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/008.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/009.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/009.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/010.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Fire_Ball/010.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Attack 1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Attack 1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Button.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Button.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Dash (2).png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Dash (2).png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Heavyatk.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Heavyatk.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Hp 1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Hp 1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Score.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Score.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Skill1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Skill1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Skill3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Skill3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Speed.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Speed.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Unlti.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/Unlti.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/lightatk.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/lightatk.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/skill2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/skill2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Sprite/uplightatk.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Sprite/uplightatk.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Room/Room1 1.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Room/Room1 1.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GeneratedLocalRepo.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GeneratedLocalRepo.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Impaler/Impaler.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Impaler/Impaler.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Player.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Player.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/AndroidResolverDependencies.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/AndroidResolverDependencies.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/GvhProjectSettings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/GvhProjectSettings.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -18,7 +44,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="Dev" />
+        <entry key="$PROJECT_DIR$" value="e68453f7cbac21e813671d0302e7335dc4db2ae2" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -81,21 +107,21 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;cuonglt-build-fixbuglogin&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.build.unityPlugin&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "dart.analysis.tool.window.visible": "false",
+    "git-widget-placeholder": "Dev",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.build.unityPlugin",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.1.3f1\Editor\Unity.exe" />
@@ -103,10 +129,6 @@
       <option name="WORKING_DIRECTORY" value="C:\Users\mineh\RiderProjects\ga-08_datn" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="USE_EXTERNAL_CONSOLE" value="0" />
-      <option name="ENV_FILE_PATHS" value="" />
-      <option name="REDIRECT_INPUT_PATH" value="" />
-      <option name="PTY_MODE" value="Auto" />
-      <option name="MIXED_MODE_DEBUG" value="0" />
       <method v="2" />
     </configuration>
     <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
@@ -115,10 +137,6 @@
       <option name="WORKING_DIRECTORY" value="C:\Users\mineh\RiderProjects\ga-08_datn" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="USE_EXTERNAL_CONSOLE" value="0" />
-      <option name="ENV_FILE_PATHS" value="" />
-      <option name="REDIRECT_INPUT_PATH" value="" />
-      <option name="PTY_MODE" value="Auto" />
-      <option name="MIXED_MODE_DEBUG" value="0" />
       <method v="2" />
     </configuration>
     <configuration name="Attach to Unity Editor &amp; Play" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="UNITY_ATTACH_AND_PLAY" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost">
@@ -132,7 +150,6 @@
       <option name="selectedOptions">
         <list />
       </option>
-      <option name="useMixedMode" value="false" />
       <method v="2" />
     </configuration>
     <configuration name="Attach to Unity Editor" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="Unity Debug" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost">
@@ -146,7 +163,6 @@
       <option name="selectedOptions">
         <list />
       </option>
-      <option name="useMixedMode" value="false" />
       <method v="2" />
     </configuration>
     <configuration name="Attach to Device" type="UnityDevicePlayer" factoryName="UnityAttachToDevicePlayer">

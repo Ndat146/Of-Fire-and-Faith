@@ -2047,6 +2047,9 @@ MonoBehaviour:
   canAttackByRange: 0
   moveSpeed: 4
   attackRange: 2
+  roomManager: {fileID: 0}
+  scoreToGive: 0
+  goldToGive: 0
   impalerSkills:
   - {fileID: 11400000, guid: f69e93498e06f254fbe06f76d6fcf871, type: 2}
   - {fileID: 11400000, guid: e74821a5c283e8246a45eea325b4cb94, type: 2}
