@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3016439865649374096}
   - component: {fileID: 5766796301484562562}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Slider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -100,7 +100,7 @@ GameObject:
   - component: {fileID: 366414541646166378}
   - component: {fileID: 3685478129893260746}
   - component: {fileID: 926721499711461523}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 7 - 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -298,7 +298,7 @@ GameObject:
   - component: {fileID: 7468166687073138363}
   - component: {fileID: 6104429713341618794}
   - component: {fileID: 675722334458005979}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 3 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -407,7 +407,7 @@ GameObject:
   - component: {fileID: 9124093711602570153}
   - component: {fileID: 8773501000093740853}
   - component: {fileID: 8598405123356447167}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 1 - 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505,7 +505,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5822807504923755337}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -543,7 +543,7 @@ GameObject:
   - component: {fileID: 5788777906463928265}
   - component: {fileID: 2554092993004275820}
   - component: {fileID: 9045565224118805242}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 1 - 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -634,7 +634,7 @@ GameObject:
   - component: {fileID: 1725787218565903894}
   - component: {fileID: 9002165613419566625}
   - component: {fileID: 266746246810668330}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 4 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -736,7 +736,7 @@ GameObject:
   - component: {fileID: 5695882347891802290}
   - component: {fileID: 4672147837070319767}
   - component: {fileID: 4000119842398668383}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 2 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -845,7 +845,7 @@ GameObject:
   - component: {fileID: 1965372518946563371}
   - component: {fileID: 8505624202139336982}
   - component: {fileID: 83926387822997801}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 7 - 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -965,7 +965,7 @@ GameObject:
   - component: {fileID: 7975542452275059674}
   - component: {fileID: 3978905848896039904}
   - component: {fileID: 5662734192210995581}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 5 - 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1075,7 +1075,7 @@ GameObject:
   - component: {fileID: 7874850597197718817}
   - component: {fileID: 1282265596122473227}
   - component: {fileID: 3588912891187776887}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1179,7 +1179,7 @@ GameObject:
   - component: {fileID: 797259965719903263}
   - component: {fileID: 2453122973003531719}
   - component: {fileID: 5502395070011592121}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1281,7 +1281,7 @@ GameObject:
   - component: {fileID: 6071738576121268250}
   - component: {fileID: 8113582427758933961}
   - component: {fileID: 3698297187145239962}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1357,7 +1357,7 @@ GameObject:
   - component: {fileID: 4550776219291489748}
   - component: {fileID: 2334332876093661057}
   - component: {fileID: 605335326129501480}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 5 -2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1517,7 +1517,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5441319619530112484}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Point
   m_TagString: Untagged
   m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
@@ -1550,7 +1550,7 @@ GameObject:
   - component: {fileID: 1295212037279644991}
   - component: {fileID: 1665732924023203615}
   - component: {fileID: 438188805754253981}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 5 - 1 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1665,7 +1665,7 @@ GameObject:
   - component: {fileID: 2977821037949991081}
   - component: {fileID: 5623819796905342194}
   - component: {fileID: 2916466781095972419}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 4 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1769,7 +1769,7 @@ GameObject:
   - component: {fileID: 397469106517215336}
   - component: {fileID: 5071240960743644584}
   - component: {fileID: 2767490087852613887}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 7 - 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2156,7 +2156,7 @@ GameObject:
   - component: {fileID: 1839695916275473441}
   - component: {fileID: 107443535628448705}
   - component: {fileID: 2947326447304353760}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2258,7 +2258,7 @@ GameObject:
   - component: {fileID: 7220534623591394869}
   - component: {fileID: 2574739955411275310}
   - component: {fileID: 5212689629870591456}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 1 - 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2351,7 +2351,7 @@ GameObject:
   - component: {fileID: 3799223148303133090}
   - component: {fileID: 7150819967083250450}
   - component: {fileID: 7993704122594009674}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2465,7 +2465,7 @@ GameObject:
   - component: {fileID: 8188671088404969821}
   - component: {fileID: 4828529128904136061}
   - component: {fileID: 3028504979122750583}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 3 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2580,7 +2580,7 @@ GameObject:
   - component: {fileID: 3955805071388161238}
   - component: {fileID: 861708136238458339}
   - component: {fileID: 1751101895082073918}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack 3 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2681,7 +2681,7 @@ GameObject:
   - component: {fileID: 4235445316583132865}
   - component: {fileID: 8792230003815850831}
   - component: {fileID: 8081192247415230667}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
