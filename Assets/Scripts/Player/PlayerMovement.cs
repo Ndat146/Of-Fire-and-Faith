@@ -6,7 +6,6 @@ using UnityEngine.EventSystems;
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Animator))]
 [RequireComponent(typeof(PlayerCombat))]
-
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement Settings")]
@@ -29,18 +28,21 @@ public class PlayerMovement : MonoBehaviour
     private bool canMove = true; 
     private bool isSpawning = false;
 
+    // ✨ MỚI: Biến cho Double Jump
+    private int jumpCount = 1;
+    private int maxJumpCount = 1; // Mặc định 1, tăng lên 2 cho Double Jump
+
     // ✨ MỚI: Biến để lưu chỉ số layer của Player và Enemy
     private int playerLayer;
     private int enemyLayerIndex;
     private List<Collider2D> hurtboxColliders = new List<Collider2D>();
-
     
     // private UIMovementButton leftButton;
     // private UIMovementButton rightButton;
     //audio
     public AudioSource footstepSource;
     
-    private float originalRunSpeed; // ✨ THÊM MỚI: Để lưu tốc độ gốc
+    private float originalRunSpeed; // ✨ Lưu tốc độ gốc
     private Coroutine slowCoroutine;
     
     [Header("Controls")]
@@ -55,7 +57,6 @@ public class PlayerMovement : MonoBehaviour
         originalRunSpeed = runSpeed;
         
         playerLayer = gameObject.layer;
-        // Chuyển đổi LayerMask thành một chỉ số layer đơn lẻ
         foreach (var hurtbox in GetComponentsInChildren<Hurtbox>())
         {
             hurtboxColliders.Add(hurtbox.GetComponent<Collider2D>());
@@ -97,7 +98,6 @@ public class PlayerMovement : MonoBehaviour
 
             if (keyboardInput != 0)
             {
-                // Nếu có nhấn phím, dùng giá trị từ bàn phím
                 moveInput = keyboardInput;
                 if (moveInput > 0 && !isFacingRight) Flip();
                 else if (moveInput < 0 && isFacingRight) Flip();
@@ -134,32 +134,30 @@ public class PlayerMovement : MonoBehaviour
         HandleFootstepSounds();
         UpdateAnimatorParameters();
     }
+
     private void HandleFootstepSounds()
     {
-        // Nếu người chơi đang di chuyển trên mặt đất
         if (moveInput != 0 && isGrounded)
         {
-            // và nếu âm thanh chưa được phát, thì hãy phát nó
             if (footstepSource != null && !footstepSource.isPlaying)
             {
                 footstepSource.Play();
             }
         }
-        // Ngược lại (nếu người chơi đứng yên hoặc đang nhảy)
         else
         {
-            // và nếu âm thanh đang phát, thì hãy tắt nó đi
             if (footstepSource != null && footstepSource.isPlaying)
             {
                 footstepSource.Stop();
             }
         }
     }
+
     void FixedUpdate()
     {
-        if (isDashing || combat.IsDead) // Không cần check canMove ở đây nữa
+        if (isDashing || combat.IsDead)
         {
-            if(!isDashing) rb.linearVelocity = new Vector2(0, rb.linearVelocity.y); 
+            if (!isDashing) rb.linearVelocity = new Vector2(0, rb.linearVelocity.y); 
             return;
         }
 
@@ -167,31 +165,18 @@ public class PlayerMovement : MonoBehaviour
         Vector2 checkPosition = (Vector2)transform.position + groundCheckOffset;
         isGrounded = Physics2D.OverlapCircle(checkPosition, groundCheckRadius, groundLayer);
 
-        // ✨ LOGIC QUAN TRỌNG NHẤT NẰM Ở ĐÂY
-        // Nếu trước đó đang ở trên không, và bây giờ vừa chạm đất
         if (!wasGrounded && isGrounded)
         {
-            // Kiểm tra xem có phải là lần đáp đất ĐẶC BIỆT không
             if (isSpawning)
             {
-                // Kích hoạt animation đáp đất đặc biệt
                 anim.SetTrigger("SpawnLand");
-            
-                // Mở khóa di chuyển sau khi đáp đất
                 LockMovement(false);
-
-                // Reset cờ để lần sau sẽ là đáp đất bình thường
                 isSpawning = false;
             }
-            else
-            {
-                // Đây là những lần đáp đất bình thường sau này (từ cú nhảy)
-                // Bạn có thể đặt Trigger cho animation đáp đất bình thường ở đây nếu muốn
-                // Ví dụ: anim.SetTrigger("NormalLand");
-            }
+            // ✨ MỚI: Reset jumpCount khi chạm đất
+            jumpCount = maxJumpCount;
         }
     
-        // Logic di chuyển ngang chỉ hoạt động khi canMove là true
         if (canMove)
         {
             float currentSpeed = runSpeed;
@@ -205,19 +190,17 @@ public class PlayerMovement : MonoBehaviour
     
     private void OnEnable()
     {
-        // Khi Player được bật lên (hoặc được tạo ra), nó bắt đầu lắng nghe
         PlayerInputManager.OnJumpPressed += StartJump;
     }
 
     private void OnDisable()
     {
-        // Khi Player bị tắt (hoặc bị hủy), nó ngừng lắng nghe để tránh lỗi
         PlayerInputManager.OnJumpPressed -= StartJump;
     }
+
     public void InitiateSpawnSequence()
     {
         isSpawning = true;
-        // Tạm thời khóa di chuyển khi đang rơi để tránh người chơi lướt ngang trên không
         LockMovement(true); 
     }
 
@@ -236,34 +219,29 @@ public class PlayerMovement : MonoBehaviour
     
     public void StartJump()
     {
-        if (!PlayerInputManager.isInputEnabled) return;
-        if (combat.IsDead) return;
-        if (isGrounded && canMove)
+        if (!PlayerInputManager.isInputEnabled || combat.IsDead) return;
+        // ✨ SỬA: Kiểm tra jumpCount thay vì chỉ isGrounded
+        if (jumpCount > 0 && canMove)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            jumpCount--;
             anim.SetTrigger("Jump");
             AudioManager.Instance.Play("PlayerJump");
-
         }
     }
-    
 
-    // 👇 THAY ĐỔI: Cập nhật Coroutine của Dash
     public void PerformDash(SkillData dashData)
     {
         if (!isDashing && canMove)
         {
-            // Truyền các thông số từ SkillData vào coroutine
             StartCoroutine(DashCoroutine(dashData.dashSpeed, dashData.dashDuration));
         }
     }
 
-// ✨ SỬA LẠI HÀM NÀY ĐỂ NHẬN THAM SỐ
     private IEnumerator DashCoroutine(float speed, float duration)
     {
         isDashing = true;
         anim.SetTrigger("Dash");
-        //AudioManager.Instance.Play("PlayerRoll");
         float originalGravity = rb.gravityScale;
         rb.gravityScale = 0f;
 
@@ -274,7 +252,6 @@ public class PlayerMovement : MonoBehaviour
 
         try
         {
-            // Sử dụng speed và duration được truyền vào
             rb.linearVelocity = new Vector2(transform.localScale.x * speed, 0f);
             yield return new WaitForSeconds(duration);
         }
@@ -294,19 +271,13 @@ public class PlayerMovement : MonoBehaviour
         canMove = !lockState;
     }
 
-// ✨ TẠO 2 HÀM PUBLIC TRUNG GIAN NÀY ✨
-
-// Hàm này sẽ được gọi từ Animation Event để KHÓA di chuyển
     public void DisablePlayerMovement()
     {
-        // Nó sẽ gọi hàm gốc với giá trị true
         LockMovement(true);
     }
 
-// Hàm này sẽ được gọi từ Animation Event để MỞ KHÓA di chuyển
     public void EnablePlayerMovement()
     {
-        // Nó sẽ gọi hàm gốc với giá trị false
         LockMovement(false);
     }
     
@@ -316,34 +287,31 @@ public class PlayerMovement : MonoBehaviour
         Vector2 checkPosition = (Vector2)transform.position + groundCheckOffset;
         Gizmos.DrawWireSphere(checkPosition, groundCheckRadius);
     }
+
     public void ApplySpeedDebuff(float multiplier, float duration)
     {
-        // Nếu đang bị làm chậm, hãy dừng coroutine cũ trước
         if (slowCoroutine != null)
         {
             StopCoroutine(slowCoroutine);
         }
-        // Bắt đầu coroutine mới
         slowCoroutine = StartCoroutine(SlowCoroutine(multiplier, duration));
     }
 
     private IEnumerator SlowCoroutine(float multiplier, float duration)
     {
         Debug.Log($"Player bị làm chậm! Tốc độ giảm còn {multiplier * 100}%.");
-        // Giảm tốc độ hiện tại
         runSpeed = originalRunSpeed * multiplier;
-
-        // TODO: Có thể thêm hiệu ứng hình ảnh/âm thanh cho debuff ở đây
-
-        // Chờ hết thời gian debuff
         yield return new WaitForSeconds(duration);
-
-        // Khôi phục lại tốc độ gốc
         Debug.Log("Debuff làm chậm kết thúc. Tốc độ trở lại bình thường.");
         runSpeed = originalRunSpeed;
-        
-        // TODO: Tắt hiệu ứng hình ảnh/âm thanh của debuff
+        slowCoroutine = null;
+    }
 
-        slowCoroutine = null; // Đánh dấu là đã xong
+    // ✨ MỚI: Hàm public để set maxJumpCount cho Double Jump
+    public void SetMaxJumpCount(int count)
+    {
+        maxJumpCount = count;
+        jumpCount = maxJumpCount; // Reset jumpCount khi thay đổi
+        Debug.Log($"Set maxJumpCount = {maxJumpCount}");
     }
 }
