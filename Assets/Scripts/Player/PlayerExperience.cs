@@ -149,6 +149,25 @@ public class PlayerExperience : MonoBehaviour
         currentExp -= expToNextLevel;
         expToNextLevel += 50;
         Debug.Log($"Player lên cấp {level}, currentExp = {currentExp}, expToNextLevel = {expToNextLevel}");
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            SpriteFlasher flasher = player.GetComponent<SpriteFlasher>();
+            if (flasher != null)
+            {
+                flasher.FlashOnce();
+                flasher.Play();
+            }
+            else
+            {
+                Debug.LogWarning("Không tìm thấy SpriteFlasher trên Player!");
+            }
+        }
+        else
+        {
+            Debug.LogWarning("Không tìm thấy GameObject với tag 'Player'!");
+        }
+        ShowSkillSelection();
 
         // Thêm cấp vào hàng đợi để chọn skill sau khi level up
         if (!pendingSkillLevels.Contains(level))  // Kiểm tra xem cấp đã có trong hàng đợi chưa

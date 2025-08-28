@@ -117,9 +117,9 @@ public class RunManager : MonoBehaviour
         }
         
         // Cập nhật các thông số
-        if (goldEarnedText != null) goldEarnedText.text = $"+{currentRunGold}";
+        if (goldEarnedText != null) goldEarnedText.text = $"+  {currentRunGold}";
         if (scoreEarnedText != null) scoreEarnedText.text = $"{currentRunScore}";
-        if (expGainedText != null) expGainedText.text = $"+{expGained} EXP";
+        if (expGainedText != null) expGainedText.text = $"+  {expGained} EXP";
 
         // Xử lý thông báo Lên cấp
         if (levelUpText != null)
