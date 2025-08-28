@@ -211,7 +211,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 8
   m_Sprite: {fileID: -364122038070171137, guid: 199539831a12f4d429da16bd949c3ae3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -331,7 +331,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
-  expReward: 20
 --- !u!114 &3129484841735230885
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -348,6 +347,7 @@ MonoBehaviour:
   attackHitboxes:
   - {fileID: 6733554573025107866, guid: 573205ae9a6fc6a46a9989d078680c89, type: 3}
   isHurt: 0
+  monsterData: {fileID: 0}
   canMove: 0
   canAttackByRange: 0
   moveSpeed: 2
@@ -355,7 +355,6 @@ MonoBehaviour:
   roomManager: {fileID: 0}
   scoreToGive: 0
   goldToGive: 0
-  registerToRoomManager: 0
   riderSkills:
   - {fileID: 11400000, guid: f561d169a8e3e2a429839020e59bd1c6, type: 2}
   - {fileID: 11400000, guid: d2d83234c2198014db30e99767fcd5cf, type: 2}

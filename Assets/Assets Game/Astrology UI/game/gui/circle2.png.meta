@@ -1,0 +1,1742 @@
+fileFormatVersion: 2
+guid: f44bb70b3cffc484a9d219e7c666c6b1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6916123040440849322
+    second: circle2_0
+  - first:
+      213: -7694891095900917109
+    second: circle2_1
+  - first:
+      213: -616950388423741758
+    second: circle2_2
+  - first:
+      213: -208630141298130299
+    second: circle2_3
+  - first:
+      213: 2754176724283295639
+    second: circle2_4
+  - first:
+      213: 1184020895329899789
+    second: circle2_5
+  - first:
+      213: -4352372336514271
+    second: circle2_6
+  - first:
+      213: -9190717175542437489
+    second: circle2_7
+  - first:
+      213: -8686849056438931361
+    second: circle2_8
+  - first:
+      213: 6068441474433829553
+    second: circle2_9
+  - first:
+      213: 872740657045963768
+    second: circle2_10
+  - first:
+      213: -8421593606398486144
+    second: circle2_11
+  - first:
+      213: 5192605417196615550
+    second: circle2_12
+  - first:
+      213: 3724187634382063885
+    second: circle2_13
+  - first:
+      213: -3681714130384766547
+    second: circle2_14
+  - first:
+      213: -1674526628971510399
+    second: circle2_15
+  - first:
+      213: 1518368060039457608
+    second: circle2_16
+  - first:
+      213: -7093749073916673873
+    second: circle2_17
+  - first:
+      213: 6319862875250684134
+    second: circle2_18
+  - first:
+      213: 92143905166345360
+    second: circle2_19
+  - first:
+      213: 473281878292588851
+    second: circle2_20
+  - first:
+      213: -2194187993039778902
+    second: circle2_21
+  - first:
+      213: -6865794171220057553
+    second: circle2_22
+  - first:
+      213: -7290852185394447517
+    second: circle2_23
+  - first:
+      213: -1227460021883179969
+    second: circle2_24
+  - first:
+      213: 7291441007315677824
+    second: circle2_25
+  - first:
+      213: 8698108817211476177
+    second: circle2_26
+  - first:
+      213: -139192628263200406
+    second: circle2_27
+  - first:
+      213: 6512632797227870563
+    second: circle2_28
+  - first:
+      213: 4305586593641292654
+    second: circle2_29
+  - first:
+      213: -2407337051838921254
+    second: circle2_30
+  - first:
+      213: 5803331115756546206
+    second: circle2_31
+  - first:
+      213: -1229638810093837316
+    second: circle2_32
+  - first:
+      213: 2794345390135169820
+    second: circle2_33
+  - first:
+      213: 6479551226388386914
+    second: circle2_34
+  - first:
+      213: -2219441196802141896
+    second: circle2_35
+  - first:
+      213: 8591377372680343198
+    second: circle2_36
+  - first:
+      213: 6128515327248971624
+    second: circle2_37
+  - first:
+      213: 6502629733880529806
+    second: circle2_38
+  - first:
+      213: -5426057463417064185
+    second: circle2_39
+  - first:
+      213: -8259382706807523477
+    second: circle2_40
+  - first:
+      213: 1148286404125952834
+    second: circle2_41
+  - first:
+      213: 2647063772277434646
+    second: circle2_42
+  - first:
+      213: 3396643313944246978
+    second: circle2_43
+  - first:
+      213: -6521764865379752463
+    second: circle2_44
+  - first:
+      213: -5190708305015133764
+    second: circle2_45
+  - first:
+      213: -1137122066164761692
+    second: circle2_46
+  - first:
+      213: 8449108375372615437
+    second: circle2_47
+  - first:
+      213: 1935789602962346515
+    second: circle2_48
+  - first:
+      213: -7718610083026638079
+    second: circle2_49
+  - first:
+      213: 8205957459768565217
+    second: circle2_50
+  - first:
+      213: 5397828993372303227
+    second: circle2_51
+  - first:
+      213: 4362335052964060664
+    second: circle2_52
+  - first:
+      213: -7555226907435293125
+    second: circle2_53
+  - first:
+      213: -537197646680878582
+    second: circle2_54
+  - first:
+      213: 8337733560486033825
+    second: circle2_55
+  - first:
+      213: 4821707003966397077
+    second: circle2_56
+  - first:
+      213: -5351918972253374433
+    second: circle2_57
+  - first:
+      213: 5181745552689085570
+    second: circle2_58
+  - first:
+      213: -1646664518905144620
+    second: circle2_59
+  - first:
+      213: 3712245666650663152
+    second: circle2_60
+  - first:
+      213: 7024575770141250004
+    second: circle2_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: circle2_0
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 1811
+        width: 50
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa31f5813410bff50800000000000000
+      internalID: 6916123040440849322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_1
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1814
+        width: 50
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b82728b4151463590800000000000000
+      internalID: -7694891095900917109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_2
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 1805
+        width: 51
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cea6f5f3e62077f0800000000000000
+      internalID: -616950388423741758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_3
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 1799
+        width: 50
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5824c7aedfbca1df0800000000000000
+      internalID: -208630141298130299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_4
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 1787
+        width: 50
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7970e83732dc83620800000000000000
+      internalID: 2754176724283295639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_5
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 1779
+        width: 49
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0557c82bbc7e6010800000000000000
+      internalID: 1184020895329899789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_6
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 1762
+        width: 48
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12ba3f85a8980fff0800000000000000
+      internalID: -4352372336514271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_7
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 1751
+        width: 48
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8926b06c63047080800000000000000
+      internalID: -9190717175542437489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_8
+      rect:
+        serializedVersion: 2
+        x: 1251
+        y: 1729
+        width: 47
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f50358ddecc127780800000000000000
+      internalID: -8686849056438931361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_9
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 1715
+        width: 46
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba40e77e5f673450800000000000000
+      internalID: 6068441474433829553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_10
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 1688
+        width: 44
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3044ce0099c1c00800000000000000
+      internalID: 872740657045963768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1649
+        width: 78
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 089dae70c3d702b80800000000000000
+      internalID: -8421593606398486144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_12
+      rect:
+        serializedVersion: 2
+        x: 1404
+        y: 1641
+        width: 43
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e77f5c68d17df0840800000000000000
+      internalID: 5192605417196615550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_13
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 1586
+        width: 40
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d09ce300ce8fea330800000000000000
+      internalID: 3724187634382063885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_14
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 1527
+        width: 37
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da931e5418ce7ecc0800000000000000
+      internalID: -3681714130384766547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_15
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 1525
+        width: 37
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 185883927e2e2c8e0800000000000000
+      internalID: -1674526628971510399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_16
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 1461
+        width: 34
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84b63f8b4b3521510800000000000000
+      internalID: 1518368060039457608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_17
+      rect:
+        serializedVersion: 2
+        x: 1599
+        y: 1459
+        width: 34
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa0c0733dc0fd8d90800000000000000
+      internalID: -7093749073916673873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_18
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 1389
+        width: 30
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e0fe7c0dc9a4b750800000000000000
+      internalID: 6319862875250684134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_19
+      rect:
+        serializedVersion: 2
+        x: 1653
+        y: 1387
+        width: 29
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09448afb46c574100800000000000000
+      internalID: 92143905166345360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_20
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 1314
+        width: 27
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 339624a5c5f619600800000000000000
+      internalID: 473281878292588851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_21
+      rect:
+        serializedVersion: 2
+        x: 1699
+        y: 1312
+        width: 26
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aabcf6845adac81e0800000000000000
+      internalID: -2194187993039778902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_22
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 1234
+        width: 23
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f222b7be39cc7b0a0800000000000000
+      internalID: -6865794171220057553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_23
+      rect:
+        serializedVersion: 2
+        x: 1738
+        y: 1232
+        width: 22
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36bfea3e090b1da90800000000000000
+      internalID: -7290852185394447517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_24
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 1152
+        width: 18
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3ce8ab0d9f27fee0800000000000000
+      internalID: -1227460021883179969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_25
+      rect:
+        serializedVersion: 2
+        x: 1769
+        y: 1149
+        width: 18
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08274c5e6f6603560800000000000000
+      internalID: 7291441007315677824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_26
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 1067
+        width: 14
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8459b72e3e5b870800000000000000
+      internalID: 8698108817211476177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_27
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 1065
+        width: 14
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a69d405ca0d711ef0800000000000000
+      internalID: -139192628263200406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 894
+        width: 12
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 369635f0605816a50800000000000000
+      internalID: 6512632797227870563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_29
+      rect:
+        serializedVersion: 2
+        x: 1808
+        y: 892
+        width: 12
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e636ca7e13480cb30800000000000000
+      internalID: 4305586593641292654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_30
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 807
+        width: 8
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad5418ab4bb679ed0800000000000000
+      internalID: -2407337051838921254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_31
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 805
+        width: 8
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e98e3a407e2998050800000000000000
+      internalID: 5803331115756546206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_32
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 721
+        width: 13
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf3a25264027feee0800000000000000
+      internalID: -1229638810093837316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_33
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 719
+        width: 13
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13d1c6c35287c620800000000000000
+      internalID: 2794345390135169820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_34
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 637
+        width: 17
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26493d0a28dfbe950800000000000000
+      internalID: 6479551226388386914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_35
+      rect:
+        serializedVersion: 2
+        x: 1774
+        y: 635
+        width: 17
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8319db89df5f231e0800000000000000
+      internalID: -2219441196802141896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_36
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 555
+        width: 22
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9ec0fd8334ba3770800000000000000
+      internalID: 8591377372680343198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_37
+      rect:
+        serializedVersion: 2
+        x: 1744
+        y: 553
+        width: 21
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8673639483cdc0550800000000000000
+      internalID: 6128515327248971624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_38
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 477
+        width: 25
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8387d16a4bfd3a50800000000000000
+      internalID: 6502629733880529806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_39
+      rect:
+        serializedVersion: 2
+        x: 1706
+        y: 475
+        width: 25
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7053b2a4c75c2b4b0800000000000000
+      internalID: -5426057463417064185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_40
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 402
+        width: 29
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b67bbb03037c06d80800000000000000
+      internalID: -8259382706807523477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_41
+      rect:
+        serializedVersion: 2
+        x: 1661
+        y: 400
+        width: 29
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b865296688fef00800000000000000
+      internalID: 1148286404125952834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_42
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 333
+        width: 33
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 619e664e9724cb420800000000000000
+      internalID: 2647063772277434646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_43
+      rect:
+        serializedVersion: 2
+        x: 1609
+        y: 331
+        width: 33
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ca3a5c091d432f20800000000000000
+      internalID: 3396643313944246978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_44
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 268
+        width: 36
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f5aa62a8690e75a0800000000000000
+      internalID: -6521764865379752463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_45
+      rect:
+        serializedVersion: 2
+        x: 1551
+        y: 266
+        width: 36
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb927e25c46e6f7b0800000000000000
+      internalID: -5190708305015133764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_46
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 209
+        width: 39
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4abbdfb61812830f0800000000000000
+      internalID: -1137122066164761692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_47
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 207
+        width: 40
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0fccd65d43414570800000000000000
+      internalID: 8449108375372615437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_48
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 157
+        width: 43
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 312177c336e4dda10800000000000000
+      internalID: 1935789602962346515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_49
+      rect:
+        serializedVersion: 2
+        x: 1417
+        y: 155
+        width: 42
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10be271460df1e490800000000000000
+      internalID: -7718610083026638079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_50
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 111
+        width: 45
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1edd87725da61e170800000000000000
+      internalID: 8205957459768565217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_51
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 110
+        width: 44
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7fa24cded0f8ea40800000000000000
+      internalID: 5397828993372303227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_52
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 73
+        width: 47
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fd58273e902a8c30800000000000000
+      internalID: 4362335052964060664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_53
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 72
+        width: 47
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b36a8d03821762790800000000000000
+      internalID: -7555226907435293125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_54
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 42
+        width: 48
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a021967269d7b88f0800000000000000
+      internalID: -537197646680878582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_55
+      rect:
+        serializedVersion: 2
+        x: 1183
+        y: 42
+        width: 48
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a97f908f7495b370800000000000000
+      internalID: 8337733560486033825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_56
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 20
+        width: 50
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a1e6e39f42ae240800000000000000
+      internalID: 4821707003966397077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_57
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 19
+        width: 49
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f18f928ec0a2ab5b0800000000000000
+      internalID: -5351918972253374433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_58
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 5
+        width: 51
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28c3e78402249e740800000000000000
+      internalID: 5181745552689085570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_59
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 0
+        width: 50
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4da5b6e285fd529e0800000000000000
+      internalID: -1646664518905144620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_60
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 0
+        width: 50
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f822b7f3cb848330800000000000000
+      internalID: 3712245666650663152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: circle2_61
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 5
+        width: 50
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d1d515f17e4c7160800000000000000
+      internalID: 7024575770141250004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      circle2_0: 6916123040440849322
+      circle2_1: -7694891095900917109
+      circle2_10: 872740657045963768
+      circle2_11: -8421593606398486144
+      circle2_12: 5192605417196615550
+      circle2_13: 3724187634382063885
+      circle2_14: -3681714130384766547
+      circle2_15: -1674526628971510399
+      circle2_16: 1518368060039457608
+      circle2_17: -7093749073916673873
+      circle2_18: 6319862875250684134
+      circle2_19: 92143905166345360
+      circle2_2: -616950388423741758
+      circle2_20: 473281878292588851
+      circle2_21: -2194187993039778902
+      circle2_22: -6865794171220057553
+      circle2_23: -7290852185394447517
+      circle2_24: -1227460021883179969
+      circle2_25: 7291441007315677824
+      circle2_26: 8698108817211476177
+      circle2_27: -139192628263200406
+      circle2_28: 6512632797227870563
+      circle2_29: 4305586593641292654
+      circle2_3: -208630141298130299
+      circle2_30: -2407337051838921254
+      circle2_31: 5803331115756546206
+      circle2_32: -1229638810093837316
+      circle2_33: 2794345390135169820
+      circle2_34: 6479551226388386914
+      circle2_35: -2219441196802141896
+      circle2_36: 8591377372680343198
+      circle2_37: 6128515327248971624
+      circle2_38: 6502629733880529806
+      circle2_39: -5426057463417064185
+      circle2_4: 2754176724283295639
+      circle2_40: -8259382706807523477
+      circle2_41: 1148286404125952834
+      circle2_42: 2647063772277434646
+      circle2_43: 3396643313944246978
+      circle2_44: -6521764865379752463
+      circle2_45: -5190708305015133764
+      circle2_46: -1137122066164761692
+      circle2_47: 8449108375372615437
+      circle2_48: 1935789602962346515
+      circle2_49: -7718610083026638079
+      circle2_5: 1184020895329899789
+      circle2_50: 8205957459768565217
+      circle2_51: 5397828993372303227
+      circle2_52: 4362335052964060664
+      circle2_53: -7555226907435293125
+      circle2_54: -537197646680878582
+      circle2_55: 8337733560486033825
+      circle2_56: 4821707003966397077
+      circle2_57: -5351918972253374433
+      circle2_58: 5181745552689085570
+      circle2_59: -1646664518905144620
+      circle2_6: -4352372336514271
+      circle2_60: 3712245666650663152
+      circle2_61: 7024575770141250004
+      circle2_7: -9190717175542437489
+      circle2_8: -8686849056438931361
+      circle2_9: 6068441474433829553
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

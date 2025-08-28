@@ -78,7 +78,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 8
   m_Sprite: {fileID: 105169053199506356, guid: 9334c330c0a49e547ac762d992195a7b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -105,9 +105,10 @@ MonoBehaviour:
   speed: 0
   damage: 0
   knockbackForce: 0
-  lifetime: 3
+  lifetime: 2
   knockbackAngle: 45
   behaviour: 0
+  owner: {fileID: 0}
 --- !u!61 &3191494712426897116
 BoxCollider2D:
   m_ObjectHideFlags: 0

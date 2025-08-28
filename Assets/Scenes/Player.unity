@@ -5928,7 +5928,7 @@ Transform:
   m_GameObject: {fileID: 637084967}
   serializedVersion: 2
   m_LocalRotation: {x: -2.9103829e-11, y: 1.7927134e-13, z: 5.2174822e-24, w: 1}
-  m_LocalPosition: {x: -7.4827886, y: 1, z: -10}
+  m_LocalPosition: {x: -7.4266276, y: 2.7, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14835,9 +14835,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4289707b3f21654a9e889b85466507c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  skillName: 
-  skillText: {fileID: 1710882197}
-  button: {fileID: 1103876248}
 --- !u!1 &1115309324
 GameObject:
   m_ObjectHideFlags: 0
@@ -19989,8 +19986,8 @@ PolygonCollider2D:
   m_Points:
     m_Paths:
     - - {x: -12.459959, y: 5.444373}
-      - {x: -12.45996, y: -2.908317}
-      - {x: 23.292133, y: -2.908317}
+      - {x: -12.45996, y: -1.5}
+      - {x: 23.292133, y: -1.5}
       - {x: 23.29213, y: 5.444373}
   m_UseDelaunayMesh: 0
 --- !u!4 &1746975288
