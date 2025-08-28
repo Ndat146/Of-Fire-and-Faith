@@ -4,8 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="UI UX login scene">
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/thumb-1920-1123121.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/thumb-1920-1123121.png.meta" afterDir="false" />
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="Amend vào Map">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/image-removebg-preview 1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/image-removebg-preview 1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/image-removebg-preview.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/image-removebg-preview.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/UI/LoginScene/background_button_login_fast_corner20.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/LoginScene/background_button_login_fast_corner20.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/UI/LoginScene/background_input_field_login_corner20.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/LoginScene/background_input_field_login_corner20.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_controller_512.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_controller_512.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_facebook_512.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_facebook_512.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_google_512.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_google_512.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_password_512.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_password_512.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_user_512.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_user_512.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/AndroidResolverDependencies.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/AndroidResolverDependencies.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/GvhProjectSettings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/GvhProjectSettings.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,9 +31,9 @@
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitLabMergeRequestFiltersHistory"><![CDATA[{
-  "lastFilter": {}
-}]]></component>
+  <component name="GitLabMergeRequestFiltersHistory">{
+  &quot;lastFilter&quot;: {}
+}</component>
   <component name="GitLabMergeRequestsSettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;first&quot;: &quot;https://gitlab.com/minehieu.172-group/ga-08_datn.git&quot;,
@@ -99,7 +110,7 @@
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;cuonglt-enemyadjust&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Dev&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
@@ -115,10 +126,6 @@
       <option name="WORKING_DIRECTORY" value="C:\Users\mineh\RiderProjects\ga-08_datn" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="USE_EXTERNAL_CONSOLE" value="0" />
-      <option name="ENV_FILE_PATHS" value="" />
-      <option name="REDIRECT_INPUT_PATH" value="" />
-      <option name="PTY_MODE" value="Auto" />
-      <option name="MIXED_MODE_DEBUG" value="0" />
       <method v="2" />
     </configuration>
     <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
@@ -127,10 +134,6 @@
       <option name="WORKING_DIRECTORY" value="C:\Users\mineh\RiderProjects\ga-08_datn" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="USE_EXTERNAL_CONSOLE" value="0" />
-      <option name="ENV_FILE_PATHS" value="" />
-      <option name="REDIRECT_INPUT_PATH" value="" />
-      <option name="PTY_MODE" value="Auto" />
-      <option name="MIXED_MODE_DEBUG" value="0" />
       <method v="2" />
     </configuration>
     <configuration name="Attach to Unity Editor &amp; Play" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="UNITY_ATTACH_AND_PLAY" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost">
@@ -144,7 +147,6 @@
       <option name="selectedOptions">
         <list />
       </option>
-      <option name="useMixedMode" value="false" />
       <method v="2" />
     </configuration>
     <configuration name="Attach to Unity Editor" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="Unity Debug" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost">
@@ -158,7 +160,6 @@
       <option name="selectedOptions">
         <list />
       </option>
-      <option name="useMixedMode" value="false" />
       <method v="2" />
     </configuration>
     <configuration name="Attach to Device" type="UnityDevicePlayer" factoryName="UnityAttachToDevicePlayer">
@@ -191,6 +192,7 @@
       <workItem from="1755638460018" duration="23778000" />
       <workItem from="1756320359449" duration="2484000" />
       <workItem from="1756349795191" duration="8333000" />
+      <workItem from="1756390286989" duration="839000" />
     </task>
     <task id="LOCAL-00001" summary="Update MainMenu.unity.meta: change GUID for asset tracking">
       <option name="closed" value="true" />
