@@ -38,6 +38,7 @@ public class MobileControlManager : MonoBehaviour
     public GameObject panelGraphics;
     public GameObject panelCustom;
     public GameObject settingsPanel;
+    public GameObject GiveUppanel;
     public NotificationController notificationController;
 
     public string mainMenuSceneName = "MainMenu";
@@ -47,7 +48,9 @@ public class MobileControlManager : MonoBehaviour
 
     [Header("Settings Scripts")]
     public GraphicsSettings graphicsSettings; // <<< THÊM VÀO
-    public AudioSettings audioSettings;       // <<< THÊM VÀO
+    public AudioSettings audioSettings;
+    private RunManager runManager;// <<< THÊM VÀO
+
 
     [Header("Animation Settings")]
     public float transitionDuration = 0.35f; // <<< THÊM VÀO
@@ -96,9 +99,39 @@ public class MobileControlManager : MonoBehaviour
     }
     private void Start()
     {
+        runManager = FindObjectOfType<RunManager>();
         if (editModeUIPanel != null) editModeUIPanel.SetActive(false);
         SetButtonsDraggable(false);
         LoadLayout();
+    }
+    public void OnGiveUpClicked()
+    {
+        AnimatePanel(settingsPopupPanel, false);
+        AnimatePanel(GiveUppanel, true);
+    }
+    public void ConfirmGiveUp()
+    {
+        // Ẩn panel xác nhận đi
+        AnimatePanel(GiveUppanel, false);
+
+        // Gọi RunManager để kết thúc màn chơi (với trạng thái thua)
+        if (runManager != null)
+        {
+            runManager.EndRun(false);
+        }
+        else
+        {
+            Debug.LogError("Không tìm thấy RunManager để kết thúc màn chơi!");
+        }
+    }
+
+    // <<< TẠO HÀM MỚI: Xử lý khi người chơi bấm "No" >>>
+    public void CancelGiveUp()
+    {
+        // Ẩn panel xác nhận đi
+        AnimatePanel(GiveUppanel, false);
+        // Hiện lại Pause Menu
+        AnimatePanel(settingsPopupPanel, true);
     }
 
     public void ExitEditMode()
