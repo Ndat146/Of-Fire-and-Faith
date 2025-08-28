@@ -161,6 +161,7 @@ public class PlayerExperience : MonoBehaviour
 
     private void ShowSkillSelection()
     {
+        Time.timeScale = 0f;
         Debug.Log("ShowSkillSelection được gọi");
 
         if (skillPanel == null)
@@ -292,6 +293,7 @@ public class PlayerExperience : MonoBehaviour
         }
 
         CloseSkillPanel();
+        Time.timeScale = 1f;
     }
 
     public void CloseSkillPanel()
