@@ -11,7 +11,6 @@ public class HealthSystem : MonoBehaviour, IDamageable
     private CombatController combatController;
     public event Action OnTakeDamageFeedback;
 
-    public int expReward = 20; // EXP khi giết enemy
     private bool suppressPopup = false;
 
     public int GetMaxHealth()
@@ -67,12 +66,30 @@ public class HealthSystem : MonoBehaviour, IDamageable
         {
             combatController.EnterHurtState();
         }
-
-        if (currentHealth <= 0)
+        else if (currentHealth <= 0)
         {
             Die();
         }
+
     }
+
+    private void Die()
+    {
+        if (isDead) return;
+        isDead = true;
+
+        Debug.Log($"<color=purple>[HealthSystem] Đối tượng '{gameObject.name}' đã chết.</color>");
+
+        // Gọi sự kiện chết nếu có (các lớp khác có thể lắng nghe OnDeath để xử lý thêm)
+        OnDeath?.Invoke();
+
+        // Nếu có CombatController, gọi HandleDeath để xử lý logic chung
+        if (combatController != null)
+        {
+            combatController.HandleDeath();
+        }
+    }
+
 
     public void TakeDamageSilent(int damage)
     {
@@ -86,19 +103,6 @@ public class HealthSystem : MonoBehaviour, IDamageable
         suppressPopup = true;
         Heal(amount);
         suppressPopup = false;
-    }
-
-    private void Die()
-    {
-        if (isDead) return;
-        isDead = true;
-        OnDeath?.Invoke();
-
-        PlayerExperience playerExp = FindObjectOfType<PlayerExperience>();
-        if (playerExp != null)
-        {
-            playerExp.AddExperience(expReward);
-        }
     }
 
     public void Heal(int amount)

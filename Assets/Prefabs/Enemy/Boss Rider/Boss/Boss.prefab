@@ -557,7 +557,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
-  expReward: 20
 --- !u!114 &7253482708636537578
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -573,10 +572,14 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: 0287135f8e8c84f4b9bde3534e96b945, type: 2}
   attackHitboxes: []
   isHurt: 0
+  monsterData: {fileID: 11400000, guid: 57fb8ff646ad5b44f91044aebe75ee9c, type: 2}
   canMove: 0
   canAttackByRange: 0
   moveSpeed: 2
   attackRange: 2
+  roomManager: {fileID: 0}
+  scoreToGive: 0
+  goldToGive: 0
   walkerSkills:
   - {fileID: 11400000, guid: 92f97500c20dbf547b03e2201ce2c6a8, type: 2}
   - {fileID: 11400000, guid: 0c80a111410fd6a4c93a5f49e5859622, type: 2}

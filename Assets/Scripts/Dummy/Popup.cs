@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using TMPro;
 
-public enum PopupType { Damage, Heal }
+public enum PopupType { Damage, Heal, Exp }
 
 public class Popup : MonoBehaviour, IPoolable
 {
@@ -25,7 +25,12 @@ public class Popup : MonoBehaviour, IPoolable
     // ------------------- CREATE -------------------
     public static void Create(int amount, Vector3 worldPosition, Transform targetTransform, PopupType popupType)
     {
-        string poolTag = popupType == PopupType.Heal ? "HealPopup" : "DamagePopup";
+        string poolTag = popupType switch
+        {
+            PopupType.Heal => "HealPopup",
+            PopupType.Exp => "ExpPopup",
+            _ => "DamagePopup"
+        };
 
         float heightOffset = 0f;
         Collider col = targetTransform.GetComponent<Collider>();
@@ -49,9 +54,13 @@ public class Popup : MonoBehaviour, IPoolable
                     color = targetTransform.CompareTag("Player") ? Color.red : Color.yellow;
                     break;
                 case PopupType.Heal:
+                    color = new Color(0.4f, 1f, 0.6f);
+                    break;
+                case PopupType.Exp:
                     color = Color.green;
                     break;
             }
+
 
             popup.Setup(amount, color, popupType);
         }
@@ -63,7 +72,8 @@ public class Popup : MonoBehaviour, IPoolable
         if (textMesh == null)
             textMesh = GetComponent<TextMeshPro>();
 
-        textMesh.text = amount.ToString();
+        textMesh.text = type == PopupType.Exp ? $"EXP +{amount}" : amount.ToString();
+        textMesh.fontStyle = type == PopupType.Exp ? FontStyles.Bold : FontStyles.Normal;
         textColor = color;
         textColor.a = 1f;
         textMesh.color = textColor;
@@ -93,6 +103,13 @@ public class Popup : MonoBehaviour, IPoolable
             float yOffset = Random.Range(1.0f, 1.4f);
             targetOffset = new Vector3(0f, yOffset, 0f);
         }
+        else if (type == PopupType.Exp)
+        {
+            // Bay thẳng nhẹ lên
+            float yOffset = Random.Range(0.5f, 0.8f);
+            targetOffset = new Vector3(0f, yOffset, 0f);
+        }
+
     }
 
     // ------------------- POOL -------------------

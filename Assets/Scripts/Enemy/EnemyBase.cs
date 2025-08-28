@@ -98,6 +98,12 @@ public class EnemyBase : CombatController
         healthSystem.Initialize(stats.maxHealth);
     }
 
+    public void Initialize(MonsterData dataToUse, SkillData[] skillsToUse)
+    {
+        this.monsterData = dataToUse;
+        Initialize(dataToUse.characterData, skillsToUse); // Gọi lại hàm kia
+    }
+
     protected virtual void Update()
     {
         // --- Điều kiện tiên quyết ---
@@ -253,7 +259,7 @@ public class EnemyBase : CombatController
         return hit.collider == null;
     }
 
-    protected override void HandleDeath()
+    public override void HandleDeath()
     {
         base.HandleDeath();
         if (roomManager != null)

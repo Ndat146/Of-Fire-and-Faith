@@ -898,7 +898,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
-  expReward: 20
 --- !u!114 &6512610313454980678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -918,10 +917,14 @@ MonoBehaviour:
   - {fileID: 2070482352190113208}
   - {fileID: 5029167226567013118}
   isHurt: 0
+  monsterData: {fileID: 11400000, guid: 8f5e474406ca5c740b456d440cddb2eb, type: 2}
   canMove: 1
   canAttackByRange: 0
   moveSpeed: 2
   attackRange: 2
+  roomManager: {fileID: 0}
+  scoreToGive: 0
+  goldToGive: 0
   fantasySkills:
   - {fileID: 11400000, guid: 166e48568ae8e39428b7965e2484c808, type: 2}
   - {fileID: 11400000, guid: adc5d4b870065324ea303b4192d03fd0, type: 2}

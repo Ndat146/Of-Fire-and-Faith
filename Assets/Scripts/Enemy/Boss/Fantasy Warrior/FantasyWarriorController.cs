@@ -213,7 +213,7 @@ public class FantasyWarriorController : BossController
         return distance <= attackRange;
     }
 
-    protected override void HandleDeath()
+    public override void HandleDeath()
     {
         if (IsDead) return;
         base.HandleDeath();

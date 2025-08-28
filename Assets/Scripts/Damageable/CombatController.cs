@@ -22,6 +22,8 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     protected bool isAttacking = false;
     protected readonly Dictionary<SkillData, float> skillCooldowns = new Dictionary<SkillData, float>();
 
+    // Trong CombatController.cs
+    [SerializeField] protected MonsterData monsterData;
 
 
     // State
@@ -229,7 +231,7 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
     #endregion
 
     #region Death
-    protected virtual void HandleDeath()
+    public virtual void HandleDeath()
     {
         if (IsDead) return;
         IsDead = true;
@@ -239,8 +241,26 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
         var rb = GetComponent<Rigidbody2D>();
         if(rb != null) rb.simulated = false;
 
+        // Lấy exp từ monsterData nếu có
+        int expToGive = 0;
+        if (monsterData != null)
+        {
+            expToGive = monsterData.expReward;
+        }
+
+        // Cộng EXP cho Player
+        PlayerExperience playerExp = FindFirstObjectByType<PlayerExperience>();
+        if (playerExp != null && expToGive > 0)
+        {
+            playerExp.AddExperience(expToGive);
+            Debug.Log($"Player nhận được {expToGive} EXP từ {monsterData.monsterName}");
+
+            Popup.Create(expToGive, transform.position, transform, PopupType.Exp);
+        }
         // Vô hiệu hóa script này để dừng các hành động
         this.enabled = false;
+
+
     }
     #endregion
 }

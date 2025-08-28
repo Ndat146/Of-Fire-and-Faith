@@ -138,7 +138,7 @@ public class BossController : CombatController
         Destroy(gameObject); // hoặc gameObject.SetActive(false);
     }
 
-    protected override void HandleDeath()
+    public override void HandleDeath()
     {
         base.HandleDeath();
 
@@ -179,6 +179,12 @@ public class BossController : CombatController
             return;
         }
         healthSystem.Initialize(stats.maxHealth);
+    }
+
+    public void Initialize(MonsterData dataToUse, SkillData[] skillsToUse)
+    {
+        this.monsterData = dataToUse;
+        Initialize(dataToUse.characterData, skillsToUse); // Gọi lại hàm kia
     }
 
     public virtual void Setup(Transform playerTransform)
