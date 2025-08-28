@@ -17,8 +17,8 @@ MonoBehaviour:
   - waveName: axion
     monstersInWave:
     - monsterData: {fileID: 11400000, guid: 4fdd3a2e90335df41a084161ac4ec451, type: 2}
-      minCount: 1
-      maxCount: 1
+      minCount: 20
+      maxCount: 20
   - waveName: axion
     monstersInWave:
     - monsterData: {fileID: 11400000, guid: cf20f8dd5cefdad458a56059edc6db31, type: 2}
