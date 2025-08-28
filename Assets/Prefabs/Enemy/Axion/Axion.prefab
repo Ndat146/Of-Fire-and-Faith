@@ -539,7 +539,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 8
   m_Sprite: {fileID: 4723107735738678597, guid: 7a2aeb89222493841b1650fcd0fdc067, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -606,7 +606,7 @@ MonoBehaviour:
   canFlee: 0
   visionRange: 3.5
   visionAngle: 360
-  attackRange: 0.63
+  attackRange: 0.62
   fleeDistance: 0
   visionObstacleLayer:
     serializedVersion: 2
@@ -642,7 +642,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &6739337658546938581
 BoxCollider2D:
   m_ObjectHideFlags: 0

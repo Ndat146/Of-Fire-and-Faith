@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: 7f6de55252043b3468b342b963d03805
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6847492428875384237
+    second: starlight_3_0
+  - first:
+      213: 4543772349717228210
+    second: starlight_3_1
+  - first:
+      213: -3641007899178990990
+    second: starlight_3_2
+  - first:
+      213: 2867160579034037540
+    second: starlight_3_3
+  - first:
+      213: 1767513574827469379
+    second: starlight_3_4
+  - first:
+      213: 7126465373234624168
+    second: starlight_3_5
+  - first:
+      213: 9059676939675999796
+    second: starlight_3_6
+  - first:
+      213: -6010190334994826918
+    second: starlight_3_7
+  - first:
+      213: -5521161270916194705
+    second: starlight_3_8
+  - first:
+      213: 1106843362360655769
+    second: starlight_3_9
+  - first:
+      213: -585566429664277967
+    second: starlight_3_10
+  - first:
+      213: 4984811071551896292
+    second: starlight_3_11
+  - first:
+      213: 653380609175777206
+    second: starlight_3_12
+  - first:
+      213: 4329848583800810574
+    second: starlight_3_13
+  - first:
+      213: 2653478663295673231
+    second: starlight_3_14
+  - first:
+      213: -487598234345871784
+    second: starlight_3_15
+  - first:
+      213: 6212893903439821028
+    second: starlight_3_16
+  - first:
+      213: 7351640976029248959
+    second: starlight_3_17
+  - first:
+      213: 4471520114981051986
+    second: starlight_3_18
+  - first:
+      213: 3937866152993663104
+    second: starlight_3_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: starlight_3_0
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 871
+        width: 80
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35ab4be5ae1d8f0a0800000000000000
+      internalID: -6847492428875384237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_1
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 870
+        width: 87
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ba232dc0e8be0f30800000000000000
+      internalID: 4543772349717228210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_2
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 814
+        width: 75
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2728b094b9a887dc0800000000000000
+      internalID: -3641007899178990990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_3
+      rect:
+        serializedVersion: 2
+        x: 1665
+        y: 882
+        width: 78
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42db3531b533ac720800000000000000
+      internalID: 2867160579034037540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_4
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 803
+        width: 41
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34aa54b4b38778810800000000000000
+      internalID: 1767513574827469379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_5
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 808
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a675c3df7a46e260800000000000000
+      internalID: 7126465373234624168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_6
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 818
+        width: 32
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e9f292d207abd70800000000000000
+      internalID: 9059676939675999796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_7
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 791
+        width: 50
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a59b522dbb3879ca0800000000000000
+      internalID: -6010190334994826918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_8
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 762
+        width: 45
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6e55639315e063b0800000000000000
+      internalID: -5521161270916194705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_9
+      rect:
+        serializedVersion: 2
+        x: 1675
+        y: 720
+        width: 45
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99f718b7c2c4c5f00800000000000000
+      internalID: 1106843362360655769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_10
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 631
+        width: 45
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13a87774f66afd7f0800000000000000
+      internalID: -585566429664277967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_11
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 550
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eaf848424b9d2540800000000000000
+      internalID: 4984811071551896292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_12
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 430
+        width: 81
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bfec09c336411900800000000000000
+      internalID: 653380609175777206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_13
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 362
+        width: 54
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4ceca0b856b61c30800000000000000
+      internalID: 4329848583800810574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_14
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 347
+        width: 67
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8321d819cc03d420800000000000000
+      internalID: 2653478663295673231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_15
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 186
+        width: 90
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 856e4b04df3bb39f0800000000000000
+      internalID: -487598234345871784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_16
+      rect:
+        serializedVersion: 2
+        x: 1631
+        y: 240
+        width: 47
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e878bd7612a83650800000000000000
+      internalID: 6212893903439821028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_17
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 127
+        width: 77
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbded6c5486460660800000000000000
+      internalID: 7351640976029248959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_18
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 149
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25e957b7ad70e0e30800000000000000
+      internalID: 4471520114981051986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: starlight_3_19
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 138
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 088a836076c16a630800000000000000
+      internalID: 3937866152993663104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      starlight_3_0: -6847492428875384237
+      starlight_3_1: 4543772349717228210
+      starlight_3_10: -585566429664277967
+      starlight_3_11: 4984811071551896292
+      starlight_3_12: 653380609175777206
+      starlight_3_13: 4329848583800810574
+      starlight_3_14: 2653478663295673231
+      starlight_3_15: -487598234345871784
+      starlight_3_16: 6212893903439821028
+      starlight_3_17: 7351640976029248959
+      starlight_3_18: 4471520114981051986
+      starlight_3_19: 3937866152993663104
+      starlight_3_2: -3641007899178990990
+      starlight_3_3: 2867160579034037540
+      starlight_3_4: 1767513574827469379
+      starlight_3_5: 7126465373234624168
+      starlight_3_6: 9059676939675999796
+      starlight_3_7: -6010190334994826918
+      starlight_3_8: -5521161270916194705
+      starlight_3_9: 1106843362360655769
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -10,7 +10,6 @@ public class SkillNodeUI : MonoBehaviour
     public TextMeshProUGUI levelText;
     public TextMeshProUGUI descriptionText;
     public TextMeshProUGUI statPreviewText; // Hiển thị "Trước -> Sau"
-    public TextMeshProUGUI costText;      // Hiển thị chi phí (VD: "1 Điểm Kỹ năng")
     public Button upgradeButton;
     public Image border;
     public Image iconImage;
@@ -39,7 +38,6 @@ public class SkillNodeUI : MonoBehaviour
         titleText.text = data.skillName;
         descriptionText.text = data.description;
         iconImage.sprite = data.icon;
-        costText.text = $"{data.skillPointCost} Điểm";
         
         // Gán sự kiện cho nút bấm
         upgradeButton.onClick.RemoveAllListeners();
@@ -62,7 +60,7 @@ public class SkillNodeUI : MonoBehaviour
         characterData.skillLevels.TryGetValue(nodeData.nodeId, out int currentLevel);
 
         // 2. Cập nhật các Text
-        levelText.text = $"Cấp {currentLevel} / {nodeData.maxLevel}";
+        levelText.text = $"Level {currentLevel} / {nodeData.maxLevel}";
         UpdateStatPreview(currentLevel);
 
         // 3. Kiểm tra tất cả các điều kiện để nâng cấp
@@ -76,8 +74,7 @@ public class SkillNodeUI : MonoBehaviour
         {
             border.color = maxLevelColor;
             upgradeButton.interactable = false;
-            levelText.text = "Tối đa";
-            costText.text = "Đã học";
+            levelText.text = "Max";
         }
         else if (dependenciesMet && levelMet)
         {
@@ -121,7 +118,7 @@ public class SkillNodeUI : MonoBehaviour
     {
         if (nodeData.upgradeType == SkillUpgradeType.UnlockSkill)
         {
-            statPreviewText.text = "Mở khóa kỹ năng mới";
+            statPreviewText.text = "Unlock New Skill";
             return;
         }
         
@@ -143,22 +140,19 @@ public class SkillNodeUI : MonoBehaviour
         {
             case SkillUpgradeType.DamageMultiplier:
             case SkillUpgradeType.AttackBuffMultiplier:
-                statPreviewText.text = $"Hệ số ST: {currentValue:P0} → <color=green>{nextValue:P0}</color>";
+                statPreviewText.text = $"Damage Multiplier: {currentValue:P0} → <color=green>{nextValue:P0}</color>";
                 break;
             case SkillUpgradeType.CooldownReduction:
-                statPreviewText.text = $"Hồi chiêu: {currentValue:F1}s → <color=green>{nextValue:F1}s</color>";
+                statPreviewText.text = $"Cooldown: {currentValue:F1}s → <color=green>{nextValue:F1}s</color>";
                 break;
             case SkillUpgradeType.HealAmount:
-                statPreviewText.text = $"Lượng hồi: {(int)currentValue} → <color=green>{(int)nextValue}</color>";
+                statPreviewText.text = $"Amount: {(int)currentValue} → <color=green>{(int)nextValue}</color>";
                 break;
             case SkillUpgradeType.BuffDuration:
-                statPreviewText.text = $"Thời gian: {currentValue:F1}s → <color=green>{nextValue:F1}s</color>";
+                statPreviewText.text = $"Duration: {currentValue:F1}s → <color=green>{nextValue:F1}s</color>";
                 break;
             case SkillUpgradeType.DashSpeedIncrease:
-                statPreviewText.text = $"Tốc độ lướt: {currentValue:F1} → <color=green>{nextValue:F1}</color>";
-                break;
-            case SkillUpgradeType.DashDurationIncrease:
-                statPreviewText.text = $"Thời gian lướt: {currentValue:F2}s → <color=green>{nextValue:F2}s</color>";
+                statPreviewText.text = $"Dash Speed: {currentValue:F1} → <color=green>{nextValue:F1}</color>";
                 break;
             default:
                 statPreviewText.text = "";
