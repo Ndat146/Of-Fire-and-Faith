@@ -220,7 +220,7 @@ public class ImpalerBossController : BossController
         }
     }
 
-    protected override void HandleDeath()
+    public override void HandleDeath()
     {
         if (IsDead) return;
         base.HandleDeath();

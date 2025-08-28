@@ -553,6 +553,7 @@ MonoBehaviour:
   attackHitboxes:
   - {fileID: 2184665456212956545}
   isHurt: 0
+  monsterData: {fileID: 11400000, guid: 9a5d729a7c096d7438ccbb1f69e2796d, type: 2}
   canFlee: 0
   visionRange: 3.5
   visionAngle: 360
@@ -563,6 +564,8 @@ MonoBehaviour:
     m_Bits: 0
   skills:
   - {fileID: 11400000, guid: dc66cf604cb69884db2dd2a215797fd2, type: 2}
+  scoreToGive: 0
+  goldToGive: 0
   currentState: 0
 --- !u!114 &2637030606598378377
 MonoBehaviour:

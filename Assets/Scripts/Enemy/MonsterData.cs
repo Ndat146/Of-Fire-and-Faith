@@ -29,5 +29,7 @@ public class MonsterData : ScriptableObject
     [Tooltip("Đánh dấu nếu đây là một Boss")]
     public bool isBoss = false;
 
+    [Tooltip("Lượng EXP nhận được khi tiêu diệt quái")]
+    public int expReward = 20;
 
 }

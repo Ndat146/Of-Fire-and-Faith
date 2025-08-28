@@ -218,6 +218,7 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: 96e644c142a115048975bed206e558f1, type: 2}
   attackHitboxes: []
   isHurt: 0
+  monsterData: {fileID: 11400000, guid: 657964ac794547949b6d81bfdfed5230, type: 2}
   canFlee: 1
   visionRange: 4.5
   visionAngle: 360
@@ -228,6 +229,8 @@ MonoBehaviour:
     m_Bits: 0
   skills:
   - {fileID: 11400000, guid: 793e4c6bc690d4048b4e16a3b2da09bf, type: 2}
+  scoreToGive: 0
+  goldToGive: 0
   currentState: 0
   preferredDistance: 3.6
   projectileSpawnPoint: {fileID: 653303443465983472}

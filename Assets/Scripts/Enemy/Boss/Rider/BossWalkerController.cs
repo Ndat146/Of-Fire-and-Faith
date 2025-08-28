@@ -334,12 +334,10 @@ public class BossWalkerController : BossController
             anim.SetTrigger("SmashDone");
         }
     }
-    protected override void HandleDeath()
+    public override void HandleDeath()
     {
         if (IsDead) return;
         base.HandleDeath();
-        base.HandleDeath();
-
         if (roomManager != null)
         {
             roomManager.OnMonsterDefeated(gameObject);

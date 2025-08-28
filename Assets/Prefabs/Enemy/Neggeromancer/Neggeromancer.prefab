@@ -220,6 +220,7 @@ MonoBehaviour:
   attackHitboxes:
   - {fileID: 6407871677142680378}
   isHurt: 0
+  monsterData: {fileID: 11400000, guid: 20a6a7c18fed4194eb174166ddb79eb7, type: 2}
   canFlee: 1
   visionRange: 3
   visionAngle: 360
@@ -229,6 +230,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   skills: []
+  scoreToGive: 0
+  goldToGive: 0
   currentState: 0
   summonSkill: {fileID: 11400000, guid: d74b1bdb7dc94e948996511c15e62fbb, type: 2}
   meleeAttackSkill: {fileID: 11400000, guid: 54878bcf0bb66ff4fab1c9b25c784714, type: 2}
