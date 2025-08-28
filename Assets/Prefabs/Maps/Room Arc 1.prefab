@@ -1176,7 +1176,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 17.906288, y: 4.4174924}
+  m_Offset: {x: 17.390072, y: 3.694785}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1186,7 +1186,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 26.919662, y: 10.214641}
+  m_Size: {x: 66.35885, y: 11.660055}
   m_EdgeRadius: 0
 --- !u!1 &929370215527964142
 GameObject:
@@ -90879,7 +90879,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   waveSpawner: {fileID: 1777338380266420688}
-  currentRoomData: {fileID: 11400000, guid: 88c4ea2e8a1081643b201f361ad3c717, type: 2}
+  currentRoomData: {fileID: 11400000, guid: 56dcfdcd7d4a13b47a812e64227aab52, type: 2}
 --- !u!114 &1777338380266420688
 MonoBehaviour:
   m_ObjectHideFlags: 0

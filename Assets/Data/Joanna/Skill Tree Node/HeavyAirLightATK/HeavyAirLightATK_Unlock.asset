@@ -15,7 +15,7 @@ MonoBehaviour:
   nodeId: heavy_air_light_atk
   skillName: Heavy Air Light Attack
   description: "ch\xE9mmmmm"
-  icon: {fileID: 0}
+  icon: {fileID: 3310002292416464744, guid: 05f3f56e760c2bb4ebc8bcbfccb47855, type: 3}
   requiredCharacterLevel: 0
   skillPointCost: 1
   maxLevel: 1

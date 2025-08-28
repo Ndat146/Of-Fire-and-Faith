@@ -15,7 +15,7 @@ MonoBehaviour:
   nodeId: Air_light_atk
   skillName: Air Light Attack
   description: "ch\xE9mmmmm"
-  icon: {fileID: 0}
+  icon: {fileID: 18521717381868090, guid: 66576fe4c296a0f4cb0f24efab1e6228, type: 3}
   requiredCharacterLevel: 0
   skillPointCost: 1
   maxLevel: 1
