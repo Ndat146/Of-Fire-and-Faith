@@ -196,5 +196,5 @@ MonoBehaviour:
   moveDuration: 0.25
   disappearTime: 1
   initialScale: {x: 1, y: 1, z: 1}
-  minFontSize: 3
-  maxFontSize: 6
+  minFontSize: 2
+  maxFontSize: 3
