@@ -225,16 +225,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   musicMixerGroup: {fileID: -7656930449824637962, guid: 3f6f3071c01ecd0448356b286ad17f65, type: 2}
   sfxMixerGroup: {fileID: 2499936543846784274, guid: 3f6f3071c01ecd0448356b286ad17f65, type: 2}
+  mainMixer: {fileID: 24100000, guid: 3f6f3071c01ecd0448356b286ad17f65, type: 2}
   sounds:
   - name: Background Main Menu
     clip: {fileID: 8300000, guid: a0683e19ba681524a88c0736459c73e5, type: 3}
-    volume: 1
+    volume: 0.5
     pitch: 1
     loop: 1
     source: {fileID: 0}
   - name: Background Gameplay
-    clip: {fileID: 8300000, guid: fcf2aacac393b1142bd482feb5a44b60, type: 3}
-    volume: 0.5
+    clip: {fileID: 8300000, guid: 8bee85f48cd18954687fe69b2f03d434, type: 3}
+    volume: 0.2
     pitch: 1
     loop: 1
     source: {fileID: 0}
@@ -292,9 +293,21 @@ MonoBehaviour:
     pitch: 1
     loop: 0
     source: {fileID: 0}
-  - name: Background Boss
+  - name: Background Boss1
     clip: {fileID: 8300000, guid: ccea146342e688c46bf0de045a825f47, type: 3}
-    volume: 1
+    volume: 0.5
+    pitch: 1
+    loop: 1
+    source: {fileID: 0}
+  - name: Background Boss2
+    clip: {fileID: 8300000, guid: 0eef1ad97083c0c4d855d3a746999d3a, type: 3}
+    volume: 0.5
+    pitch: 1
+    loop: 1
+    source: {fileID: 0}
+  - name: Background Boss3
+    clip: {fileID: 8300000, guid: 2918e5eb7376e0546976e8a4e31efd96, type: 3}
+    volume: 0.5
     pitch: 1
     loop: 1
     source: {fileID: 0}

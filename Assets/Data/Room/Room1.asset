@@ -17,8 +17,8 @@ MonoBehaviour:
   - waveName: axion
     monstersInWave:
     - monsterData: {fileID: 11400000, guid: 4fdd3a2e90335df41a084161ac4ec451, type: 2}
-      minCount: 20
-      maxCount: 20
+      minCount: 1
+      maxCount: 3
   - waveName: axion
     monstersInWave:
     - monsterData: {fileID: 11400000, guid: cf20f8dd5cefdad458a56059edc6db31, type: 2}
@@ -29,4 +29,11 @@ MonoBehaviour:
     - monsterData: {fileID: 11400000, guid: 8f5e474406ca5c740b456d440cddb2eb, type: 2}
       minCount: 1
       maxCount: 2
-  waveIndexToTriggerBossMusic: 1
+  defaultGameplayMusic: Background Gameplay
+  musicTriggers:
+  - musicNameToPlay: Background Boss1
+    waveToTrigger: 10
+  - musicNameToPlay: Background Boss2
+    waveToTrigger: 20
+  - musicNameToPlay: Background Boss3
+    waveToTrigger: 30
