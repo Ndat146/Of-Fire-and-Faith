@@ -39,7 +39,7 @@ public class SplashController : MonoBehaviour
             await Task.Delay((int)((minimumSplashDuration - elapsedTime) * 1000));
         }
         // 2. Kiểm tra xem đã có người dùng đăng nhập từ phiên trước chưa
-        if (auth.CurrentUser != null)
+        if (auth.CurrentUser != null) 
         {
             Debug.Log($"[Splash] Người dùng {auth.CurrentUser.Email} đã đăng nhập. Bắt đầu tải dữ liệu...");
             
