@@ -451,23 +451,8 @@ public class MobileControlManager : MonoBehaviour
     }
     public void ExitEditModeAndReturnToSettings()
     {
-        // >>> LOGIC MỚI BẮT ĐẦU TỪ ĐÂY <<<
-        if (IsLayoutDirty())
-        {
-            // Nếu layout đã bị thay đổi, hãy hiện bảng xác nhận
-            AnimatePanel(panelConfirmation, true);
-
-            // Chuẩn bị hành động cho nút "Confirm": Lưu layout rồi mới thoát
-            onConfirmAction = () => {
-                SaveLayoutAndReturn(); // Gọi hàm SaveLayout bạn đã có
-                GoBackToSettingsFromEditMode(); // Thoát ra
-            };
-        }
-        else
-        {
-            // Nếu không có gì thay đổi, cứ thoát như bình thường
             GoBackToSettingsFromEditMode();
-        }
+        
     }
 
     // Tạo một hàm helper nhỏ để tránh lặp code
