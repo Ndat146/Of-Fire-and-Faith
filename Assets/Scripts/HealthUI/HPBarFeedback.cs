@@ -14,7 +14,16 @@ public class HPBarFeedback : MonoBehaviour
     [SerializeField] private float shakeDuration = 0.2f;
     [SerializeField] private float shakeStrength = 15f;
     [SerializeField] private int shakeVibrato = 20;
+    private Vector2 originalPosition;
 
+    // <<< THÊM VÀO: Hàm Awake để lưu vị trí ban đầu >>>
+    private void Awake()
+    {
+        if (objectToShake != null)
+        {
+            originalPosition = objectToShake.anchoredPosition;
+        }
+    }
     void Start()
     {
         // Tìm đối tượng Player và lấy HealthSystem
@@ -36,6 +45,9 @@ public class HPBarFeedback : MonoBehaviour
         if (objectToShake != null)
         {
             objectToShake.DOKill(); // Dừng animation cũ nếu có
+            // Đặt lại vị trí về gốc trước khi bắt đầu rung mới
+            objectToShake.anchoredPosition = originalPosition;
+
             objectToShake.DOShakePosition(shakeDuration, shakeStrength, shakeVibrato, 90f, false, true);
         }
 
@@ -45,6 +57,7 @@ public class HPBarFeedback : MonoBehaviour
             hitEffectParticle.Play();
         }
     }
+
 
     // Hủy đăng ký sự kiện khi đối tượng bị phá hủy để tránh lỗi
     private void OnDestroy()
