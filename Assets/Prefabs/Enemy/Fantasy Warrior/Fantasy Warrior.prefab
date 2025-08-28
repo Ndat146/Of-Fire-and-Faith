@@ -939,8 +939,8 @@ MonoBehaviour:
   teleportEffectLifetime: 0.2
   numberOfTeleportEffects: 6
   teleportEffectSpawnRadius: 0.2
-  healthThreshold: 100
-  hoverDuration: 3
+  healthThreshold: 1000
+  hoverDuration: 10
   lightningAreaSize: {x: 30, y: 5}
   lightningCenter: {fileID: 8184371069311290904}
   jumpForce: 20
