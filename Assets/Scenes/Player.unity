@@ -4303,8 +4303,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1412517375}
+  m_Children: []
   m_Father: {fileID: 474356565}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -6606,7 +6605,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 94897258}
         m_TargetAssemblyTypeName: MobileControlManager, Assembly-CSharp
-        m_MethodName: OnGiveUpClicked
+        m_MethodName: CancelGiveUp
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
