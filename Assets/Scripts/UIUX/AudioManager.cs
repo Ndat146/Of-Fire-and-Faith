@@ -44,9 +44,7 @@ public class AudioManager : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(gameObject);
 
-            // <<< SỬA LỖI: ÁP DỤNG CÀI ĐẶT NGAY TRONG AWAKE >>>
-            // Việc này đảm bảo âm lượng được thiết lập ngay lập tức khi game bắt đầu.
-            ApplySavedAudioSettings();
+
         }
         else
         {
@@ -99,8 +97,7 @@ public class AudioManager : MonoBehaviour
     //// <<< THAY ĐỔI: HÀM START GIỜ SẼ GỌI COROUTINE >>>
     public void Start()
     {
-        // Phát nhạc nền ngay lập tức
-        Play("Background Main Menu");
+        StartCoroutine(ApplySettingsAfterInitialization());
     }
 
     // <<< THÊM COROUTINE MỚI NÀY VÀO >>>

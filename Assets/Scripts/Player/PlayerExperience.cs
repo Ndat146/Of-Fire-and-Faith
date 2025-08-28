@@ -142,31 +142,33 @@ public class PlayerExperience : MonoBehaviour
         isChoosingSkill = false;  // Đặt lại trạng thái sau khi hoàn tất chọn kỹ năng
     }
 
+    private IEnumerator PlayLevelUpEffectWithDelay(float delay)
+    {
+        // Lệnh này sẽ khiến hàm tạm dừng trong một khoảng thời gian (tính bằng giây)
+        yield return new WaitForSeconds(delay);
 
+        // Sau khi chờ xong, đoạn code bên dưới sẽ được thực thi
+        if (gameObject.activeInHierarchy)
+        {
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player != null)
+            {
+                SpriteFlasher flasher = player.GetComponent<SpriteFlasher>();
+                if (flasher != null)
+                {
+                    flasher.FlashOnce();
+                    flasher.Play();
+                }
+            }
+        }
+    }
     private void LevelUp()
     {
         level++;
         currentExp -= expToNextLevel;
         expToNextLevel += 50;
         Debug.Log($"Player lên cấp {level}, currentExp = {currentExp}, expToNextLevel = {expToNextLevel}");
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if (player != null)
-        {
-            SpriteFlasher flasher = player.GetComponent<SpriteFlasher>();
-            if (flasher != null)
-            {
-                flasher.FlashOnce();
-                flasher.Play();
-            }
-            else
-            {
-                Debug.LogWarning("Không tìm thấy SpriteFlasher trên Player!");
-            }
-        }
-        else
-        {
-            Debug.LogWarning("Không tìm thấy GameObject với tag 'Player'!");
-        }
+        StartCoroutine(PlayLevelUpEffectWithDelay(0.2f));
         ShowSkillSelection();
 
         // Thêm cấp vào hàng đợi để chọn skill sau khi level up

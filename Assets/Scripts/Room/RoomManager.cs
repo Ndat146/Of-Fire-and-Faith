@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
+using System;
 
 public class RoomManager : MonoBehaviour
 {
@@ -25,6 +26,7 @@ public class RoomManager : MonoBehaviour
     private bool isWaveRunning = false;
     private bool isTransitioningWave = false;
     private bool isFinalWave = false;
+    public static event Action<int> OnWaveStart;
 
 
 
@@ -61,7 +63,8 @@ public class RoomManager : MonoBehaviour
         if (isWaveRunning || isTransitioningWave) return;
 
         currentWaveIndex++;
-
+        // Bắn tín hiệu wave mới đã bắt đầu, kèm theo chỉ số wave (ví dụ: wave 1, 2, 3...)
+        OnWaveStart?.Invoke(currentWaveIndex);
         if (currentWaveIndex >= currentRoomData.waves.Count)
         {
             CompleteRoom(); // <- Thêm dòng này để xử lý wave cuối đúng
@@ -174,9 +177,6 @@ public class RoomManager : MonoBehaviour
     {
         if (!isRoomActive) return;
         isRoomActive = false;
-        // 🎵 Tắt nhạc boss nếu BossMusicTrigger đang tồn tại
-        BossMusicTrigger musicTrigger = FindFirstObjectByType<BossMusicTrigger>();
-        musicTrigger?.StopBossMusic();
 
         Debug.Log($"<color=yellow>PHÒNG HOÀN THÀNH!</color>");
         OnRoomCompleted?.Invoke();
