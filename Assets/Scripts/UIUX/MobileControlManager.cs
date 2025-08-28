@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using DG.Tweening; // <<< THÊM THƯ VIỆN DOTWEEN
 using System;
+using UnityEngine.UIElements;
 
 public class MobileControlManager : MonoBehaviour
 {
@@ -36,9 +37,7 @@ public class MobileControlManager : MonoBehaviour
     public GameObject panelAudio;
     public GameObject panelGraphics;
     public GameObject panelCustom;
-    public GameObject pausePanel;
     public GameObject settingsPanel;
-    public GameObject canvasSetting;
     public NotificationController notificationController;
 
     public string mainMenuSceneName = "MainMenu";
@@ -69,12 +68,21 @@ public class MobileControlManager : MonoBehaviour
             }
         }
     }
+    public void OpenPausePanel()
+    {
+        settingsPopupPanel.SetActive(true);
+        editModeUIPanel.SetActive(false);
+        SetGameplayControlsInteractable(false);
+        Time.timeScale = 0f;
+        PlayerInputManager.isInputEnabled = false;
+    }
     public void ResumeGame()
     {
-        pausePanel.SetActive(false);
+        settingsPopupPanel.SetActive(false);
         Time.timeScale = 1f;
-        PlayerInputManager.isInputEnabled = true;
+        PlayerInputManager.isInputEnabled = true; 
 
+       
         // <<< SỬA LỖI NẰM Ở ĐÂY: KÍCH HOẠT LẠI CÁC NÚT GAMEPLAY >>>
         SetGameplayControlsInteractable(true);
     }
@@ -101,37 +109,47 @@ public class MobileControlManager : MonoBehaviour
     }
     public void OpenSettingsPanel()
     {
-        pausePanel.SetActive(false);
-        settingsPanel.SetActive(true);
+        // Sử dụng AnimatePanel để đảm bảo cả việc ẩn và xử lý alpha
+        AnimatePanel(settingsPopupPanel, false);
+
+        // Sử dụng AnimatePanel để kích hoạt và chạy hiệu ứng fade-in (sẽ đặt lại alpha về 1)
+        AnimatePanel(settingsPanel, true);
     }
-    public void SaveLayout()
+    public void ShowGraphicsSettings()
+    {
+        // Lệnh này ra lệnh ẩn panel cha (SettingsPopupPanel)
+        AnimatePanel(settingsPopupPanel, false);
+
+        // Lệnh này hiển thị panel con (PanelGraphics)
+        AnimatePanel(panelGraphics, true);
+        activeSettingsPanel = panelGraphics;
+    }
+    public void SaveLayoutAndReturn()
+    {
+        // 1. Thực hiện logic lưu vị trí các nút
+        string json = JsonUtility.ToJson(CreateLayoutData());
+        PlayerPrefs.SetString("MobileLayout", json);
+        PlayerPrefs.Save();
+        Debug.Log("Layout Saved!");
+        settingsPanel.SetActive(true);
+        // 2. Sau khi lưu, gọi hàm để quay lại panel setting
+        ExitEditModeAndReturnToSettings();
+    }
+    private LayoutData CreateLayoutData()
     {
         LayoutData layoutData = new LayoutData();
         foreach (var button in controlButtons)
         {
-            layoutData.buttonPositions.Add(new ButtonPositionData
+            if (button != null && !string.IsNullOrEmpty(button.buttonId))
             {
-                id = button.buttonId,
-                position = button.GetComponent<RectTransform>().anchoredPosition
-            });
+                layoutData.buttonPositions.Add(new ButtonPositionData
+                {
+                    id = button.buttonId,
+                    position = button.GetComponent<RectTransform>().anchoredPosition
+                });
+            }
         }
-
-        string json = JsonUtility.ToJson(layoutData);
-        PlayerPrefs.SetString(LAYOUT_PREFS_KEY, json);
-        PlayerPrefs.Save();
-
-        Debug.Log("Layout Saved!");
-
-        // Sau khi lưu, đóng tất cả và quay lại game
-        ExitEditModeAndReturnToSettings(); // << THAY HÀM ExitEditMode() BẰNG HÀM NÀY
-    }
-    public void ExitEditModeAndReturnToSettings()
-    {
-        IsInEditMode = false;
-        editModeUIPanel.SetActive(false);
-        SetButtonsDraggable(false);
-        SetGameplayControlsInteractable(false); // Tắt đi vì đang ở trong menu
-        settingsPanel.SetActive(true); // Quay lại panel setting
+        return layoutData;
     }
     private void AnimatePanel(GameObject panel, bool show)
     {
@@ -221,18 +239,21 @@ public class MobileControlManager : MonoBehaviour
     }
     public void ShowAudioSettings()
     {
+        // Lệnh này ra lệnh ẩn panel cha (SettingsPopupPanel)
         AnimatePanel(settingsPopupPanel, false);
+
+        // Lệnh này hiển thị panel con (AudioPanel)
         AnimatePanel(panelAudio, true);
         activeSettingsPanel = panelAudio;
     }
+    public void PlayClickSound()
 
-    // Hàm mở panel Graphics
-    public void ShowGraphicsSettings()
     {
-        AnimatePanel(settingsPopupPanel, false);
-        AnimatePanel(panelGraphics, true);
-        activeSettingsPanel = panelGraphics;
+
+        AudioManager.Instance.Play_UIClick();
+
     }
+
     public void BackToMainSettingsPanel()
     {
         bool needsConfirmation = false;
@@ -259,8 +280,7 @@ public class MobileControlManager : MonoBehaviour
     }
     public void BackToPausePanel()
     {
-        settingsPanel.SetActive(false);
-        pausePanel.SetActive(true);
+        settingsPopupPanel.SetActive(true);
     }
     public void BackToDetailSettingsPanel()
     {
@@ -274,8 +294,8 @@ public class MobileControlManager : MonoBehaviour
     private void GoBackToSettings()
     {
         AnimatePanel(activeSettingsPanel, false);
-        AnimatePanel(settingsPopupPanel, true);
-        AnimatePanel(panelConfirmation, false); // Luôn tắt bảng hỏi
+        AnimatePanel(settingsPanel, true); // <<< THAY ĐỔI Ở ĐÂY
+        AnimatePanel(panelConfirmation, false);
     }
     // <<< THÊM HÀM MỚI NÀY ĐỂ XỬ LÝ NÚT "VỀ MENU CHÍNH" >>>
     public void BackToMainMenu()
@@ -320,12 +340,33 @@ public class MobileControlManager : MonoBehaviour
     {
         IsInEditMode = true;
         Debug.Log("Entering Edit Mode...");
-        if (settingsPopupPanel != null) settingsPopupPanel.SetActive(false);
-        if (canvasSetting != null) canvasSetting.SetActive(false);
-        if (editModeUIPanel != null) editModeUIPanel.SetActive(true);
+
+        // 1. Ẩn PanelSettings đi
+        if (settingsPanel != null)
+        {
+            settingsPanel.SetActive(false);
+        }
+        else
+        {
+            Debug.LogWarning("panelSettings chưa được gán trong Inspector!");
+        }
+        if (settingsPopupPanel != null)
+        {
+            settingsPopupPanel.SetActive(false);
+        }
+        // 2. Hiện EditmodePanel lên
+        if (editModeUIPanel != null)
+        {
+            editModeUIPanel.SetActive(true);
+        }
+        else
+        {
+            Debug.LogWarning("editModeUIPanel chưa được gán trong Inspector!");
+        }
+
+        // --- Giữ lại các logic hữu ích khác ---
         SetButtonsDraggable(true);
 
-        // <<< THÊM VÀO: KHI VÀO CHẾ ĐỘ CHỈNH SỬA, CÁC NÚT GAMEPLAY PHẢI BẤM VÀ KÉO ĐƯỢC
         if (gameplayControlsCanvasGroup != null)
         {
             gameplayControlsCanvasGroup.interactable = true;
@@ -349,13 +390,14 @@ public class MobileControlManager : MonoBehaviour
             gameplayControlsCanvasGroup.blocksRaycasts = true;
         }
     }
-    //public void BackToMainSettingsPanel()
-    //{
-    //    panelAudio.SetActive(false);
-    //    panelGraphics.SetActive(false);
-    //    panelCustom.SetActive(false);
-    //    settingsPopupPanel.SetActive(true);
-    //}
+    public void BackToSettingsPopup()
+    {
+        // Ẩn panel Settings hiện tại (panel có 3 nút Graphics, Custom, Audio)
+        AnimatePanel(settingsPanel, false);
+
+        // Hiện lại panel Settings Popup cha
+        AnimatePanel(settingsPopupPanel, true);
+    }
     public void OnApplySettingsClicked()
     {
         // Kiểm tra xem panel nào đang hoạt động để gọi hàm lưu tương ứng
@@ -374,5 +416,75 @@ public class MobileControlManager : MonoBehaviour
             notificationController.ShowNotification("Save successfully");
         }
     }
+    public void ExitEditModeAndReturnToSettings()
+    {
+        // >>> LOGIC MỚI BẮT ĐẦU TỪ ĐÂY <<<
+        if (IsLayoutDirty())
+        {
+            // Nếu layout đã bị thay đổi, hãy hiện bảng xác nhận
+            AnimatePanel(panelConfirmation, true);
 
+            // Chuẩn bị hành động cho nút "Confirm": Lưu layout rồi mới thoát
+            onConfirmAction = () => {
+                SaveLayoutAndReturn(); // Gọi hàm SaveLayout bạn đã có
+                GoBackToSettingsFromEditMode(); // Thoát ra
+            };
+        }
+        else
+        {
+            // Nếu không có gì thay đổi, cứ thoát như bình thường
+            GoBackToSettingsFromEditMode();
+        }
+    }
+
+    // Tạo một hàm helper nhỏ để tránh lặp code
+    private void GoBackToSettingsFromEditMode()
+    {
+        IsInEditMode = false;
+        editModeUIPanel.SetActive(false);
+        SetButtonsDraggable(false);
+        SetGameplayControlsInteractable(false);
+        settingsPanel.SetActive(true); // Quay về panel Settings
+    }
+    public bool IsLayoutDirty()
+    {
+        // Nếu chưa từng lưu layout, thì không thể "dirty" được.
+        if (!PlayerPrefs.HasKey(LAYOUT_PREFS_KEY))
+        {
+            return false;
+        }
+
+        // Tải dữ liệu layout đã lưu để so sánh
+        string json = PlayerPrefs.GetString(LAYOUT_PREFS_KEY);
+        LayoutData savedLayoutData = JsonUtility.FromJson<LayoutData>(json);
+
+        // Dùng Dictionary để tra cứu nhanh hơn
+        var savedPositions = new Dictionary<string, Vector2>();
+        foreach (var data in savedLayoutData.buttonPositions)
+        {
+            savedPositions[data.id] = data.position;
+        }
+
+        // Bắt đầu so sánh
+        foreach (var button in controlButtons)
+        {
+            // Lấy vị trí đã lưu của nút hiện tại
+            if (savedPositions.TryGetValue(button.buttonId, out Vector2 savedPos))
+            {
+                // Lấy vị trí hiện tại của nút
+                Vector2 currentPos = button.GetComponent<RectTransform>().anchoredPosition;
+
+                // ❗ Quan trọng: Không so sánh trực tiếp 2 Vector2 bằng dấu "=="
+                // vì sai số của float. Thay vào đó, hãy kiểm tra khoảng cách.
+                if (Vector2.Distance(currentPos, savedPos) > 0.1f)
+                {
+                    // Nếu tìm thấy dù chỉ một nút bị lệch vị trí, lập tức trả về true
+                    return true;
+                }
+            }
+        }
+
+        // Nếu duyệt qua hết các nút mà không có nút nào thay đổi, trả về false
+        return false;
+    }
 }

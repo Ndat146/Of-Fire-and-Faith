@@ -12,7 +12,6 @@ public class GameUIManager : MonoBehaviour
     [Header("UI Elements")]
     public TextMeshProUGUI timerText;
     public TextMeshProUGUI levelText;
-    public GameObject victoryPanel;
     public TextMeshProUGUI waveAnnouncerText;
 
     [Header("Skill Panel")]
@@ -50,7 +49,7 @@ public class GameUIManager : MonoBehaviour
         }
 
         // Kiểm tra các tham chiếu UI
-        if (timerText == null || levelText == null || victoryPanel == null || skillSelectionPanel == null)
+        if (timerText == null || levelText == null ||  skillSelectionPanel == null)
         {
             Debug.LogError("Một hoặc nhiều tham chiếu UI chưa được gán trong Inspector!");
         }
@@ -80,9 +79,6 @@ public class GameUIManager : MonoBehaviour
         isGameActive = true;
         elapsedTime = 0f;
         currentLevel = 1;
-
-        if (victoryPanel != null)
-            victoryPanel.SetActive(false);
 
         if (skillSelectionPanel != null)
             skillSelectionPanel.SetActive(false);
@@ -166,8 +162,7 @@ public class GameUIManager : MonoBehaviour
         isGameActive = false;
         Debug.Log($"CHIẾN THẮNG! Thời gian hoàn thành: {FormatTime(elapsedTime)}");
 
-        if (victoryPanel != null)
-            victoryPanel.SetActive(true);
+      
     }
 
     // --- HỖ TRỢ ---
