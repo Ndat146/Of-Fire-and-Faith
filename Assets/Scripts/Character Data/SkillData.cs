@@ -1,4 +1,5 @@
 // File: SkillData.cs
+using System.Collections.Generic;
 using UnityEngine;
 public enum ProjectileBehaviour
 {
@@ -61,4 +62,7 @@ public class SkillData : ScriptableObject
 
     [Tooltip("Thời gian lướt (tính bằng giây).")]
     public float dashDuration = 0f;
+
+    [Header("Skill Upgrade Levels")]
+    public List<GameObject> skillObjects;  // Danh sách các GameObject hoặc đối tượng chứa animation cho các cấp độ
 }
