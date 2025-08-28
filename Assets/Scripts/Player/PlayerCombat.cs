@@ -354,9 +354,9 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     }
 
     #endregion
-    
+
     #region Death Handling
-    protected override void HandleDeath()
+    public override void HandleDeath()
     {
         base.HandleDeath();
         if (RunManager.Instance != null)

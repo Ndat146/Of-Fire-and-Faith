@@ -2611,7 +2611,7 @@ Transform:
   m_GameObject: {fileID: 637084967}
   serializedVersion: 2
   m_LocalRotation: {x: -2.9103829e-11, y: 1.7927134e-13, z: 5.2174822e-24, w: 1}
-  m_LocalPosition: {x: -7.3646593, y: 1.0099299, z: -10}
+  m_LocalPosition: {x: -5.6501265, y: 1, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3313,60 +3313,6 @@ RectTransform:
   m_AnchoredPosition: {x: 164.89, y: 37}
   m_SizeDelta: {x: 349.193, y: 20.534}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &783631227
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 783631228}
-  - component: {fileID: 783631229}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &783631228
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 783631227}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1822011007}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &783631229
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 783631227}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 98e664313e0188946bc9212deb4d0306, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skillPanel: {fileID: 832582479}
-  skillButtons:
-  - {fileID: 455033052}
-  - {fileID: 1103876248}
-  - {fileID: 553186144}
-  - {fileID: 0}
-  - {fileID: 0}
-  currentEXP: 0
-  expToLevelUp: 100
-  currentLevel: 1
 --- !u!1 &785704949
 GameObject:
   m_ObjectHideFlags: 0
@@ -12120,7 +12066,6 @@ Transform:
   - {fileID: 1440737969}
   - {fileID: 1915801828}
   - {fileID: 902756392}
-  - {fileID: 783631228}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1839548170
@@ -12469,10 +12414,13 @@ MonoBehaviour:
     size: 10
   - tag: HealPopup
     prefab: {fileID: 2202935689326898505, guid: c636470dbf57e1b45b006ee37b93b348, type: 3}
-    size: 10
+    size: 20
   - tag: DamagePopup
     prefab: {fileID: 2202935689326898505, guid: e3154a443878ff1409d729947f016459, type: 3}
-    size: 10
+    size: 50
+  - tag: ExpPopup
+    prefab: {fileID: 2202935689326898505, guid: 62cbb2c7deba3464ab96a79bf98e9774, type: 3}
+    size: 50
 --- !u!1 &1941429212
 GameObject:
   m_ObjectHideFlags: 0
