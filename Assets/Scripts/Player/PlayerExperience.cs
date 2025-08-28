@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
 using System.Linq;
+using System.Collections;
 
 public class PlayerExperience : MonoBehaviour
 {
@@ -18,6 +19,11 @@ public class PlayerExperience : MonoBehaviour
     private GameObject playerInstance; // Instance Player sau khi spawn
     private Slider expBar; // Tìm động ExpBarSlider
     private TextMeshProUGUI levelText; // Tìm động Level
+
+    private bool hasDoubleJump = false;
+    private Queue<int> pendingSkillLevels = new Queue<int>();
+    private bool isChoosingSkill = false;
+
 
     // Danh sách 5 skill
     private List<string> allSkills = new List<string>
@@ -100,13 +106,42 @@ public class PlayerExperience : MonoBehaviour
         Debug.Log($"AddExperience: thêm {amount} EXP, currentExp = {currentExp}, expToNextLevel = {expToNextLevel}");
         currentExp += amount;
 
-        if (currentExp >= expToNextLevel)
+        while (currentExp >= expToNextLevel)
         {
-            LevelUp();
+            LevelUp(); // ✅ Lặp lại cho mỗi cấp đạt được
+        }
+
+        if (pendingSkillLevels.Count > 0 && !isChoosingSkill)
+        {
+            StartCoroutine(HandleSkillSelectionQueue());
         }
 
         UpdateUI();
     }
+
+    private IEnumerator HandleSkillSelectionQueue()
+    {
+        isChoosingSkill = true;
+
+        // Tiến hành chọn kỹ năng cho mỗi cấp trong hàng đợi
+        while (pendingSkillLevels.Count > 0)
+        {
+            int levelToChoose = pendingSkillLevels.Dequeue();  // Lấy cấp độ tiếp theo trong hàng đợi
+            Debug.Log($"Đang chọn kỹ năng cho cấp {levelToChoose}");
+
+            // Chọn kỹ năng cho cấp độ hiện tại
+            ShowSkillSelection();
+
+            // Đợi cho đến khi skill panel bị đóng
+            yield return new WaitUntil(() => !skillPanel.activeSelf);
+
+            // Đảm bảo có một khoảng thời gian chờ nhỏ trước khi chọn kỹ năng cho cấp tiếp theo
+            yield return new WaitForSeconds(0.1f);
+        }
+
+        isChoosingSkill = false;  // Đặt lại trạng thái sau khi hoàn tất chọn kỹ năng
+    }
+
 
     private void LevelUp()
     {
@@ -114,13 +149,38 @@ public class PlayerExperience : MonoBehaviour
         currentExp -= expToNextLevel;
         expToNextLevel += 50;
         Debug.Log($"Player lên cấp {level}, currentExp = {currentExp}, expToNextLevel = {expToNextLevel}");
-
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            SpriteFlasher flasher = player.GetComponent<SpriteFlasher>();
+            if (flasher != null)
+            {
+                flasher.FlashOnce();
+                flasher.Play();
+            }
+            else
+            {
+                Debug.LogWarning("Không tìm thấy SpriteFlasher trên Player!");
+            }
+        }
+        else
+        {
+            Debug.LogWarning("Không tìm thấy GameObject với tag 'Player'!");
+        }
         ShowSkillSelection();
+
+        // Thêm cấp vào hàng đợi để chọn skill sau khi level up
+        if (!pendingSkillLevels.Contains(level))  // Kiểm tra xem cấp đã có trong hàng đợi chưa
+        {
+            pendingSkillLevels.Enqueue(level);
+        }
         UpdateUI();
     }
 
+
     private void ShowSkillSelection()
     {
+        Time.timeScale = 0f;
         Debug.Log("ShowSkillSelection được gọi");
 
         if (skillPanel == null)
@@ -132,6 +192,13 @@ public class PlayerExperience : MonoBehaviour
         {
             Debug.LogError($"skillButtons cần ít nhất 3 Button, chỉ tìm thấy {(skillButtons != null ? skillButtons.Length : 0)}! Vui lòng kéo thả 3 Button từ SkillPanel111 vào trường skillButtons trong Inspector của " + gameObject.name);
             return;
+        }
+
+        // Loại bỏ "Double Jump" nếu đã chọn
+        List<string> availableSkills = new List<string>(allSkills);
+        if (hasDoubleJump) // Kiểm tra nếu Double Jump đã được chọn
+        {
+            availableSkills.Remove("Double Jump (Nhảy đôi)"); // Loại bỏ "Double Jump"
         }
 
         selectedSkills = GetRandomSkills(3);
@@ -161,7 +228,14 @@ public class PlayerExperience : MonoBehaviour
 
     private List<string> GetRandomSkills(int count)
     {
-        return allSkills.OrderBy(x => Random.value).ToList().GetRange(0, Mathf.Min(count, allSkills.Count));
+        var availableSkills = new List<string>(allSkills); // Copy để không ảnh hưởng allSkills gốc
+
+        if (hasDoubleJump)
+        {
+            availableSkills.Remove("Double Jump (Nhảy đôi)");
+        }
+
+        return availableSkills.OrderBy(x => Random.value).Take(Mathf.Min(count, availableSkills.Count)).ToList();
     }
 
     private void SelectSkill(int skillIndex)
@@ -230,12 +304,15 @@ public class PlayerExperience : MonoBehaviour
                 if (movement != null)
                 {
                     movement.SetMaxJumpCount(2); // Cho phép nhảy đôi
+                    hasDoubleJump = true;
                     Debug.Log("Double Jump: Kích hoạt nhảy đôi");
+                    allSkills.Remove("Double Jump (Nhảy đôi)");
                 }
                 break;
         }
 
         CloseSkillPanel();
+        Time.timeScale = 1f;
     }
 
     public void CloseSkillPanel()

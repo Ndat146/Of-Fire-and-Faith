@@ -174,7 +174,6 @@ MonoBehaviour:
     m_Bits: 8
   isGrounded: 0
   footstepSource: {fileID: -1372686190116795853}
-  joystick: {fileID: 0}
 --- !u!114 &6582503320586199778
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196,6 +195,7 @@ MonoBehaviour:
   - {fileID: 6956798703649710252}
   - {fileID: 8712732339260861279}
   isHurt: 0
+  monsterData: {fileID: 0}
   baseSkills: []
   groundLightAttack1: {fileID: 11400000, guid: 93ee1ff65ab4b8a4080128836959b1b7, type: 2}
   groundLightAttack2: {fileID: 11400000, guid: 0ad62af719981294691197ce377f2225, type: 2}
@@ -223,7 +223,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
-  expReward: 20
 --- !u!70 &1199843580496711217
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

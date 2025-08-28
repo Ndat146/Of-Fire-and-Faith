@@ -52,7 +52,6 @@ public class NotificationController : MonoBehaviour
                           });
 
         // <<< THÊM DÒNG NÀY VÀO CUỐI CÙNG >>>
-        // Ra lệnh cho Sequence này bỏ qua Time.timeScale
         notificationSequence.SetUpdate(true);
     }
 }
