@@ -4,11 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="UI UX Login Scene">
+    <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="UI UX gameplay, loading scene">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Joanna/SRoll.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Joanna/SRoll.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/Skills/Dash.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Joanna/Skills/Dash.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Login.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Login.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,12 +40,13 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Assets/Assets Game/Sprite/20250420manaSoulHeaderB-Sheet.png.meta" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Assets Game/Sprite/20250420manaSoulHeaderB-Sheet.png.meta" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Data/Joanna/Joanna Progression.asset" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Data/Joanna/Skills/Dash.asset" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Prefabs/CharacterButton.prefab" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Prefabs/LeaderboardEntry.prefab" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Prefabs/Player/Joanna.prefab" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/LOQ/RiderProjects/ga-08_datn/Assets/Prefabs/Player/Joanna.prefab" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scenes/Player.unity" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/AttackHitbox.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Damageable/HealthSystem.cs" root0="FORCE_HIGHLIGHTING" />
@@ -70,6 +71,9 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemy/Axion.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="false" />
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="QODANA_PROBLEMS_VIEW_TAB" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6
 }</component>
@@ -87,7 +91,7 @@
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;cuonglt-joystick&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;cuonglt-enemyadjust&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
@@ -177,6 +181,8 @@
       <workItem from="1755498809073" duration="3031000" />
       <workItem from="1755586490806" duration="14501000" />
       <workItem from="1755638460018" duration="23778000" />
+      <workItem from="1756320359449" duration="2484000" />
+      <workItem from="1756349795191" duration="8333000" />
     </task>
     <task id="LOCAL-00001" summary="Update MainMenu.unity.meta: change GUID for asset tracking">
       <option name="closed" value="true" />
@@ -490,7 +496,23 @@
       <option name="project" value="LOCAL" />
       <updated>1756309437097</updated>
     </task>
-    <option name="localTasksCounter" value="40" />
+    <task id="LOCAL-00040" summary="adjust normal enemy">
+      <option name="closed" value="true" />
+      <created>1756354208125</created>
+      <option name="number" value="00040" />
+      <option name="presentableId" value="LOCAL-00040" />
+      <option name="project" value="LOCAL" />
+      <updated>1756354208125</updated>
+    </task>
+    <task id="LOCAL-00041" summary="UI UX gameplay, loading scene">
+      <option name="closed" value="true" />
+      <created>1756372947168</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1756372947168</updated>
+    </task>
+    <option name="localTasksCounter" value="42" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -516,8 +538,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="p" />
-    <MESSAGE value="Neggeromancer: Pivot, Animation" />
     <MESSAGE value="di ngu" />
     <MESSAGE value="di ngu2" />
     <MESSAGE value="loi Skulll wolf khong gay sat thuong" />
@@ -541,7 +561,9 @@
     <MESSAGE value="username: user = Player khi bấm play sẽ hiện bảng đặt tên" />
     <MESSAGE value="cameraboundary" />
     <MESSAGE value="UI UX Login Scene" />
-    <option name="LAST_COMMIT_MESSAGE" value="UI UX Login Scene" />
+    <MESSAGE value="adjust normal enemy" />
+    <MESSAGE value="UI UX gameplay, loading scene" />
+    <option name="LAST_COMMIT_MESSAGE" value="UI UX gameplay, loading scene" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

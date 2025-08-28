@@ -83,7 +83,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 8
   m_Sprite: {fileID: -2800876817223335725, guid: b74fa927330b4b94288b80a9662a644a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -220,13 +220,13 @@ MonoBehaviour:
   isHurt: 0
   monsterData: {fileID: 11400000, guid: 657964ac794547949b6d81bfdfed5230, type: 2}
   canFlee: 1
-  visionRange: 4.5
+  visionRange: 5
   visionAngle: 360
-  attackRange: 4
+  attackRange: 3.6
   fleeDistance: 1
   visionObstacleLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   skills:
   - {fileID: 11400000, guid: 793e4c6bc690d4048b4e16a3b2da09bf, type: 2}
   scoreToGive: 0
