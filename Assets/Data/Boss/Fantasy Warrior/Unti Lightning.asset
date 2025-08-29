@@ -20,7 +20,7 @@ MonoBehaviour:
   knockbackForce: 0
   knockbackAngle: 45
   effectPrefab: {fileID: 0}
-  projectilePrefab: {fileID: 5549447237511061444, guid: 4f6700dff816110468f28b0ae89df0e7, type: 3}
+  projectilePrefab: {fileID: 0}
   projectileSpeed: 10
   projectileLifetime: 3
   behaviour: 0
@@ -29,3 +29,5 @@ MonoBehaviour:
   buffDuration: 0
   slowMultiplier: 1
   slowDuration: 0
+  dashSpeed: 0
+  dashDuration: 0

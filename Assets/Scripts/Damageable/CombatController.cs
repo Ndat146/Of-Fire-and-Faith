@@ -142,6 +142,8 @@ public abstract class CombatController : MonoBehaviour, IAttackResponder
         currentSkill = skill;
         anim.SetTrigger(skill.animationTrigger);
     }
+
+
     protected virtual void AnimationEvent_ActionFinished()
     {
         isAttacking = false;

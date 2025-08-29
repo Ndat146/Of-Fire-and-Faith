@@ -27,7 +27,8 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     [Tooltip("Gán asset SkillData cho chiêu buff vào đây")]
     [SerializeField] private SkillData buffSkill;
     [Header("Skill Specifics")]
-    [SerializeField] private Transform projectileSpawnPoint;
+    [SerializeField] private FireballSkill fireballSkill; // FireballSkill chứa script bắn đạn
+
     [Header("Movement Skills")]
     [Tooltip("Kéo asset SkillData của Dash vào đây")]
     public SkillData dashSkillData; // Nơi để chứa asset DashSkill
@@ -42,11 +43,12 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
     private int originalAttackDamage; // Biến để lưu lại sát thương gốc
 
     public float moveSpeed { get; internal set; }
-
+    private PlayerExperience playerExp;
     protected override void Awake()
     {
         base.Awake(); // ✨ Gọi hàm Awake của lớp cha
         movement = GetComponent<PlayerMovement>();
+        playerExp = FindFirstObjectByType<PlayerExperience>();
     }
 
     void Update()
@@ -55,6 +57,8 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
 
         // Cập nhật trạng thái trên không cho Animator
         anim.SetBool("IsGrounded", movement.isGrounded);
+
+
     }
     
     private void OnEnable()
@@ -90,6 +94,13 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
         else
         {
             Debug.LogWarning("Chưa gán SkillData cho Holy Slash trong PlayerCombat!");
+        }
+    }
+    void AttackWithFireball()
+    {
+        if (fireballSkill != null)
+        {
+            fireballSkill.Activate(gameObject, new SkillData { skillName = "Fireball", projectileSpeed = 10f });
         }
     }
     private void HandleDashInput()
@@ -216,47 +227,7 @@ public class PlayerCombat : CombatController // ✨ Kế thừa từ CombatContr
         if (!PlayerInputManager.isInputEnabled) return;
         ExecuteSkill(buffSkill);
     }
-    
-    public void AnimationEvent_SpawnProjectile()
-    {
-        if (currentSkill == null || currentSkill.projectilePrefab == null || projectileSpawnPoint == null) return;
 
-        // Tạo kiếm khí từ prefab
-        GameObject projGO = Instantiate(currentSkill.projectilePrefab, projectileSpawnPoint.position, projectileSpawnPoint.rotation);
-    
-        // Lật hình ảnh của kiếm khí (giữ lại để hình ảnh đúng hướng)
-        projGO.transform.localScale = new Vector3(
-            this.transform.localScale.x,
-            projGO.transform.localScale.y,
-            projGO.transform.localScale.z
-        );
-
-        // ✨ LOGIC MỚI BẮT ĐẦU TỪ ĐÂY
-    
-        // 1. Xác định hướng bắn dựa trên hướng của Player
-        Vector2 moveDirection = transform.localScale.x > 0 ? Vector2.right : Vector2.left;
-
-        // 2. Lấy Rigidbody2D của kiếm khí
-        Rigidbody2D projRb = projGO.GetComponent<Rigidbody2D>();
-
-        // 3. Truyền vận tốc ban đầu cho kiếm khí
-        if (projRb != null)
-        {
-            projRb.linearVelocity = moveDirection * currentSkill.projectileSpeed;
-        }
-
-        // 4. Truyền các thông số khác vào script Projectile
-        Projectile projectile = projGO.GetComponent<Projectile>();
-        if (projectile != null)
-        {
-            projectile.owner = this.gameObject;
-            projectile.damage = Mathf.RoundToInt(stats.baseAttackDamage * currentSkill.damageMultiplier);
-            projectile.knockbackForce = currentSkill.knockbackForce;
-            projectile.lifetime = currentSkill.projectileLifetime;
-            projectile.knockbackAngle = currentSkill.knockbackAngle;
-            projectile.behaviour = currentSkill.behaviour;
-        }
-    }
     #region Input Handling
     // Gọi hàm này từ Input System khi bấm nút Đánh Thường
     public void OnLightAttack()
