@@ -12627,7 +12627,8 @@ GameObject:
   - component: {fileID: 5640951454896021954}
   - component: {fileID: 2057206948750891285}
   - component: {fileID: 4160430075886773003}
-  m_Layer: 0
+  - component: {fileID: 4142019181461838402}
+  m_Layer: 12
   m_Name: Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17461,6 +17462,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &4142019181461838402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3031684874266217537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c42c03d7f9e06345b2856e8a41caecf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3042026622241657209
 GameObject:
   m_ObjectHideFlags: 0
@@ -18938,7 +18951,8 @@ GameObject:
   - component: {fileID: 6065530076094976588}
   - component: {fileID: 497949934093937307}
   - component: {fileID: 2583211438211272837}
-  m_Layer: 0
+  - component: {fileID: 5415360150501328052}
+  m_Layer: 12
   m_Name: Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23772,6 +23786,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &5415360150501328052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3492274694936739791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c42c03d7f9e06345b2856e8a41caecf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3540940115242559239
 GameObject:
   m_ObjectHideFlags: 0
@@ -23957,7 +23983,8 @@ GameObject:
   - component: {fileID: 6184970245397898879}
   - component: {fileID: 509302647153663656}
   - component: {fileID: 2459268592598033590}
-  m_Layer: 0
+  - component: {fileID: 7299981229243860230}
+  m_Layer: 12
   m_Name: Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28791,6 +28818,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &7299981229243860230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3571204462080003068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c42c03d7f9e06345b2856e8a41caecf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3615488829737904612
 GameObject:
   m_ObjectHideFlags: 0
@@ -37966,7 +38005,8 @@ GameObject:
   - component: {fileID: 2725858032384668221}
   - component: {fileID: 8579415375846902506}
   - component: {fileID: 5917816884831924468}
-  m_Layer: 0
+  - component: {fileID: 4687975498593575775}
+  m_Layer: 12
   m_Name: Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42800,6 +42840,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &4687975498593575775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4723760692521476030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c42c03d7f9e06345b2856e8a41caecf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4783909532319890932
 GameObject:
   m_ObjectHideFlags: 0
@@ -43159,7 +43211,8 @@ GameObject:
   - component: {fileID: 5306422762889762474}
   - component: {fileID: 5436987088944311036}
   - component: {fileID: 5435876169868053740}
-  m_Layer: 0
+  - component: {fileID: 2060530444918839987}
+  m_Layer: 12
   m_Name: Flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48002,6 +48055,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &2060530444918839987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5310241364972943466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c42c03d7f9e06345b2856e8a41caecf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5310660984374992282
 GameObject:
   m_ObjectHideFlags: 0
@@ -48013,7 +48078,8 @@ GameObject:
   - component: {fileID: 5312598147754255988}
   - component: {fileID: 5437241437254274322}
   - component: {fileID: 5435977219417593374}
-  m_Layer: 0
+  - component: {fileID: 6181772938148058308}
+  m_Layer: 12
   m_Name: Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52847,6 +52913,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &6181772938148058308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5310660984374992282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c42c03d7f9e06345b2856e8a41caecf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5311295693566347905
 GameObject:
   m_ObjectHideFlags: 0
@@ -55507,7 +55585,8 @@ GameObject:
   - component: {fileID: 6988269878769973100}
   - component: {fileID: 7076574912617195662}
   - component: {fileID: 7075536141913591188}
-  m_Layer: 0
+  - component: {fileID: 2269097532264570891}
+  m_Layer: 12
   m_Name: Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60341,6 +60420,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &2269097532264570891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6985101733031312614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c42c03d7f9e06345b2856e8a41caecf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6985533139031583538
 GameObject:
   m_ObjectHideFlags: 0
@@ -60352,7 +60443,7 @@ GameObject:
   - component: {fileID: 6981966961770251476}
   - component: {fileID: 7076516475780635566}
   - component: {fileID: 7075978063658613066}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Spark
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72145,7 +72236,8 @@ GameObject:
   - component: {fileID: 7393171015520216324}
   - component: {fileID: 7230398153928981222}
   - component: {fileID: 7229360497510588412}
-  m_Layer: 0
+  - component: {fileID: 5618152283056025240}
+  m_Layer: 12
   m_Name: Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76979,6 +77071,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &5618152283056025240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7391131256167427726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c42c03d7f9e06345b2856e8a41caecf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7391280906177935706
 GameObject:
   m_ObjectHideFlags: 0
@@ -76990,7 +77094,7 @@ GameObject:
   - component: {fileID: 7387713487364609724}
   - component: {fileID: 7230060320892651974}
   - component: {fileID: 7228399708702337826}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Spark
   m_TagString: Untagged
   m_Icon: {fileID: 0}

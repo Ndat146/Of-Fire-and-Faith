@@ -1,10 +1,11 @@
 ﻿// GameSettingsManager.cs
+using System;
 using UnityEngine;
 
 public class GameSettingsManager : MonoBehaviour
 {
     public static GameSettingsManager Instance { get; private set; }
-
+    public static event Action<bool> OnVFXSettingChanged;
     private Camera mainCamera;
 
     // Lưu trữ LayerMask để dễ dàng thao tác
@@ -35,13 +36,7 @@ public class GameSettingsManager : MonoBehaviour
     }
 
     // --- Các hàm SetVFX và SetLighting giữ nguyên ---
-    public void SetVFX(bool isEnabled)
-    {
-        if (mainCamera == null) return;
-        if (isEnabled) mainCamera.cullingMask |= (1 << vfxLayer);
-        else mainCamera.cullingMask &= ~(1 << vfxLayer);
-    }
-
+    // Bên trong GameSettingsManager.cs
     void Awake()
     {
         // Thiết lập Singleton
@@ -60,6 +55,23 @@ public class GameSettingsManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
+    // Trong GameSettingsManager.cs
+
+    // Trong GameSettingsManager.cs
+
+    public void SetVFX(bool isEnabled)
+    {
+        // 1. Lưu lại cài đặt mới
+        PlayerPrefs.SetInt("VFXEnabled", isEnabled ? 1 : 0);
+        PlayerPrefs.Save();
+
+        // 2. Phát tín hiệu cho toàn bộ game biết về sự thay đổi
+        Debug.Log($"[GameSettingsManager] Phát tín hiệu OnVFXSettingChanged: {isEnabled}");
+        OnVFXSettingChanged?.Invoke(isEnabled);
+    }
+
+
 
     // Hàm bật/tắt hiển thị layer Ánh sáng động
     public void SetLighting(bool isEnabled)

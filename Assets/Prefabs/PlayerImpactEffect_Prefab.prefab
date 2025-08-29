@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1491420838420576281}
   - component: {fileID: 6421306842475570849}
   - component: {fileID: 4252232397657554207}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: PlayerImpactEffect_Prefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
