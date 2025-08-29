@@ -18,7 +18,7 @@ MonoBehaviour:
   isFlying: 0
   skills:
   - {fileID: 11400000, guid: 997d6f7642db58440b647fe167b825ca, type: 2}
-  scoreValue: 10
-  goldValue: 5
+  scoreValue: 450
+  goldValue: 200
   isBoss: 0
-  expReward: 200
+  expReward: 50

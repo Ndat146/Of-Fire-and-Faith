@@ -14,12 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skillName: 
   animationTrigger: Buff
-  cooldown: 10
+  cooldown: 15
   damageMultiplier: 1
   hitboxIndex: 0
   knockbackForce: 0
+  knockbackAngle: 45
+  effectPrefab: {fileID: 0}
   projectilePrefab: {fileID: 0}
   projectileSpeed: 0
+  projectileLifetime: 3
+  behaviour: 0
   healAmount: 0
-  attackBuffMultiplier: 50
-  buffDuration: 10
+  attackBuffMultiplier: 1.5
+  buffDuration: 4
+  slowMultiplier: 1
+  slowDuration: 0
+  dashSpeed: 0
+  dashDuration: 0
+  projectileLevel: 0

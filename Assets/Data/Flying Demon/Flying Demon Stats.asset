@@ -12,8 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9faef1560e38d34db3fbcdb07f65797, type: 3}
   m_Name: Flying Demon Stats
   m_EditorClassIdentifier: 
-  maxHealth: 100
-  moveSpeed: 5
-  baseAttackDamage: 10
-  goldValue: 10
-  scoreValue: 50
+  maxHealth: 750
+  moveSpeed: 3
+  baseAttackDamage: 185

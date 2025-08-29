@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9faef1560e38d34db3fbcdb07f65797, type: 3}
   m_Name: RiderCoreData
   m_EditorClassIdentifier: 
-  maxHealth: 5000
-  moveSpeed: 5
-  baseAttackDamage: 5
+  maxHealth: 10000
+  moveSpeed: 4
+  baseAttackDamage: 100

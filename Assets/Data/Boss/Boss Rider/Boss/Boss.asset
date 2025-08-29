@@ -20,6 +20,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 92f97500c20dbf547b03e2201ce2c6a8, type: 2}
   - {fileID: 11400000, guid: 0c80a111410fd6a4c93a5f49e5859622, type: 2}
   - {fileID: 11400000, guid: f84e33755fadcfb418f215e1ea436927, type: 2}
-  scoreValue: 10
-  goldValue: 5
+  scoreValue: 1700
+  goldValue: 800
   isBoss: 1
+  expReward: 1300

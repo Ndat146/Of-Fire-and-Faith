@@ -917,7 +917,6 @@ MonoBehaviour:
   - {fileID: 2070482352190113208}
   - {fileID: 5029167226567013118}
   isHurt: 0
-  projectileSpawnPoint: {fileID: 0}
   monsterData: {fileID: 11400000, guid: 8f5e474406ca5c740b456d440cddb2eb, type: 2}
   canMove: 1
   canAttackByRange: 0
@@ -941,11 +940,11 @@ MonoBehaviour:
   numberOfTeleportEffects: 6
   teleportEffectSpawnRadius: 0.2
   healthThreshold: 1000
-  hoverDuration: 10
-  lightningAreaSize: {x: 30, y: 5}
+  hoverDuration: 5
+  lightningAreaSize: {x: 50, y: 5}
   lightningCenter: {fileID: 8184371069311290904}
   jumpForce: 20
-  lightningSpawnInterval: 0.25
+  lightningSpawnInterval: 0.75
 --- !u!50 &1117704149796914464
 Rigidbody2D:
   serializedVersion: 5

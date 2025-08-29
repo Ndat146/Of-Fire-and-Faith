@@ -15,7 +15,7 @@ MonoBehaviour:
   skillName: 
   animationTrigger: Attack
   cooldown: 1
-  damageMultiplier: 10
+  damageMultiplier: 1
   hitboxIndex: 0
   knockbackForce: 1
   knockbackAngle: 50
@@ -31,3 +31,4 @@ MonoBehaviour:
   slowDuration: 0.5
   dashSpeed: 0
   dashDuration: 0
+  projectileLevel: 0

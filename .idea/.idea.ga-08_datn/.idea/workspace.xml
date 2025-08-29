@@ -6,17 +6,111 @@
   <component name="ChangeListManager">
     <list default="true" id="9b88fb1a-06eb-48a5-9461-b90dcfc67938" name="Changes" comment="Amend vào Map">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ga-08_datn/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/image-removebg-preview 1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/image-removebg-preview 1.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/image-removebg-preview.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/image-removebg-preview.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/UI/LoginScene/background_button_login_fast_corner20.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/LoginScene/background_button_login_fast_corner20.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/UI/LoginScene/background_input_field_login_corner20.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/LoginScene/background_input_field_login_corner20.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_controller_512.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_controller_512.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_facebook_512.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_facebook_512.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_google_512.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_google_512.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_password_512.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_password_512.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_user_512.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/LoginScene/icon_user_512.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/10.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/10.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/11.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/11.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/12.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/12.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/13.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/13.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/14.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/14.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/15.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/15.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/16.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/16.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/17.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/17.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/18.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/18.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/19.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/19.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/20.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/20.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/21.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/21.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/22.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/22.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/23.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/23.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/24.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/24.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/25.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/25.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/26.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/26.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/27.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/27.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/28.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/28.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/29.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/29.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/30.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/30.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/4.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/4.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/5.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/5.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/6.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/6.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/7.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/7.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/8.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/8.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/1/9.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/10.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/10.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/11.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/11.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/12.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/12.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/13.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/13.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/14.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/14.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/15.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/15.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/16.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/16.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/17.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/17.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/18.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/18.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/19.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/19.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/20.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/20.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/21.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/21.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/22.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/22.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/23.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/23.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/24.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/24.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/25.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/25.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/26.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/26.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/27.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/27.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/28.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/28.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/29.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/29.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/30.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/30.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/4.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/4.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/5.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/5.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/6.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/6.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/7.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/7.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/8.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/8.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/2/9.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/10.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/10.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/11.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/11.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/12.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/12.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/13.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/13.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/14.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/14.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/15.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/15.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/16.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/16.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/17.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/17.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/18.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/18.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/19.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/19.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/20.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/20.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/21.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/21.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/22.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/22.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/23.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/23.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/24.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/24.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/25.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/25.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/26.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/26.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/27.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/27.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/28.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/28.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/29.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/29.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/30.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/30.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/4.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/4.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/5.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/5.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/6.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/6.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/7.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/7.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/8.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/8.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets Game/Battle vfx/Effects Magic12/3/9.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Arcane Archer/Arcane Archer Attack.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Arcane Archer/Arcane Archer Attack.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Arcane Archer/Arcane Archer Stats.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Arcane Archer/Arcane Archer Stats.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Joanna/Joanna.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Joanna/Joanna.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Room/Room1.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Room/Room1.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GeneratedLocalRepo.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GeneratedLocalRepo.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Arcane Archer/Arcane Archer.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Enemy/Arcane Archer/Arcane Archer.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Maps/Room Arc 1.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Maps/Room Arc 1.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Settings/UniversalRP.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Settings/UniversalRP.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ProjectSettings/AndroidResolverDependencies.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/AndroidResolverDependencies.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/GraphicsSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/GraphicsSettings.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ProjectSettings/GvhProjectSettings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/GvhProjectSettings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ShaderGraphSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ShaderGraphSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -126,6 +220,10 @@
       <option name="WORKING_DIRECTORY" value="C:\Users\mineh\RiderProjects\ga-08_datn" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="USE_EXTERNAL_CONSOLE" value="0" />
+      <option name="ENV_FILE_PATHS" value="" />
+      <option name="REDIRECT_INPUT_PATH" value="" />
+      <option name="PTY_MODE" value="Auto" />
+      <option name="MIXED_MODE_DEBUG" value="0" />
       <method v="2" />
     </configuration>
     <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
@@ -134,6 +232,10 @@
       <option name="WORKING_DIRECTORY" value="C:\Users\mineh\RiderProjects\ga-08_datn" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="USE_EXTERNAL_CONSOLE" value="0" />
+      <option name="ENV_FILE_PATHS" value="" />
+      <option name="REDIRECT_INPUT_PATH" value="" />
+      <option name="PTY_MODE" value="Auto" />
+      <option name="MIXED_MODE_DEBUG" value="0" />
       <method v="2" />
     </configuration>
     <configuration name="Attach to Unity Editor &amp; Play" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="UNITY_ATTACH_AND_PLAY" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost">
@@ -147,6 +249,7 @@
       <option name="selectedOptions">
         <list />
       </option>
+      <option name="useMixedMode" value="false" />
       <method v="2" />
     </configuration>
     <configuration name="Attach to Unity Editor" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="Unity Debug" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost">
@@ -160,6 +263,7 @@
       <option name="selectedOptions">
         <list />
       </option>
+      <option name="useMixedMode" value="false" />
       <method v="2" />
     </configuration>
     <configuration name="Attach to Device" type="UnityDevicePlayer" factoryName="UnityAttachToDevicePlayer">

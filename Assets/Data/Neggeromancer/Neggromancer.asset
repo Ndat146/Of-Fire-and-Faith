@@ -15,6 +15,11 @@ MonoBehaviour:
   monsterName: 
   monsterPrefab: {fileID: 124747210352880100, guid: 630d5331e062c564290d03f96c98abec, type: 3}
   characterData: {fileID: 11400000, guid: bdd7c830b40bf2f41910ac50b5f67aef, type: 2}
+  isFlying: 0
   skills:
   - {fileID: 11400000, guid: 54878bcf0bb66ff4fab1c9b25c784714, type: 2}
   - {fileID: 11400000, guid: d74b1bdb7dc94e948996511c15e62fbb, type: 2}
+  scoreValue: 600
+  goldValue: 250
+  isBoss: 0
+  expReward: 75

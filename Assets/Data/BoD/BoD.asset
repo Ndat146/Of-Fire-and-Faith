@@ -19,7 +19,7 @@ MonoBehaviour:
   skills:
   - {fileID: 11400000, guid: 0b64d5e6866c2ba4c8c091ab3a114778, type: 2}
   - {fileID: 11400000, guid: 0c5f5da3b6576b241896a3e99207882a, type: 2}
-  scoreValue: 10
-  goldValue: 5
+  scoreValue: 300
+  goldValue: 150
   isBoss: 0
-  expReward: 1000
+  expReward: 40

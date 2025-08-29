@@ -15,7 +15,7 @@ MonoBehaviour:
   skillName: Attack2 (1)
   animationTrigger: DoAttack2
   cooldown: 1
-  damageMultiplier: 1
+  damageMultiplier: 1.2
   hitboxIndex: 4
   knockbackForce: 0
   knockbackAngle: 45
@@ -29,3 +29,6 @@ MonoBehaviour:
   buffDuration: 0
   slowMultiplier: 1
   slowDuration: 0
+  dashSpeed: 0
+  dashDuration: 0
+  projectileLevel: 0

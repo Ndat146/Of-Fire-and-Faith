@@ -15,11 +15,20 @@ MonoBehaviour:
   skillName: LA2
   animationTrigger: LA2
   cooldown: 0
-  damageMultiplier: 1.2
+  damageMultiplier: 1.1
   hitboxIndex: 1
   knockbackForce: 0
+  knockbackAngle: 45
+  effectPrefab: {fileID: 0}
   projectilePrefab: {fileID: 0}
   projectileSpeed: 10
+  projectileLifetime: 3
+  behaviour: 0
   healAmount: 0
   attackBuffMultiplier: 0
   buffDuration: 0
+  slowMultiplier: 1
+  slowDuration: 0
+  dashSpeed: 0
+  dashDuration: 0
+  projectileLevel: 0

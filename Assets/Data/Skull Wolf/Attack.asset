@@ -15,10 +15,10 @@ MonoBehaviour:
   skillName: 
   animationTrigger: Attack
   cooldown: 1
-  damageMultiplier: 10
+  damageMultiplier: 1
   hitboxIndex: 0
-  knockbackForce: 2
-  knockbackAngle: 45
+  knockbackForce: 2.5
+  knockbackAngle: 60
   effectPrefab: {fileID: 0}
   projectilePrefab: {fileID: 0}
   projectileSpeed: 10
@@ -29,5 +29,6 @@ MonoBehaviour:
   buffDuration: 0
   slowMultiplier: 0
   slowDuration: 0
-  hitboxEnableDelay: 0
-  hitboxActiveDuration: 0.31
+  dashSpeed: 0
+  dashDuration: 0
+  projectileLevel: 0

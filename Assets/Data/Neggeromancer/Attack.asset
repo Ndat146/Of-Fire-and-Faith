@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skillName: 
   animationTrigger: Attack
-  cooldown: 10
-  damageMultiplier: 1
+  cooldown: 5
+  damageMultiplier: 1.25
   hitboxIndex: 0
   knockbackForce: 1
   knockbackAngle: 45
@@ -28,4 +28,7 @@ MonoBehaviour:
   attackBuffMultiplier: 0
   buffDuration: 0
   slowMultiplier: 0.3
-  slowDuration: 3
+  slowDuration: 1.5
+  dashSpeed: 0
+  dashDuration: 0
+  projectileLevel: 0

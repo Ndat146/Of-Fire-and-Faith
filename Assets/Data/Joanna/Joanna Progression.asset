@@ -13,10 +13,35 @@ MonoBehaviour:
   m_Name: Joanna Progression
   m_EditorClassIdentifier: 
   baseExpToLevelUp: 100
-  hpPerLevel: 15
-  hpBaseCost: 50
-  atkPerLevel: 3
+  expPower: 1.2
+  hpPerLevel: 150
+  hpBaseCost: 75
+  atkPerLevel: 10
   atkBaseCost: 75
-  spdPerLevel: 0.2
-  spdBaseCost: 100
-  costMultiplier: 1.5
+  spdPerLevel: 0.1
+  spdBaseCost: 75
+  maxStatLevel: 50
+  costCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 50
+      value: 100
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

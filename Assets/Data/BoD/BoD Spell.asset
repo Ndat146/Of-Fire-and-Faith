@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skillName: 
   animationTrigger: Cast
-  cooldown: 2
+  cooldown: 5
   damageMultiplier: 2
   hitboxIndex: 0
   knockbackForce: 0
@@ -29,3 +29,6 @@ MonoBehaviour:
   buffDuration: 0
   slowMultiplier: 1
   slowDuration: 0
+  dashSpeed: 0
+  dashDuration: 0
+  projectileLevel: 0

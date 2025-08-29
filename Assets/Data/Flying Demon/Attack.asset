@@ -22,10 +22,13 @@ MonoBehaviour:
   effectPrefab: {fileID: 0}
   projectilePrefab: {fileID: 5123178493006058776, guid: d4f3c4bf6f09e704986de3a568030485, type: 3}
   projectileSpeed: 10
-  projectileLifetime: 3
+  projectileLifetime: 2
   behaviour: 0
   healAmount: 0
   attackBuffMultiplier: 0
   buffDuration: 0
   slowMultiplier: 1
   slowDuration: 0
+  dashSpeed: 0
+  dashDuration: 0
+  projectileLevel: 0

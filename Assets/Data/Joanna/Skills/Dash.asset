@@ -29,5 +29,6 @@ MonoBehaviour:
   buffDuration: 0
   slowMultiplier: 1
   slowDuration: 0
-  dashSpeed: 10
+  dashSpeed: 5
   dashDuration: 0.5
+  projectileLevel: 0

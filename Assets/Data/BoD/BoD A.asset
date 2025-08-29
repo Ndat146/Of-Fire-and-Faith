@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skillName: BoD A
   animationTrigger: Attack
-  cooldown: 5
+  cooldown: 3
   damageMultiplier: 1
   hitboxIndex: 0
   knockbackForce: 0
@@ -31,5 +31,4 @@ MonoBehaviour:
   slowDuration: 0
   dashSpeed: 0
   dashDuration: 0
-  skillObjects: []
-  maxLevel: 3
+  projectileLevel: 0
