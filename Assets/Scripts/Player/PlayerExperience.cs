@@ -12,6 +12,9 @@ public class PlayerExperience : MonoBehaviour
     public int level = 1;
     public int expToNextLevel = 100;
 
+    // Lưu trữ cấp độ hiện tại của từng kỹ năng
+    private Dictionary<string, int> skillLevels = new Dictionary<string, int>();
+
     [Header("References")]
     [SerializeField] private GameObject playerPrefab; // Kéo thả prefab Player từ Project
     [SerializeField] private GameObject skillPanel; // Kéo thả SkillPanel111 từ Scene
@@ -24,15 +27,18 @@ public class PlayerExperience : MonoBehaviour
     private Queue<int> pendingSkillLevels = new Queue<int>();
     private bool isChoosingSkill = false;
 
+    [Header("Skill Settings")]
+    public FireballSkill fireballSkill; // Kéo thả FireballSkill vào đây từ Inspector
 
-    // Danh sách 5 skill
+    // Danh sách các kỹ năng và chỉ số
     private List<string> allSkills = new List<string>
     {
-        "Hyperemia (Tăng lượng máu)",
-        "Heal (Hồi máu)",
-        "Speed Boost (Tăng tốc độ)",
-        "Increase damage (Tăng sát thương)",
-        "Double Jump (Nhảy đôi)"
+        "Fireball", "Ice Blast", "Frostbite"
+    };
+
+    private List<string> allStats = new List<string>
+    {
+        "Health", "Regen", "Speed", "Damage", "Double Jump"
     };
 
     // Lưu skill được chọn khi level up
@@ -53,14 +59,6 @@ public class PlayerExperience : MonoBehaviour
         if (skillPanel == null) Debug.LogError("skillPanel chưa được gán! Vui lòng kéo thả GameObject 'SkillPanel111' từ Scene vào trường skillPanel trong Inspector của " + gameObject.name);
         else
         {
-            // Đặt RectTransform cố định để đảm bảo hiển thị
-            var rectTransform = skillPanel.GetComponent<RectTransform>();
-            rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
-            rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-            rectTransform.anchoredPosition = Vector2.zero;
-            rectTransform.sizeDelta = new Vector2(400, 300);
-            rectTransform.localScale = Vector3.one;
-            Debug.Log($"SkillPanel111 ban đầu: active = {skillPanel.activeSelf}, position = {rectTransform.anchoredPosition}, scale = {rectTransform.localScale}, size = {rectTransform.sizeDelta}");
             skillPanel.SetActive(false);
         }
 
@@ -142,34 +140,13 @@ public class PlayerExperience : MonoBehaviour
         isChoosingSkill = false;  // Đặt lại trạng thái sau khi hoàn tất chọn kỹ năng
     }
 
-    private IEnumerator PlayLevelUpEffectWithDelay(float delay)
-    {
-        // Lệnh này sẽ khiến hàm tạm dừng trong một khoảng thời gian (tính bằng giây)
-        yield return new WaitForSeconds(delay);
 
-        // Sau khi chờ xong, đoạn code bên dưới sẽ được thực thi
-        if (gameObject.activeInHierarchy)
-        {
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-            if (player != null)
-            {
-                SpriteFlasher flasher = player.GetComponent<SpriteFlasher>();
-                if (flasher != null)
-                {
-                    flasher.FlashOnce();
-                    flasher.Play();
-                }
-            }
-        }
-    }
     private void LevelUp()
     {
         level++;
         currentExp -= expToNextLevel;
         expToNextLevel += 50;
         Debug.Log($"Player lên cấp {level}, currentExp = {currentExp}, expToNextLevel = {expToNextLevel}");
-        StartCoroutine(PlayLevelUpEffectWithDelay(0.2f));
-        ShowSkillSelection();
 
         // Thêm cấp vào hàng đợi để chọn skill sau khi level up
         if (!pendingSkillLevels.Contains(level))  // Kiểm tra xem cấp đã có trong hàng đợi chưa
@@ -190,6 +167,7 @@ public class PlayerExperience : MonoBehaviour
             Debug.LogError("skillPanel chưa được gán! Vui lòng kéo thả GameObject 'SkillPanel111' từ Scene vào trường skillPanel trong Inspector của " + gameObject.name);
             return;
         }
+
         if (skillButtons == null || skillButtons.Length < 3)
         {
             Debug.LogError($"skillButtons cần ít nhất 3 Button, chỉ tìm thấy {(skillButtons != null ? skillButtons.Length : 0)}! Vui lòng kéo thả 3 Button từ SkillPanel111 vào trường skillButtons trong Inspector của " + gameObject.name);
@@ -198,16 +176,31 @@ public class PlayerExperience : MonoBehaviour
 
         // Loại bỏ "Double Jump" nếu đã chọn
         List<string> availableSkills = new List<string>(allSkills);
-        if (hasDoubleJump) // Kiểm tra nếu Double Jump đã được chọn
+        if (hasDoubleJump)
         {
-            availableSkills.Remove("Double Jump (Nhảy đôi)"); // Loại bỏ "Double Jump"
+            availableSkills.Remove("Double Jump (Nhảy đôi)");
         }
 
-        selectedSkills = GetRandomSkills(3);
+        List<string> basicStats = new List<string>
+    {
+        "Health", "Regen", "Speed", "Damage"
+    };
+
+        List<string> skillsWithLevels = new List<string>
+    {
+        "Fireball", "Ice Blast", "Frostbite"
+    };
+
+        selectedSkills = GetRandomSkills(3, basicStats, skillsWithLevels);
         Debug.Log($"Chọn 3 skill: {string.Join(", ", selectedSkills)}");
 
+        if (selectedSkills.Count < 3)
+        {
+            Debug.LogError($"Danh sách selectedSkills có {selectedSkills.Count} phần tử, nhưng cần ít nhất 3!");
+            return;
+        }
+
         skillPanel.SetActive(true);
-        Debug.Log($"SkillPanel111 được bật: active = {skillPanel.activeSelf}, position = {skillPanel.GetComponent<RectTransform>().anchoredPosition}, scale = {skillPanel.transform.localScale}");
 
         for (int i = 0; i < skillButtons.Length && i < selectedSkills.Count; i++)
         {
@@ -215,29 +208,75 @@ public class PlayerExperience : MonoBehaviour
             var textComponent = skillButtons[i].GetComponentInChildren<TextMeshProUGUI>(true);
             if (textComponent != null)
             {
-                textComponent.text = selectedSkills[i];
-                Debug.Log($"Button {skillButtons[i].name} hiển thị skill: {selectedSkills[i]}, active = {skillButtons[i].gameObject.activeSelf}");
+                string skillName = selectedSkills[i];
+                string description = "";
+
+                if (skillName.Contains("Lv"))
+                {
+                    description = "(Upgrade)";
+                }
+                else
+                {
+                    switch (skillName)
+                    {
+                        case "Health":
+                            description = "+50 Max HP";
+                            break;
+                        case "Regen":
+                            description = "+50 Heal";
+                            break;
+                        case "Speed":
+                            description = "+2 Move Speed";
+                            break;
+                        case "Damage":
+                            description = "+3 Base Damage";
+                            break;
+                        default:
+                            if (skillName.Contains("Lv"))
+                            {
+                                description = "(Upgrade)";
+                            }
+                            break;
+                    }
+                }
+
+                // Gán text + mô tả với xuống dòng
+                textComponent.text = $"{skillName}\n\n<size=80%><color=#AAAAAA>{description}</color></size>";
+                textComponent.color = Color.cyan;
             }
             else
             {
                 Debug.LogWarning($"Button {skillButtons[i].name} không có TextMeshProUGUI! Vui lòng thêm TextMeshProUGUI vào Button.");
             }
+
             skillButtons[i].onClick.RemoveAllListeners();
             skillButtons[i].onClick.AddListener(() => SelectSkill(index));
-            Debug.Log($"Gắn sự kiện OnClick cho Button {skillButtons[i].name}");
         }
     }
 
-    private List<string> GetRandomSkills(int count)
+    private List<string> GetRandomSkills(int count, List<string> stats, List<string> skillNames)
     {
-        var availableSkills = new List<string>(allSkills); // Copy để không ảnh hưởng allSkills gốc
+        List<string> options = new List<string>();
 
-        if (hasDoubleJump)
+        // ✅ Thêm các chỉ số cơ bản (không có cấp độ)
+        options.AddRange(stats);
+
+        // ✅ Xử lý các kỹ năng có cấp độ (Fireball, Ice Blast, Frostbite...)
+        foreach (string skillName in skillNames)
         {
-            availableSkills.Remove("Double Jump (Nhảy đôi)");
+            // Nếu đã học kỹ năng này, lấy cấp độ tiếp theo
+            int currentLevel = skillLevels.ContainsKey(skillName) ? skillLevels[skillName] : 0;
+
+            // Chỉ thêm vào danh sách nếu chưa đạt cấp 3
+            if (currentLevel < 3)
+            {
+                int nextLevel = currentLevel + 1;
+                options.Add($"{skillName} Lv{nextLevel}");
+            }
         }
 
-        return availableSkills.OrderBy(x => Random.value).Take(Mathf.Min(count, availableSkills.Count)).ToList();
+        // ✅ Trộn ngẫu nhiên và lấy tối đa `count` skill
+        return options.OrderBy(x => Random.value).Take(Mathf.Min(count, options.Count)).ToList();
     }
 
     private void SelectSkill(int skillIndex)
@@ -270,52 +309,138 @@ public class PlayerExperience : MonoBehaviour
         {
             Debug.LogWarning("Player không có HealthSystem component! Skill Heal sẽ không hoạt động.");
         }
-
-        switch (chosenSkill)
+        // ✅ Nếu là kỹ năng có cấp độ (vd: "Fireball Lv1")
+        if (chosenSkill.Contains("Lv"))
         {
-            case "Hyperemia (Tăng lượng máu)":
-                if (health != null)
+            string[] parts = chosenSkill.Split(new string[] { " Lv" }, System.StringSplitOptions.None);
+            string baseSkillName = parts[0];
+            int selectedLevel = int.Parse(parts[1]);
+
+            if (!skillLevels.ContainsKey(baseSkillName))
+                skillLevels[baseSkillName] = 0;
+
+            skillLevels[baseSkillName] = Mathf.Max(skillLevels[baseSkillName], selectedLevel);
+            Debug.Log($"{baseSkillName}: Cập nhật cấp độ lên {skillLevels[baseSkillName]}");
+
+            // Nâng cấp kỹ năng
+            UpgradeSkill(baseSkillName, selectedLevel);
+
+
+            // 🚀 Xử lý hiệu ứng kỹ năng Fireball:
+            if (baseSkillName == "Fireball")
+            {
+                FireballSkill fireballSkill = playerInstance.GetComponent<FireballSkill>();
+                if (fireballSkill != null)
                 {
-                    int newMaxHealth = health.GetMaxHealth() + 50; // Tăng maxHealth thêm 50
-                    health.SetMaxHealth(newMaxHealth); // Cập nhật maxHealth mà không reset currentHealth
-                    Debug.Log($"Hyperemia: Tăng maxHealth lên {newMaxHealth}, currentHealth vẫn là {health.currentHealth}");
+                    // Gọi phương thức Activate của FireballSkill, truyền SkillData
+                    fireballSkill.Activate(playerInstance, new SkillData { skillName = "Fireball", projectileSpeed = 10f });
                 }
-                break;
-            case "Heal (Hồi máu)":
-                if (health != null)
-                {
-                    health.Heal(50); // Hồi 50 HP
-                    Debug.Log("Heal: Hồi 50 HP");
-                }
-                break;
-            case "Speed Boost (Tăng tốc độ)":
-                if (movement != null)
-                {
-                    movement.runSpeed += 2f; // Tăng tốc độ di chuyển
-                    Debug.Log($"Speed Boost: runSpeed tăng lên {movement.runSpeed}");
-                }
-                break;
-            case "Increase damage (Tăng sát thương)":
-                if (combat != null)
-                {
-                    combat.stats.baseAttackDamage += 10; // Tăng 10 sát thương
-                    Debug.Log($"Increase damage: baseAttackDamage tăng lên {combat.stats.baseAttackDamage}");
-                }
-                break;
-            case "Double Jump (Nhảy đôi)":
-                if (movement != null)
-                {
-                    movement.SetMaxJumpCount(2); // Cho phép nhảy đôi
-                    hasDoubleJump = true;
-                    Debug.Log("Double Jump: Kích hoạt nhảy đôi");
-                    allSkills.Remove("Double Jump (Nhảy đôi)");
-                }
-                break;
+            }
+            // 🚀 Sau này bạn có thể xử lý thêm hiệu ứng kỹ năng tại đây
+            ApplySkillUpgrade(baseSkillName, skillLevels[baseSkillName]);
         }
+        else
+        {
+            // ✅ Xử lý các chỉ số không có cấp độ
+            switch (chosenSkill)
+            {
+                case "Health":
+                    if (health != null)
+                    {
+                        int newMaxHealth = health.GetMaxHealth() + 50;
+                        health.SetMaxHealth(newMaxHealth);
+                        Debug.Log($"Hyperemia: Tăng maxHealth lên {newMaxHealth}, currentHealth vẫn là {health.currentHealth}");
+                    }
+                    break;
+
+                case "Regen":
+                    if (health != null)
+                    {
+                        health.Heal(50);
+                        Debug.Log("Heal: Hồi 50 HP");
+                    }
+                    break;
+
+                case "Speed":
+                    if (movement != null)
+                    {
+                        movement.runSpeed += 2f;
+                        Debug.Log($"Speed Boost: runSpeed tăng lên {movement.runSpeed}");
+                    }
+                    break;
+
+                case "Damage":
+                    if (combat != null)
+                    {
+                        combat.stats.baseAttackDamage += 10;
+                        Debug.Log($"Increase damage: baseAttackDamage tăng lên {combat.stats.baseAttackDamage}");
+                    }
+                    break;
+
+                case "Double Jump":
+                    if (movement != null)
+                    {
+                        movement.SetMaxJumpCount(2);
+                        hasDoubleJump = true;
+                        Debug.Log("Double Jump: Kích hoạt nhảy đôi");
+                        allSkills.Remove("Double Jump (Nhảy đôi)");
+                    }
+                    break;
+
+                default:
+                    Debug.LogWarning($"Không có xử lý cho skill: {chosenSkill}");
+                    break;
+            }
+        }
+    
 
         CloseSkillPanel();
         Time.timeScale = 1f;
     }
+
+    public void ApplySkillUpgrade(string skillName, int level)
+    {
+        switch (skillName)
+        {
+            case "Fireball":
+                switch (level)
+                {
+                    case 1:
+                        // Cập nhật hiệu ứng và sát thương của Fireball Lv1
+                        Debug.Log("Fireball Lv1: Tăng sát thương, tốc độ bay...");
+                        break;
+                    case 2:
+                        // Cập nhật hiệu ứng và sát thương của Fireball Lv2
+                        Debug.Log("Fireball Lv2: Tăng sát thương, thêm hiệu ứng...");
+                        break;
+                    case 3:
+                        // Cập nhật hiệu ứng và sát thương của Fireball Lv3
+                        Debug.Log("Fireball Lv3: Tăng sát thương tối đa...");
+                        break;
+                }
+                break;
+
+            case "Ice Blast":
+                switch (level)
+                {
+                    case 1:
+                        // Cập nhật hiệu ứng và sát thương của Ice Blast Lv1
+                        Debug.Log("Ice Blast Lv1: Tăng sát thương...");
+                        break;
+                    case 2:
+                        // Cập nhật hiệu ứng và sát thương của Ice Blast Lv2
+                        Debug.Log("Ice Blast Lv2: Thêm làm chậm...");
+                        break;
+                    case 3:
+                        // Cập nhật hiệu ứng và sát thương của Ice Blast Lv3
+                        Debug.Log("Ice Blast Lv3: Tăng phạm vi và sát thương...");
+                        break;
+                }
+                break;
+        }
+    }
+
+
 
     public void CloseSkillPanel()
     {
@@ -330,7 +455,7 @@ public class PlayerExperience : MonoBehaviour
     {
         if (expBar != null)
         {
-            expBar.maxValue = expToNextLevel;
+            expBar.maxValue = expToNextLevel;   
             expBar.value = currentExp;
             Debug.Log($"Cập nhật ExpBar: value = {expBar.value}, maxValue = {expBar.maxValue}");
         }
@@ -341,4 +466,26 @@ public class PlayerExperience : MonoBehaviour
             Debug.Log($"Cập nhật Level Text: {levelText.text}");
         }
     }
+    public int GetSkillLevel(string skillName)
+    {
+        if (skillLevels.TryGetValue(skillName, out int level))
+        {
+            return level;
+        }
+        return 0;
+    }
+
+    // Hàm để nâng cấp kỹ năng (có thể được gọi khi người chơi lên cấp hoặc thông qua giao diện người dùng)
+    public void UpgradeSkill(string skillName, int level)
+    {
+        if (!skillLevels.ContainsKey(skillName))
+        {
+            skillLevels.Add(skillName, 0); // Nếu kỹ năng chưa tồn tại, thêm vào với cấp độ 0
+        }
+
+        // Nâng cấp kỹ năng lên cấp độ mới
+        skillLevels[skillName] = Mathf.Max(skillLevels[skillName], level);
+        Debug.Log($"{skillName}: Cập nhật cấp độ lên {skillLevels[skillName]}");
+    }
+
 }

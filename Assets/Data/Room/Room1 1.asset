@@ -16,11 +16,13 @@ MonoBehaviour:
   waves:
   - waveName: axion
     monstersInWave:
-    - monsterData: {fileID: 11400000, guid: d2f1f005e6434154b8a8aa221b1c4868, type: 2}
-      minCount: 1
-      maxCount: 1
+    - monsterData: {fileID: 11400000, guid: b0ca86a4e9af44540a1d681849fc3f6f, type: 2}
+      minCount: 20
+      maxCount: 20
   - waveName: axion
     monstersInWave:
     - monsterData: {fileID: 11400000, guid: 8f5e474406ca5c740b456d440cddb2eb, type: 2}
       minCount: 1
       maxCount: 1
+  defaultGameplayMusic: Background Gameplay
+  musicTriggers: []

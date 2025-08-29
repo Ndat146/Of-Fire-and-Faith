@@ -1,4 +1,5 @@
 // File: SkillData.cs
+using System.Collections.Generic;
 using UnityEngine;
 public enum ProjectileBehaviour
 {
@@ -61,4 +62,8 @@ public class SkillData : ScriptableObject
 
     [Tooltip("Thời gian lướt (tính bằng giây).")]
     public float dashDuration = 0f;
+
+    [Header("Projectile Info")]
+    public int projectileLevel;
+
 }

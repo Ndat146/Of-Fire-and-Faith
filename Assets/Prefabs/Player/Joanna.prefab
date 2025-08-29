@@ -47,6 +47,7 @@ Transform:
   - {fileID: 3296242637240564525}
   - {fileID: 1432745348544394098}
   - {fileID: 7223934538682445567}
+  - {fileID: 850052480974265278}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &419475041490559679
@@ -195,6 +196,7 @@ MonoBehaviour:
   - {fileID: 6956798703649710252}
   - {fileID: 8712732339260861279}
   isHurt: 0
+  projectileSpawnPoint: {fileID: 1432745348544394098}
   monsterData: {fileID: 0}
   baseSkills: []
   groundLightAttack1: {fileID: 11400000, guid: 93ee1ff65ab4b8a4080128836959b1b7, type: 2}
@@ -207,7 +209,7 @@ MonoBehaviour:
   holySlashSkill: {fileID: 11400000, guid: 5d807718bb2e3774790797df74e00c95, type: 2}
   healSkill: {fileID: 11400000, guid: c3fb8bfb404c71e4f8271ca8ee5bc784, type: 2}
   buffSkill: {fileID: 11400000, guid: 40ed7033fef66a24f94680f53c7da13f, type: 2}
-  projectileSpawnPoint: {fileID: 1432745348544394098}
+  fireballSkill: {fileID: 0}
   dashSkillData: {fileID: 11400000, guid: 15101146b5bd7604b927420bc7f7fc08, type: 2}
   overheadSpawnPoint: {fileID: 0}
 --- !u!114 &5207515397141835249
@@ -811,6 +813,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   healthSystem: {fileID: 5207515397141835249}
+--- !u!1 &5345679092890625909
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 850052480974265278}
+  m_Layer: 0
+  m_Name: Shot point
+  m_TagString: Untagged
+  m_Icon: {fileID: 6519382022992737161, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &850052480974265278
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5345679092890625909}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.443, y: -0.029, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2978591197243121899}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6350311809056756659
 GameObject:
   m_ObjectHideFlags: 0
