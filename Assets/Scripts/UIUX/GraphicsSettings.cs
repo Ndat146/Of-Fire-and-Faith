@@ -60,19 +60,24 @@ public class GraphicsSettings : MonoBehaviour
     // <<< ĐỔI TÊN HÀM: từ SaveSettings thành tên này để UIManager gọi
     public void SaveSettings()
     {
+        // <<< THÊM DÒNG NÀY VÀO >>>
+        // 1. Áp dụng các thay đổi từ toggle vào game ngay lập tức
+        ApplyAdvancedToggles();
+
+        // 2. Lưu các trạng thái hiện tại vào PlayerPrefs (giữ nguyên code cũ)
         PlayerPrefs.SetInt("QualityIndex", currentQualityIndex);
         PlayerPrefs.SetInt("FpsIndex", currentFpsIndex);
         PlayerPrefs.SetInt("LightingEnabled", lightingToggle.isOn ? 1 : 0);
         PlayerPrefs.SetInt("VFXEnabled", vfxToggle.isOn ? 1 : 0);
         PlayerPrefs.Save();
 
-        // <<< THÊM VÀO: Cập nhật trạng thái đã lưu sau khi bấm nút
+        // Cập nhật trạng thái đã lưu sau khi bấm nút
         CaptureSavedState();
 
-        Debug.Log("Graphics Settings Saved!");
+        Debug.Log("Graphics Settings Saved & Applied!");
         if (notificationController != null)
         {
-            notificationController.ShowNotification("Đã lưu thành công");
+            notificationController.ShowNotification("");
         }
     }
 
@@ -123,14 +128,8 @@ public class GraphicsSettings : MonoBehaviour
 
     private void ApplyQualitySetting()
     {
+        // Hàm này bây giờ chỉ chịu trách nhiệm thay đổi Quality Level tổng thể
         QualitySettings.SetQualityLevel(currentQualityIndex);
-        switch (currentQualityIndex)
-        {
-            case 0: lightingToggle.isOn = false; vfxToggle.isOn = false; break;
-            case 1: lightingToggle.isOn = true; vfxToggle.isOn = false; break;
-            case 2: lightingToggle.isOn = true; vfxToggle.isOn = true; break;
-        }
-        ApplyAdvancedToggles();
     }
 
     private void ApplyFpsSetting()

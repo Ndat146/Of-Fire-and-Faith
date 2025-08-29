@@ -269,7 +269,7 @@ public class UIManager : MonoBehaviour
     {
         // Thực thi hành động đã được lưu trong biến onConfirmAction ở hàm BackToSettingsSelection()
         onConfirmAction?.Invoke();
-        // Sau khi thực thi xong, đóng panel hỏi lại
+
         AnimatePanel(panelConfirmation, false);
     }
 
