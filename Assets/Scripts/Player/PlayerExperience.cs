@@ -148,6 +148,29 @@ public class PlayerExperience : MonoBehaviour
         expToNextLevel += 50;
         Debug.Log($"Player lên cấp {level}, currentExp = {currentExp}, expToNextLevel = {expToNextLevel}");
 
+        // ✅ Mỗi cấp lên, tăng Health & Regen theo cấp
+        if (playerInstance != null)
+        {
+            HealthSystem health = playerInstance.GetComponent<HealthSystem>();
+            if (health != null)
+            {
+                // --- Tăng Max Health (Health) ---
+                int addMaxHealthPerLevel = 100; // tăng 100 máu tối đa mỗi cấp
+                int newMaxHealth = health.GetMaxHealth() + addMaxHealthPerLevel;
+                health.SetMaxHealth(newMaxHealth);
+                Debug.Log($"[LEVEL UP] +{addMaxHealthPerLevel} MaxHP. MaxHP hiện tại: {newMaxHealth}");
+
+                // --- Hồi máu tức thì (Regen) ---
+                int healAmountPerLevel = 200; // hồi 100 HP mỗi cấp
+                health.Heal(healAmountPerLevel);
+                Debug.Log($"[LEVEL UP] +{healAmountPerLevel} HP hồi tức thì (Regen). Current HP: {health.currentHealth}/{health.GetMaxHealth()}");
+            }
+            else
+            {
+                Debug.LogWarning("Không tìm thấy HealthSystem trên PlayerInstance!");
+            }
+        }
+
         // Thêm cấp vào hàng đợi để chọn skill sau khi level up
         if (!pendingSkillLevels.Contains(level))  // Kiểm tra xem cấp đã có trong hàng đợi chưa
         {
@@ -220,10 +243,13 @@ public class PlayerExperience : MonoBehaviour
                     switch (skillName)
                     {
                         case "Health":
-                            description = "+50 Max HP";
+                            int addMaxHealthPerLevel = 100; // ✅ khớp với giá trị thật trong LevelUp()
+                            description = $"+{addMaxHealthPerLevel} Max HP";
                             break;
+
                         case "Regen":
-                            description = "+50 Heal";
+                            int healAmountPerLevel = 200; // ✅ khớp với giá trị hồi tức thì
+                            description = $"+{healAmountPerLevel} Heal (Instant)";
                             break;
                         case "Speed":
                             description = "+2 Move Speed";
@@ -347,7 +373,7 @@ public class PlayerExperience : MonoBehaviour
                 case "Health":
                     if (health != null)
                     {
-                        int newMaxHealth = health.GetMaxHealth() + 50;
+                        int newMaxHealth = health.GetMaxHealth() + 100;
                         health.SetMaxHealth(newMaxHealth);
                         Debug.Log($"Hyperemia: Tăng maxHealth lên {newMaxHealth}, currentHealth vẫn là {health.currentHealth}");
                     }
@@ -356,8 +382,8 @@ public class PlayerExperience : MonoBehaviour
                 case "Regen":
                     if (health != null)
                     {
-                        health.Heal(50);
-                        Debug.Log("Heal: Hồi 50 HP");
+                        health.Heal(200);
+                        Debug.Log("Heal: Hồi 200 HP");
                     }
                     break;
 

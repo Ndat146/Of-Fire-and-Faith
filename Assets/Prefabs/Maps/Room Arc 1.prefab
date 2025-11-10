@@ -10087,7 +10087,8 @@ PolygonCollider2D:
       - {x: -2.0000854, y: 0.16697264}
       - {x: -2.0007946, y: 0.042105094}
       - {x: -1.3127403, y: 0.037087813}
-      - {x: -1.3125337, y: -0.20801103}
+      - {x: -1.9897288, y: 0.0061616004}
+      - {x: -1.9527619, y: -0.56578577}
       - {x: -1.1252984, y: -0.2084142}
       - {x: -1.1263349, y: -0.020333542}
       - {x: 0.1560821, y: -0.021565028}
@@ -17986,7 +17987,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -8
   m_Sprite: {fileID: 21300160, guid: 7810966f0f690954c87305933cabf2b0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

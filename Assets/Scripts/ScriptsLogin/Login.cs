@@ -1,4 +1,5 @@
-﻿using Firebase.Auth;
+﻿using Firebase;
+using Firebase.Auth;
 using Firebase.Extensions;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -7,28 +8,21 @@ using System.Collections;
 
 public class Login : MonoBehaviour
 {
-    //Đăng ký
     [Header("Register")]
     public InputField ipRegisterEmail;
     public InputField ipRegisterPassword;
     public Button buttonRegister;
 
-    //Đăng nhập
     [Header("Login")]
     public InputField ipLoginEmail;
     public InputField ipLoginPassword;
     public Button buttonLogin;
 
-    //Quên mật khẩu
     [Header("Forgot Password")]
     public InputField ipForgotPasswordEmail;
     public Button buttonForgotPassword;
     public GameObject forgotPasswordForm;
 
-    // Firebase Authentication --> đăng kí, đăng nhập
-    private FirebaseAuth auth;
-
-    //Chuyển đổi qua lại giữa đăng ký, đăng nhập
     [Header("Switch form")]
     public Button buttonMoveToSignIn;
     public Button buttonMoveToRegister;
@@ -40,21 +34,35 @@ public class Login : MonoBehaviour
 
     [Header("Email Verification")]
     public Button buttonResendVerification;
-    public Text verificationStatusText; // Hiển thị trạng thái xác minh
+    public Text verificationStatusText;
 
     [Header("Scene Names")]
-    public string loadingSceneName = "LoadScene";
     public string mainMenuSceneName = "MainMenu";
 
-    private void Start()
+    private FirebaseAuth auth;
+    private bool firebaseReady = false;
+
+    private IEnumerator Start()
     {
         if (SceneFader.Instance != null)
         {
-            // Ra lệnh cho màn hình mờ dần vào (từ đen sang trong suốt)
-            SceneFader.Instance.FadeIn(0.5f); // 0.5f là thời gian, bạn có thể thay đổi
+            SceneFader.Instance.FadeIn(0.5f);
         }
-        auth = FirebaseAuth.DefaultInstance;
 
+        // Chờ Firebase khởi tạo
+        Debug.Log("[Login] Đang chờ Firebase khởi tạo...");
+        yield return StartCoroutine(WaitForFirebaseReady());
+
+        if (!firebaseReady)
+        {
+            Debug.LogError("[Login] Firebase chưa sẵn sàng. Không thể tiếp tục.");
+            yield break;
+        }
+
+        auth = FirebaseAuth.DefaultInstance;
+        Debug.Log("<color=green>[Login] FirebaseAuth đã sẵn sàng!</color>");
+
+        // Gán sự kiện nút
         buttonRegister.onClick.AddListener(RegisterAccountWithFirebase);
         buttonLogin.onClick.AddListener(SignInAndLoadData);
         buttonMoveToRegister.onClick.AddListener(SwitchToRegisterForm);
@@ -65,162 +73,200 @@ public class Login : MonoBehaviour
         buttonBackToLogin.onClick.AddListener(SwitchToLoginForm);
     }
 
+    private IEnumerator WaitForFirebaseReady()
+    {
+        var checkTask = FirebaseApp.CheckAndFixDependenciesAsync();
+        yield return new WaitUntil(() => checkTask.IsCompleted);
+
+        var status = checkTask.Result;
+        if (status == DependencyStatus.Available)
+        {
+            firebaseReady = true;
+            Debug.Log("<color=green>[Firebase] Firebase đã sẵn sàng!</color>");
+        }
+        else
+        {
+            Debug.LogError("[Firebase] Firebase lỗi: " + status);
+            firebaseReady = false;
+        }
+    }
+
+    // ======== ĐĂNG KÝ ==========
     public void RegisterAccountWithFirebase()
     {
+        Debug.Log("[Login] Bắt đầu đăng ký tài khoản...");
         string email = ipRegisterEmail.text;
         string password = ipRegisterPassword.text;
+
+        if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+        {
+            Debug.LogError("[Login] Email hoặc mật khẩu trống!");
+            if (verificationStatusText != null)
+                verificationStatusText.text = "Email hoặc mật khẩu trống!";
+            return;
+        }
+
+        if (auth == null)
+        {
+            Debug.LogError("[Login] FirebaseAuth chưa được khởi tạo!");
+            return;
+        }
 
         auth.CreateUserWithEmailAndPasswordAsync(email, password)
             .ContinueWithOnMainThread(task =>
             {
                 if (task.IsCanceled)
                 {
-                    Debug.LogError("Đăng ký bị hủy.");
-                    if (verificationStatusText != null)
-                        verificationStatusText.text = "Đăng ký bị hủy.";
+                    Debug.LogError("[Login] Đăng ký bị hủy.");
                     return;
                 }
 
                 if (task.IsFaulted)
                 {
-                    Debug.LogError("Đăng ký thất bại: " + task.Exception.Message);
+                    Debug.LogError("[Login] Đăng ký thất bại: " + task.Exception);
                     if (verificationStatusText != null)
                         verificationStatusText.text = "Đăng ký thất bại: " + task.Exception.Message;
                     return;
                 }
 
-                if (task.IsCompleted)
-                {
-                    FirebaseUser user = task.Result.User;
-                    Debug.Log("Đăng ký thành công");
-                    if (verificationStatusText != null)
-                        verificationStatusText.text = "Đăng ký thành công. Vui lòng kiểm tra email để xác minh.";
+                FirebaseUser user = task.Result.User;
+                Debug.Log("<color=green>[Login] Đăng ký thành công:</color> " + user.Email);
+                if (verificationStatusText != null)
+                    verificationStatusText.text = "Đăng ký thành công. Kiểm tra email xác minh.";
 
-                    // Gửi email xác minh
-                    SendVerificationEmail(user);
-                }
+                SendVerificationEmail(user);
+                registerForm.SetActive(true); // Giữ form không bị ẩn
             });
     }
-    // Trong Login.cs
-    // Thay đổi chữ ký hàm để có "async void"
+
+    // ======== ĐĂNG NHẬP ==========
     public async void SignInAndLoadData()
     {
+        Debug.Log("[Login] Bắt đầu đăng nhập...");
+
         string email = ipLoginEmail.text;
         string password = ipLoginPassword.text;
 
-        Debug.Log("[Login] Bắt đầu quá trình đăng nhập...");
-        if (verificationStatusText != null) verificationStatusText.text = "Đang đăng nhập...";
+        if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+        {
+            Debug.LogError("[Login] Email hoặc mật khẩu trống!");
+            return;
+        }
+
+        if (auth == null)
+        {
+            Debug.LogError("[Login] FirebaseAuth chưa được khởi tạo!");
+            return;
+        }
 
         try
         {
-            // 1. ĐỢI ĐĂNG NHẬP THÀNH CÔNG
             var authResult = await auth.SignInWithEmailAndPasswordAsync(email, password);
             FirebaseUser user = authResult.User;
-            
-            Debug.Log($"[Login] Đăng nhập thành công với user: {user.Email}");
 
-            if (user.IsEmailVerified)
+            if (user == null)
             {
-                // 2. KHỞI TẠO & LẤY USER ID
+                Debug.LogError("[Login] Không nhận được user từ Firebase!");
+                return;
+            }
+
+            Debug.Log($"[Login] Đăng nhập thành công: {user.Email}, Verified = {user.IsEmailVerified}");
+
+            if (!user.IsEmailVerified)
+            {
+                Debug.LogWarning("[Login] Email chưa được xác minh!");
+                if (verificationStatusText != null)
+                    verificationStatusText.text = "Vui lòng xác minh email trước khi đăng nhập.";
+                return;
+            }
+
+            // Nếu bạn có FirebaseDataManager
+            if (FirebaseDataManager.Instance != null)
+            {
                 FirebaseDataManager.Instance.Initialize();
-                Debug.Log("[Login] FirebaseDataManager đã được khởi tạo.");
-                
-                // 3. TẢI DỮ LIỆU NGƯỜI CHƠI
-                if (verificationStatusText != null) verificationStatusText.text = "Đang tải dữ liệu...";
                 bool loadSuccess = await FirebaseDataManager.Instance.LoadPlayerData();
+                Debug.Log("[Login] LoadPlayerData trả về: " + loadSuccess);
 
                 if (loadSuccess)
                 {
-                    // 4. CHUYỂN SCENE KHI MỌI THỨ HOÀN TẤT
-                    Debug.Log("[Login] Tải dữ liệu thành công! Chuyển sang MainMenu.");
+                    Debug.Log("[Login] Tải dữ liệu thành công → chuyển scene MainMenu");
                     SceneManager.LoadScene(mainMenuSceneName);
                 }
                 else
                 {
-                    Debug.LogError("[Login] Tải dữ liệu thất bại sau khi đăng nhập.");
-                    if (verificationStatusText != null) verificationStatusText.text = "Lỗi: Không thể tải dữ liệu.";
+                    Debug.LogError("[Login] Lỗi tải dữ liệu người chơi!");
                 }
             }
             else
             {
-                Debug.LogWarning("[Login] Đăng nhập thành công nhưng email chưa được xác minh.");
-                if (verificationStatusText != null) verificationStatusText.text = "Vui lòng xác minh email của bạn.";
+                Debug.LogWarning("[Login] FirebaseDataManager chưa tồn tại, vào MainMenu luôn.");
+                SceneManager.LoadScene(mainMenuSceneName);
             }
         }
         catch (System.Exception ex)
         {
             Debug.LogError($"[Login] Đăng nhập thất bại: {ex.Message}");
             if (verificationStatusText != null)
-            {
-                // Hiển thị chi tiết lỗi ra màn hình để bạn có thể đọc khi build
-                verificationStatusText.text = $"Lỗi: {ex.Message}";
-            }
+                verificationStatusText.text = $"Lỗi đăng nhập: {ex.Message}";
         }
     }
 
+    // ======== EMAIL XÁC MINH ==========
     private void SendVerificationEmail(FirebaseUser user)
     {
-        if (user != null)
+        if (user == null)
         {
-            user.SendEmailVerificationAsync().ContinueWithOnMainThread(task =>
-            {
-                if (task.IsCanceled)
-                {
-                    Debug.LogError("Gửi email xác minh bị hủy.");
-                    if (verificationStatusText != null)
-                        verificationStatusText.text = "Gửi email xác minh bị hủy.";
-                    return;
-                }
-                if (task.IsFaulted)
-                {
-                    Debug.LogError("Gửi email xác minh thất bại: " + task.Exception.Message);
-                    if (verificationStatusText != null)
-                        verificationStatusText.text = "Gửi email xác minh thất bại.";
-                    return;
-                }
-                if (task.IsCompleted)
-                {
-                    Debug.Log("Email xác minh đã được gửi đến " + user.Email);
-                    if (verificationStatusText != null)
-                        verificationStatusText.text = "Email xác minh đã được gửi. Vui lòng kiểm tra hộp thư.";
-                }
-            });
+            Debug.LogError("[Login] Không có user để gửi email xác minh.");
+            return;
         }
+
+        user.SendEmailVerificationAsync().ContinueWithOnMainThread(task =>
+        {
+            if (task.IsCanceled)
+            {
+                Debug.LogError("[Login] Gửi email xác minh bị hủy.");
+                return;
+            }
+            if (task.IsFaulted)
+            {
+                Debug.LogError("[Login] Gửi email xác minh thất bại: " + task.Exception);
+                return;
+            }
+
+            Debug.Log("[Login] Email xác minh đã được gửi đến " + user.Email);
+            if (verificationStatusText != null)
+                verificationStatusText.text = "Đã gửi email xác minh. Kiểm tra hộp thư.";
+        });
     }
 
     public void ResendVerificationEmail()
     {
         FirebaseUser user = auth.CurrentUser;
-        if (user != null)
+        if (user == null)
         {
-            if (!user.IsEmailVerified)
-            {
-                SendVerificationEmail(user);
-            }
-            else
-            {
-                Debug.Log("Email đã được xác minh.");
-                if (verificationStatusText != null)
-                    verificationStatusText.text = "Email đã được xác minh.";
-            }
+            Debug.LogWarning("[Login] Không tìm thấy người dùng. Đăng nhập lại trước khi gửi email xác minh.");
+            return;
+        }
+
+        if (!user.IsEmailVerified)
+        {
+            SendVerificationEmail(user);
         }
         else
         {
-            Debug.Log("Không tìm thấy người dùng. Vui lòng đăng nhập lại.");
+            Debug.Log("[Login] Email đã được xác minh.");
             if (verificationStatusText != null)
-                verificationStatusText.text = "Vui lòng đăng nhập để gửi lại email xác minh.";
+                verificationStatusText.text = "Email đã được xác minh.";
         }
     }
 
+    // ======== QUÊN MẬT KHẨU ==========
     public void SendPasswordResetEmail()
     {
         string email = ipForgotPasswordEmail.text;
-
         if (string.IsNullOrEmpty(email))
         {
-            Debug.LogError("Vui lòng nhập email để đặt lại mật khẩu.");
-            if (verificationStatusText != null)
-                verificationStatusText.text = "Vui lòng nhập email để đặt lại mật khẩu.";
+            Debug.LogError("[Login] Vui lòng nhập email để đặt lại mật khẩu.");
             return;
         }
 
@@ -228,27 +274,22 @@ public class Login : MonoBehaviour
         {
             if (task.IsCanceled)
             {
-                Debug.LogError("Gửi email đặt lại mật khẩu bị hủy.");
-                if (verificationStatusText != null)
-                    verificationStatusText.text = "Gửi email đặt lại mật khẩu bị hủy.";
+                Debug.LogError("[Login] Gửi email đặt lại mật khẩu bị hủy.");
                 return;
             }
             if (task.IsFaulted)
             {
-                Debug.LogError("Gửi email đặt lại mật khẩu thất bại: " + task.Exception.Message);
-                if (verificationStatusText != null)
-                    verificationStatusText.text = "Gửi email đặt lại mật khẩu thất bại.";
+                Debug.LogError("[Login] Gửi email đặt lại mật khẩu thất bại: " + task.Exception);
                 return;
             }
-            if (task.IsCompleted)
-            {
-                Debug.Log("Email đặt lại mật khẩu đã được gửi đến " + email);
-                if (verificationStatusText != null)
-                    verificationStatusText.text = "Email đặt lại mật khẩu đã được gửi. Vui lòng kiểm tra hộp thư.";
-            }
+
+            Debug.Log("[Login] Email đặt lại mật khẩu đã được gửi đến " + email);
+            if (verificationStatusText != null)
+                verificationStatusText.text = "Đã gửi email đặt lại mật khẩu.";
         });
     }
 
+    // ======== SWITCH UI ==========
     public void SwitchToRegisterForm()
     {
         loginForm.SetActive(false);

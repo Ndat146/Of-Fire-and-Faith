@@ -265,27 +265,30 @@ public class FirebaseDataManager : MonoBehaviour
     // Được gọi khi người dùng chuyển app hoặc click ra ngoài cửa sổ game
     private void OnApplicationFocus(bool hasFocus)
     {
-        if (!hasFocus)
+        // Chỉ lưu nếu đã đăng nhập và dữ liệu đã tải
+        if (!hasFocus && auth != null && auth.CurrentUser != null && IsDataLoaded)
         {
             _ = SavePlayerData();
         }
     }
 
-    // Được gọi khi game bị tạm dừng (trên mobile)
     private void OnApplicationPause(bool isPaused)
     {
-        if (isPaused)
+        // Chỉ lưu nếu đã đăng nhập và dữ liệu đã tải
+        if (isPaused && auth != null && auth.CurrentUser != null && IsDataLoaded)
         {
             _ = SavePlayerData();
         }
     }
 
-    // Được gọi ngay trước khi game tắt hoàn toàn
     private void OnApplicationQuit()
     {
-        // Ở đây không dùng async await được, nhưng hàm SavePlayerData đã được thiết kế
-        // để chạy nền nên vẫn ổn định.
-        _ = SavePlayerData();
+        // Chỉ lưu nếu đã đăng nhập và dữ liệu đã tải
+        if (auth != null && auth.CurrentUser != null && IsDataLoaded)
+        {
+            _ = SavePlayerData();
+        }
     }
+
     #endregion
 }

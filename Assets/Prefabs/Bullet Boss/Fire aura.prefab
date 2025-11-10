@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1416065596212355985}
   - component: {fileID: 8283452490779801475}
   - component: {fileID: 4522233410010804273}
-  m_Layer: 11
+  m_Layer: 0
   m_Name: Fire aura
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -923,6 +923,7 @@ GameObject:
   - component: {fileID: 1659766836}
   - component: {fileID: 1659766835}
   - component: {fileID: 1659766837}
+  - component: {fileID: 1659766838}
   m_Layer: 0
   m_Name: Manager
   m_TagString: Untagged
@@ -972,6 +973,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AllCharacters:
   - {fileID: 11400000, guid: f271b895435198b4f889944cb99ffe6c, type: 2}
+--- !u!114 &1659766838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1659766834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99a3fe69d06dc114686ac3e1a709bcd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1771849500
 GameObject:
   m_ObjectHideFlags: 0

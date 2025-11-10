@@ -582,6 +582,68 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 358124556}
   m_CullTransparentMesh: 1
+--- !u!1 &497228188
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 497228190}
+  - component: {fileID: 497228189}
+  m_Layer: 0
+  m_Name: Login
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &497228189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497228188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06afe52b6f4d5374a96f86035f111aa4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ipRegisterEmail: {fileID: 1246847871}
+  ipRegisterPassword: {fileID: 1246847870}
+  buttonRegister: {fileID: 1246847869}
+  ipLoginEmail: {fileID: 1002072450}
+  ipLoginPassword: {fileID: 1948499507}
+  buttonLogin: {fileID: 2066542797}
+  ipForgotPasswordEmail: {fileID: 254366476}
+  buttonForgotPassword: {fileID: 1579857051}
+  forgotPasswordForm: {fileID: 852847723}
+  buttonMoveToSignIn: {fileID: 1250194971}
+  buttonMoveToRegister: {fileID: 932044129}
+  buttonMoveToForgotPassword: {fileID: 2041545053}
+  buttonBackToLogin: {fileID: 1579857051}
+  loginForm: {fileID: 355517177}
+  registerForm: {fileID: 736229263}
+  buttonResendVerification: {fileID: 610791866}
+  verificationStatusText: {fileID: 588867863}
+  mainMenuSceneName: MainMenu
+--- !u!4 &497228190
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497228188}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &588867861
 GameObject:
   m_ObjectHideFlags: 0
@@ -898,6 +960,96 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1540397640563575175, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
   m_PrefabInstance: {fileID: 1246847868}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1109323458
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1109323462}
+  - component: {fileID: 1109323461}
+  - component: {fileID: 1109323460}
+  - component: {fileID: 1109323459}
+  m_Layer: 0
+  m_Name: GameObject (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1109323459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109323458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9196ec02399044898c797c4e451fdbf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AllCharacters:
+  - {fileID: 11400000, guid: f271b895435198b4f889944cb99ffe6c, type: 2}
+--- !u!114 &1109323460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109323458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c26fb6283ee4643835f863bbf176fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1109323461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109323458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06afe52b6f4d5374a96f86035f111aa4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ipRegisterEmail: {fileID: 1246847871}
+  ipRegisterPassword: {fileID: 1246847870}
+  buttonRegister: {fileID: 1246847869}
+  ipLoginEmail: {fileID: 1002072450}
+  ipLoginPassword: {fileID: 1948499507}
+  buttonLogin: {fileID: 2066542797}
+  ipForgotPasswordEmail: {fileID: 254366476}
+  buttonForgotPassword: {fileID: 1579857051}
+  forgotPasswordForm: {fileID: 852847723}
+  buttonMoveToSignIn: {fileID: 1250194971}
+  buttonMoveToRegister: {fileID: 932044129}
+  buttonMoveToForgotPassword: {fileID: 2041545053}
+  buttonBackToLogin: {fileID: 1579857051}
+  loginForm: {fileID: 355517177}
+  registerForm: {fileID: 736229263}
+  buttonResendVerification: {fileID: 610791866}
+  verificationStatusText: {fileID: 588867863}
+  mainMenuSceneName: MainMenu
+--- !u!4 &1109323462
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109323458}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1246847868
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1030,6 +1182,34 @@ PrefabInstance:
       propertyPath: m_FontData.m_Font
       value: 
       objectReference: {fileID: 12800000, guid: 3d338b4a10aff2041a7a3e08aed706f2, type: 3}
+    - target: {fileID: 1714074354943887424, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1714074354943887424, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1714074354943887424, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1539479056}
+    - target: {fileID: 1714074354943887424, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1714074354943887424, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SignInAndLoadData
+      objectReference: {fileID: 0}
+    - target: {fileID: 1714074354943887424, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Login, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1714074354943887424, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 1766384401570619750, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
       propertyPath: m_SizeDelta.x
       value: 688
@@ -1152,23 +1332,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2967846403031576739, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2967846403031576739, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 355517177}
+      objectReference: {fileID: 1539479056}
     - target: {fileID: 2967846403031576739, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2967846403031576739, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: SetActive
+      value: RegisterAccountWithFirebase
       objectReference: {fileID: 0}
     - target: {fileID: 2967846403031576739, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: UnityEngine.GameObject, UnityEngine
+      value: Login, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2967846403031576739, guid: 959cf3f46cfa71f41a64a75d02becd35, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -2197,7 +2377,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1539479056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2227,7 +2407,6 @@ MonoBehaviour:
   registerForm: {fileID: 736229263}
   buttonResendVerification: {fileID: 610791866}
   verificationStatusText: {fileID: 588867863}
-  loadingSceneName: LoadScene
   mainMenuSceneName: MainMenu
 --- !u!4 &1539479057
 Transform:
@@ -2990,4 +3169,6 @@ SceneRoots:
   - {fileID: 1351055307}
   - {fileID: 1246847868}
   - {fileID: 1539479057}
+  - {fileID: 1109323462}
+  - {fileID: 497228190}
   - {fileID: 1852398622}
